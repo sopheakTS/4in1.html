@@ -63,7 +63,7 @@
                 </div>
                 <div>
                     <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">បង្កើតរូបច្រើនក្នុង ១ សន្លឹក</h1>
-                    <p class="text-xs text-slate-500">Multi-Grid Collage Maker (2–12 រូប) • 1080×1080px & Video សម្រាប់ Facebook</p>
+                    <p class="text-xs text-slate-500">Multi-Grid Collage (1:1 & 9:16) • PNG / ZIP / MP4 Video</p>
                 </div>
             </div>
 
@@ -270,7 +270,7 @@
                             <label class="block text-xs font-semibold text-slate-700">ចំនួនរូបក្នុង ១ សន្លឹក (Grid Layout)</label>
                             <span id="layoutValueLabel" class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">៤ រូប (2×2)</span>
                         </div>
-                        <div id="layoutSelector" class="grid grid-cols-2 sm:grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl"></div>
+                        <div id="layoutSelector" class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl"></div>
                     </div>
 
                     <!-- Fit Mode Toggle -->
@@ -353,6 +353,63 @@
                             <input type="checkbox" id="toggleNameLabel" checked class="sr-only peer">
                             <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                         </label>
+                    </div>
+
+                    <!-- Toggle: Auto Price Tag (Col F, G, H, P) -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">បង្ហាញស្លាកតម្លៃ (ជួរ F, G, H, P)</p>
+                                <p class="text-[11px] text-slate-500">បង្ហាញតម្លៃស្វ័យប្រវត្តិនៅជ្រុងខាងលើស្ដាំ</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="togglePriceTag" class="sr-only peer">
+                                <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            </label>
+                        </div>
+                        <div id="priceOptionsWrap" class="hidden space-y-2 pl-2 border-l-2 border-indigo-100">
+                            <select id="priceTypeSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3 py-1.5 text-xs font-medium text-slate-800 outline-none">
+                                <option value="salePrice">តម្លៃលក់រាយ — Sale Price (ជួរ F)</option>
+                                <option value="vipPrice">តម្លៃ VIP — VIP Price (ជួរ G)</option>
+                                <option value="vip10Price">តម្លៃ VIP 10% (ជួរ H)</option>
+                            </select>
+                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="toggleStrikePrice" checked class="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer">
+                                <span>បង្ហាញតម្លៃដើមឆូតចោល (Out sale 35% - ជួរ P)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Toggle: Logo / Watermark -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Logo ហាង / Watermark</p>
+                                <p class="text-[11px] text-slate-500">ដាក់ Logo លើសន្លឹករូបភាពការពារគេលួចរូប</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="toggleLogoWatermark" class="sr-only peer">
+                                <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            </label>
+                        </div>
+                        <div id="logoOptionsWrap" class="hidden space-y-2.5 pl-2 border-l-2 border-indigo-100">
+                            <label for="logoFileInput" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50 cursor-pointer text-xs text-slate-700 transition">
+                                <span id="logoFileName" class="truncate">ជ្រើសរើសរូប Logo (PNG/JPG)</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold shrink-0">រើសរូប</span>
+                                <input type="file" id="logoFileInput" accept="image/*" class="hidden">
+                            </label>
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" id="logoPosCornerBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white cursor-pointer">ជ្រុងខាងលើស្ដាំ</button>
+                                <button type="button" id="logoPosCenterBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Watermark កណ្ដាល</button>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-[11px] text-slate-600">
+                                    <span>កម្រិតច្បាស់ Logo (Opacity)</span>
+                                    <span id="logoOpacityLabel" class="font-mono font-bold text-indigo-600">70%</span>
+                                </div>
+                                <input id="logoOpacitySlider" type="range" min="15" max="100" step="5" value="70" class="w-full accent-indigo-600 cursor-pointer">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Toggle: Center Promo Badge -->
@@ -448,7 +505,7 @@
         </div>
     </main>
 
-    <!-- Hidden Canvas for 1080x1080 High-Res PNG Export -->
+    <!-- Hidden Canvas for High-Res PNG Export -->
     <canvas id="exportCanvas" width="1080" height="1080" class="hidden"></canvas>
 
     <!-- Video Slideshow Maker Modal -->
@@ -478,7 +535,7 @@
                     <div class="space-y-1.5">
                         <label class="block text-xs font-semibold text-slate-700">របៀបបង្ហាញក្នុងវីដេអូ</label>
                         <select id="videoModeSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-rose-500 px-3 py-2 text-xs font-medium text-slate-800 outline-none">
-                            <option value="sheets">តាមសន្លឹករូបភាព (២×២ / ៣×៣ / ៤×៣...)</option>
+                            <option value="sheets">តាមសន្លឹករូបភាព (២×២ / ៣×៣ / ២×៣...)</option>
                             <option value="single">បង្ហាញម្ដង ១ ទំនិញ (Single Product)</option>
                         </select>
                     </div>
@@ -657,7 +714,6 @@
         const THEMES = {
             dading: {
                 name: 'DADING',
-                barBg: 'rgba(127, 29, 29, 0.96)',
                 barRgb: '127, 29, 29',
                 barText: '#ffffff',
                 barSubText: '#fee2e2',
@@ -672,7 +728,6 @@
             },
             bestir: {
                 name: 'BESTIR',
-                barBg: '#0f172a',
                 barRgb: '15, 23, 42',
                 barText: '#facc15',
                 barSubText: '#ffffff',
@@ -687,7 +742,6 @@
             },
             promo: {
                 name: 'PROMO',
-                barBg: '#991b1b',
                 barRgb: '153, 27, 27',
                 barText: '#fde047',
                 barSubText: '#ffffff',
@@ -702,7 +756,6 @@
             },
             blue: {
                 name: 'BLUE',
-                barBg: '#1e3a8a',
                 barRgb: '30, 58, 138',
                 barText: '#ffffff',
                 barSubText: '#dbeafe',
@@ -733,21 +786,623 @@
             gap: 4,
             overlayOpacity: 50,
             showCodeLabel: true,
-// ... existing code ... -->
+            showNameLabel: true,
+            showPriceTag: false,
+            priceType: 'salePrice',
+            showStrikePrice: true,
+            showLogo: false,
+            logoImg: null,
+            logoDataUrl: '',
+            logoPosition: 'corner',
+            logoOpacity: 70,
+            showCenterBadge: false,
+            centerBadgeText: 'ស្តុកថ្មីក្ដៅៗ',
+            showContactBar: true,
+            contactLine1: 'FACEBOOK PAGE: DADING CAMBODIA',
+            contactLine2: '📞 078 979197 (Telegram)  |  078 979197',
+            activeCaptionTab: 'full'
+        };
+
+        // Video Recording State
+        let videoRecordingActive = false;
+        let activeMediaRecorder = null;
+        let activeVideoAnimId = null;
+        let activeAudioCtx = null;
+        let activeAudioSource = null;
+        let selectedAudioFile = null;
+        let lastVideoBlobUrl = null;
+
+        // ==========================================
+        // 2. DOM ELEMENTS
+        // ==========================================
+        const tabSheetBtn = document.getElementById('tabSheetBtn');
+        const tabManualBtn = document.getElementById('tabManualBtn');
+        const panelSheet = document.getElementById('panelSheet');
+        const panelManual = document.getElementById('panelManual');
+
+        const sheetUrlInput = document.getElementById('sheetUrlInput');
+        const sheetNameInput = document.getElementById('sheetNameInput');
+        const fetchSheetBtn = document.getElementById('fetchSheetBtn');
+        const sheetListSection = document.getElementById('sheetListSection');
+        const filterTabCategoryBtn = document.getElementById('filterTabCategoryBtn');
+        const filterTabBrandBtn = document.getElementById('filterTabBrandBtn');
+        const filterPanelTitle = document.getElementById('filterPanelTitle');
+        const filterCountPill = document.getElementById('filterCountPill');
+        const filterCheckAllBtn = document.getElementById('filterCheckAllBtn');
+        const filterUncheckAllBtn = document.getElementById('filterUncheckAllBtn');
+        const filterOptionsList = document.getElementById('filterOptionsList');
+
+        const sheetSearchInput = document.getElementById('sheetSearchInput');
+        const sheetMatchCount = document.getElementById('sheetMatchCount');
+        const selectFirst12Btn = document.getElementById('selectFirst12Btn');
+        const selectFilteredBtn = document.getElementById('selectFilteredBtn');
+        const deselectAllBtn = document.getElementById('deselectAllBtn');
+        const sheetItemsList = document.getElementById('sheetItemsList');
+        const csvFileInput = document.getElementById('csvFileInput');
+
+        const urlInput = document.getElementById('urlInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const fileInput = document.getElementById('fileInput');
+        const urlCountBadge = document.getElementById('urlCountBadge');
+
+        const ratioSquareBtn = document.getElementById('ratioSquareBtn');
+        const ratioPortraitBtn = document.getElementById('ratioPortraitBtn');
+        const layoutSelector = document.getElementById('layoutSelector');
+        const layoutValueLabel = document.getElementById('layoutValueLabel');
+        const fitContainBtn = document.getElementById('fitContainBtn');
+        const fitCoverBtn = document.getElementById('fitCoverBtn');
         const gapSlider = document.getElementById('gapSlider');
         const gapValueLabel = document.getElementById('gapValueLabel');
         const overlayOpacitySlider = document.getElementById('overlayOpacitySlider');
         const overlayOpacityLabel = document.getElementById('overlayOpacityLabel');
 
         const toggleCodeLabel = document.getElementById('toggleCodeLabel');
-// ... existing code ... -->
+        const toggleNameLabel = document.getElementById('toggleNameLabel');
+        const togglePriceTag = document.getElementById('togglePriceTag');
+        const priceOptionsWrap = document.getElementById('priceOptionsWrap');
+        const priceTypeSelect = document.getElementById('priceTypeSelect');
+        const toggleStrikePrice = document.getElementById('toggleStrikePrice');
+
+        const toggleLogoWatermark = document.getElementById('toggleLogoWatermark');
+        const logoOptionsWrap = document.getElementById('logoOptionsWrap');
+        const logoFileInput = document.getElementById('logoFileInput');
+        const logoFileName = document.getElementById('logoFileName');
+        const logoPosCornerBtn = document.getElementById('logoPosCornerBtn');
+        const logoPosCenterBtn = document.getElementById('logoPosCenterBtn');
+        const logoOpacitySlider = document.getElementById('logoOpacitySlider');
+        const logoOpacityLabel = document.getElementById('logoOpacityLabel');
+
+        const toggleCenterBadge = document.getElementById('toggleCenterBadge');
+        const centerBadgeInputWrap = document.getElementById('centerBadgeInputWrap');
+        const centerBadgeText = document.getElementById('centerBadgeText');
+        const toggleContactBar = document.getElementById('toggleContactBar');
+        const contactBarInputWrap = document.getElementById('contactBarInputWrap');
+        const contactLine1 = document.getElementById('contactLine1');
+        const contactLine2 = document.getElementById('contactLine2');
+
+        const summaryText = document.getElementById('summaryText');
+        const sheetsContainer = document.getElementById('sheetsContainer');
+        const emptyState = document.getElementById('emptyState');
+        const downloadAllBtn = document.getElementById('downloadAllBtn');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const exportCanvas = document.getElementById('exportCanvas');
+        const toastContainer = document.getElementById('toastContainer');
+
+        // Caption Modal Elements
+        const openCaptionModalBtn = document.getElementById('openCaptionModalBtn');
+        const captionModal = document.getElementById('captionModal');
+        const closeCaptionModalBtn = document.getElementById('closeCaptionModalBtn');
+        const captionPreviewArea = document.getElementById('captionPreviewArea');
+        const copyCaptionBtn = document.getElementById('copyCaptionBtn');
+
+        // Video Modal Elements
+        const openVideoModalBtn = document.getElementById('openVideoModalBtn');
+        const videoModal = document.getElementById('videoModal');
+        const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
+        const videoSlideInfo = document.getElementById('videoSlideInfo');
+        const videoModeSelect = document.getElementById('videoModeSelect');
+        const videoRatioSelect = document.getElementById('videoRatioSelect');
+        const videoDurationInput = document.getElementById('videoDurationInput');
+        const videoDurationLabel = document.getElementById('videoDurationLabel');
+        const videoTransitionSelect = document.getElementById('videoTransitionSelect');
+        const videoMaxSlidesInput = document.getElementById('videoMaxSlidesInput');
+        const videoAudioInput = document.getElementById('videoAudioInput');
+        const videoAudioName = document.getElementById('videoAudioName');
+        const videoOutroToggle = document.getElementById('videoOutroToggle');
+        const videoOutroCta = document.getElementById('videoOutroCta');
+        const startVideoRecordBtn = document.getElementById('startVideoRecordBtn');
+        const stopVideoRecordBtn = document.getElementById('stopVideoRecordBtn');
+        const downloadVideoLink = document.getElementById('downloadVideoLink');
+        const downloadVideoText = document.getElementById('downloadVideoText');
+        const videoFormatNote = document.getElementById('videoFormatNote');
+        const videoPlaceholder = document.getElementById('videoPlaceholder');
+        const videoCanvas = document.getElementById('videoCanvas');
+        const videoPreviewPlayer = document.getElementById('videoPreviewPlayer');
+        const videoProgressWrap = document.getElementById('videoProgressWrap');
+        const videoProgressText = document.getElementById('videoProgressText');
+        const videoProgressPercent = document.getElementById('videoProgressPercent');
+        const videoProgressBar = document.getElementById('videoProgressBar');
+
+        // ==========================================
+        // 3. UTILITY FUNCTIONS
+        // ==========================================
+        function toKhmerNumber(num) {
+            const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+            return String(num).replace(/\d/g, d => khmerDigits[d]);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getActiveTheme() {
+            return THEMES[state.theme] || THEMES.dading;
+        }
+
+        function getActiveLayout() {
+            const presets = LAYOUT_PRESETS[state.aspectRatio] || LAYOUT_PRESETS['1:1'];
+            return presets.find(p => p.key === state.layoutKey) || presets[0];
+        }
+
+        function getExportDimensions() {
+            return state.aspectRatio === '9:16'
+                ? { width: 1080, height: 1920 }
+                : { width: 1080, height: 1080 };
+        }
+
+        function showToast(message, type = 'info', duration = 3500) {
+            const colors = {
+                info: 'bg-slate-900 text-white border-slate-700',
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                warning: 'bg-amber-500 text-white border-amber-400',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+            el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            toastContainer.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => el.remove(), 300);
+            }, duration);
+        }
+
+        function formatPrice(val) {
+            if (val === null || val === undefined) return '';
+            const str = String(val).trim();
+            if (!str) return '';
+            const num = parseFloat(str.replace(/[^0-9.]/g, ''));
+            if (isNaN(num) || num <= 0) return '';
+            return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+        }
+
+        function getItemPrices(item) {
+            const main = formatPrice(item[state.priceType] || item.salePrice);
+            const strike = state.showStrikePrice ? formatPrice(item.outSalePrice) : '';
+            return { main, strike: (strike && strike !== main) ? strike : '' };
+        }
+
+        function getSheetChunks() {
+            const layout = getActiveLayout();
+            const chunks = [];
+            for (let i = 0; i < state.items.length; i += layout.count) {
+                chunks.push(state.items.slice(i, i + layout.count));
+            }
+            return chunks;
+        }
+
+        function extractCodeFromUrl(url) {
+            try {
+                const clean = url.split('?')[0].split('#')[0];
+                const file = clean.substring(clean.lastIndexOf('/') + 1);
+                return file.replace(/\.[^.]+$/, '') || '';
+            } catch {
+                return '';
+            }
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentVal += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        currentVal += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        currentRow.push(currentVal);
+                        currentVal = '';
+                    } else if (char === '\r' && nextChar === '\n') {
+                        currentRow.push(currentVal);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                        i++;
+                    } else if (char === '\n' || char === '\r') {
+                        currentRow.push(currentVal);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                    } else {
+                        currentVal += char;
+                    }
+                }
+            }
+            if (currentVal.length > 0 || currentRow.length > 0) {
+                currentRow.push(currentVal);
+                rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function extractSheetId(url) {
+            const match = String(url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            return match ? match[1] : null;
+        }
+
+        // ==========================================
+        // 4. GOOGLE SHEET IMPORTER & FILTERS
+        // ==========================================
+        function loadRowsFromCSVText(csvText) {
+            const rows = parseCSV(csvText);
+            if (!rows || rows.length < 2) {
+                throw new Error('មិនមានទិន្នន័យគ្រប់គ្រាន់ក្នុង Sheet');
+            }
+
+            const parsed = [];
+            const catCountMap = new Map();
+            const brandCountMap = new Map();
+
+            rows.slice(1).forEach((cols, idx) => {
+                const name = (cols[0] || '').trim();        // Col A
+                const code = (cols[2] || '').trim();        // Col C
+                const salePrice = (cols[5] || '').trim();   // Col F
+                const vipPrice = (cols[6] || '').trim();    // Col G
+                const vip10Price = (cols[7] || '').trim();  // Col H
+                const brand = (cols[8] || '').trim() || 'ផ្សេងៗ';    // Col I
+                const category = (cols[9] || '').trim() || 'ផ្សេងៗ'; // Col J
+                const url = (cols[14] || '').trim();        // Col O
+                const outSalePrice = (cols[15] || '').trim(); // Col P
+
+                if (url && /^https?:\/\//i.test(url)) {
+                    parsed.push({
+                        id: `row_${idx}_${code || idx}`,
+                        name,
+                        code: code || extractCodeFromUrl(url),
+                        brand,
+                        category,
+                        salePrice,
+                        vipPrice,
+                        vip10Price,
+                        outSalePrice,
+                        url,
+                        isLocal: false
+                    });
+                    catCountMap.set(category, (catCountMap.get(category) || 0) + 1);
+                    brandCountMap.set(brand, (brandCountMap.get(brand) || 0) + 1);
+                }
+            });
+
+            if (parsed.length === 0) {
+                throw new Error('រកមិនឃើញលីងរូបភាពនៅជួរ O ទេ');
+            }
+
+            state.sheetRows = parsed;
+            state.categories = Array.from(catCountMap.entries())
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count);
+            state.brands = Array.from(brandCountMap.entries())
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count);
+
+            state.selectedCategories = new Set(state.categories.map(c => c.name));
+            state.selectedBrands = new Set(state.brands.map(b => b.name));
+
+            // Select first 12 items by default so preview loads fast
+            state.selectedSheetIds = new Set(parsed.slice(0, 12).map(r => r.id));
+
+            sheetListSection.classList.remove('hidden');
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        }
+
+        async function fetchGoogleSheetData(isInitialLoad = false) {
+            const sheetUrl = sheetUrlInput.value.trim();
+            const sheetId = extractSheetId(sheetUrl);
+            if (!sheetId) {
+                showToast('តំណភ្ជាប់ Google Sheet មិនត្រឹមត្រូវទេ!', 'error');
+                return;
+            }
+
+            const tabName = sheetNameInput.value.trim();
+            const gvizUrl = tabName
+                ? `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`
+                : `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`;
+
+            fetchSheetBtn.disabled = true;
+            fetchSheetBtn.innerHTML = `<span class="text-xs">កំពុងទាញ...</span>`;
+
+            try {
+                const res = await fetch(gvizUrl);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csvText = await res.text();
+                loadRowsFromCSVText(csvText);
+                showToast(`ទាញទិន្នន័យបានជោគជ័យ៖ ${toKhmerNumber(state.sheetRows.length)} មុខ!`, 'success');
+            } catch (err) {
+                console.warn('Google Sheet fetch failed:', err);
+                if (isInitialLoad && state.items.length === 0) {
+                    // Load built-in fallback items so the app is immediately usable
+                    state.items = [...DEFAULT_FALLBACK_ITEMS];
+                    urlInput.value = DEFAULT_FALLBACK_ITEMS.map(i => i.url).join('\n');
+                    renderSheets();
+                    showToast('មិនអាចភ្ជាប់ Google Sheet ដោយផ្ទាល់បានទេ (បង្ហាញរូបគំរូជំនួស)។ អ្នកអាចបញ្ចូល CSV ឬ URL បាន។', 'warning', 4500);
+                } else {
+                    showToast('មិនអាចទាញពី Google Sheet បានទេ (ពិនិត្យការចែករំលែក Public ឬប្រើឯកសារ CSV)។', 'error', 5000);
+                }
+            } finally {
+                fetchSheetBtn.disabled = false;
+                fetchSheetBtn.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>ទាញទិន្នន័យ</span>
+                `;
+            }
+        }
+
+        function getFilteredSheetRows() {
+            const q = sheetSearchInput.value.trim().toLowerCase();
+            return state.sheetRows.filter(row => {
+                if (!state.selectedCategories.has(row.category)) return false;
+                if (!state.selectedBrands.has(row.brand)) return false;
+                if (!q) return true;
+                return (row.name && row.name.toLowerCase().includes(q))
+                    || (row.code && row.code.toLowerCase().includes(q))
+                    || (row.brand && row.brand.toLowerCase().includes(q))
+                    || (row.category && row.category.toLowerCase().includes(q));
+            });
+        }
+
+        function renderFilterOptions() {
+            const isCat = state.activeFilterTab === 'category';
+            const list = isCat ? state.categories : state.brands;
+            const selectedSet = isCat ? state.selectedCategories : state.selectedBrands;
+
+            filterPanelTitle.textContent = isCat ? 'ជ្រើសរើសប្រភេទ (Category)' : 'ជ្រើសរើសប្រេន (Brand)';
+            filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
+
+            if (isCat) {
+                filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
+                filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            } else {
+                filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
+                filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            }
+
+            filterOptionsList.innerHTML = '';
+            list.forEach(entry => {
+                const checked = selectedSet.has(entry.name);
+                const label = document.createElement('label');
+                label.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-50 cursor-pointer transition';
+                label.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0">
+                        <span class="text-xs font-medium text-slate-700 truncate">${escapeHtml(entry.name)}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">${entry.count}</span>
+                `;
+                const cb = label.querySelector('input');
+                cb.addEventListener('change', () => {
+                    if (cb.checked) selectedSet.add(entry.name);
+                    else selectedSet.delete(entry.name);
+
+                    // Auto-sync selected items to match active filters
+                    const filtered = getFilteredSheetRows();
+                    state.selectedSheetIds = new Set(filtered.map(r => r.id));
+                    renderFilterOptions();
+                    renderSheetItemsList();
+                    syncItemsFromSheetSelection();
+                });
+                filterOptionsList.appendChild(label);
+            });
+        }
+
+        function renderSheetItemsList() {
+            const filtered = getFilteredSheetRows();
+            sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ (បានរើស ${toKhmerNumber(state.selectedSheetIds.size)})`;
+            sheetItemsList.innerHTML = '';
+
+            if (filtered.length === 0) {
+                sheetItemsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">មិនមានទំនិញត្រូវនឹងការស្វែងរកទេ</div>`;
+                return;
+            }
+
+            const renderLimit = 120;
+            filtered.slice(0, renderLimit).forEach(row => {
+                const isSelected = state.selectedSheetIds.has(row.id);
+                const itemEl = document.createElement('label');
+                itemEl.className = `flex items-center gap-2.5 p-2 cursor-pointer transition ${isSelected ? 'bg-indigo-50/70' : 'hover:bg-white'}`;
+                itemEl.innerHTML = `
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600 cursor-pointer shrink-0">
+                    <img src="${escapeHtml(row.url)}" alt="${escapeHtml(row.code)}" loading="lazy"
+                        onerror="this.src='https://placehold.co/64x64/e2e8f0/64748b?text=No+Img'"
+                        class="w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-white shrink-0">${escapeHtml(row.code)}</span>
+                            ${row.salePrice ? `<span class="text-[10px] font-bold text-rose-600 shrink-0">${escapeHtml(formatPrice(row.salePrice))}</span>` : ''}
+                        </div>
+                        <p class="text-[11px] text-slate-700 font-medium truncate mt-0.5">${escapeHtml(row.name || row.code)}</p>
+                    </div>
+                `;
+                const cb = itemEl.querySelector('input');
+                cb.addEventListener('change', () => {
+                    if (cb.checked) state.selectedSheetIds.add(row.id);
+                    else state.selectedSheetIds.delete(row.id);
+                    sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ (បានរើស ${toKhmerNumber(state.selectedSheetIds.size)})`;
+                    syncItemsFromSheetSelection();
+                });
+                sheetItemsList.appendChild(itemEl);
+            });
+
+            if (filtered.length > renderLimit) {
+                const note = document.createElement('div');
+                note.className = 'p-2 text-center text-[11px] text-slate-500 bg-slate-50';
+                note.textContent = `បង្ហាញ ${toKhmerNumber(renderLimit)} មុខដំបូង (សរុប ${toKhmerNumber(filtered.length)} មុខ) — ប្រើប្រអប់ស្វែងរកដើម្បីរកបន្ថែម`;
+                sheetItemsList.appendChild(note);
+            }
+        }
+
+        function syncItemsFromSheetSelection() {
+            state.items = state.sheetRows.filter(r => state.selectedSheetIds.has(r.id));
+            renderSheets();
+        }
+
+        // ==========================================
+        // 5. LAYOUT BUTTONS & PREVIEW RENDERING
+        // ==========================================
+        function renderLayoutButtons() {
+            const presets = LAYOUT_PRESETS[state.aspectRatio] || LAYOUT_PRESETS['1:1'];
+            if (!presets.some(p => p.key === state.layoutKey)) {
+                state.layoutKey = presets[Math.min(1, presets.length - 1)].key;
+            }
+            const active = getActiveLayout();
+            layoutValueLabel.textContent = active.label;
+
+            if (state.aspectRatio === '1:1') {
+                ratioSquareBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+                ratioPortraitBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            } else {
+                ratioPortraitBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+                ratioSquareBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            }
+
+            layoutSelector.innerHTML = '';
+            presets.forEach(p => {
+                const isActive = p.key === state.layoutKey;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = p.label;
+                btn.className = isActive
+                    ? 'py-2 px-2 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-indigo-700 shadow-sm'
+                    : 'py-2 px-2 rounded-lg text-xs font-medium transition cursor-pointer text-slate-600 hover:text-slate-900';
+                btn.addEventListener('click', () => {
+                    state.layoutKey = p.key;
+                    renderLayoutButtons();
+                    renderSheets();
+                });
+                layoutSelector.appendChild(btn);
+            });
+        }
+
+        function renderSheets() {
+            const count = state.items.length;
+            urlCountBadge.textContent = `${toKhmerNumber(count)} រូប`;
+
+            if (count === 0) {
+                sheetsContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                summaryText.textContent = 'មិនទាន់មានរូបភាពសម្រាប់បង្កើតសន្លឹកទេ';
+                downloadAllBtn.disabled = true;
+                downloadZipBtn.disabled = true;
+                openVideoModalBtn.disabled = true;
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            downloadAllBtn.disabled = false;
+            downloadZipBtn.disabled = false;
+            openVideoModalBtn.disabled = false;
+
+            const layout = getActiveLayout();
+            const chunks = getSheetChunks();
+            const theme = getActiveTheme();
+            const dims = getExportDimensions();
+            const overlayAlpha = state.overlayOpacity / 100;
+
+            summaryText.textContent = `សរុប ${toKhmerNumber(count)} រូប ➔ បាន ${toKhmerNumber(chunks.length)} សន្លឹក (${layout.label} • ${dims.width}×${dims.height}px)`;
+
             sheetsContainer.innerHTML = '';
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
-            const overlayAlpha = state.overlayOpacity / 100;
 
             chunks.forEach((chunk, sheetIndex) => {
-// ... existing code ... -->
+                const card = document.createElement('article');
+                card.className = 'print-sheet bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-col gap-3';
+
+                // Card Header
+                const header = document.createElement('div');
+                header.className = 'flex items-center justify-between gap-2 no-print';
+                header.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-sm">${toKhmerNumber(sheetIndex + 1)}</span>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900">សន្លឹកទី ${toKhmerNumber(sheetIndex + 1)}</h3>
+                            <p class="text-[11px] text-slate-500">${toKhmerNumber(chunk.length)}/${toKhmerNumber(layout.count)} រូប • ${state.aspectRatio}</p>
+                        </div>
+                    </div>
+                    <button type="button" class="download-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>ទាញយក PNG</span>
+                    </button>
+                `;
+                const dlBtn = header.querySelector('.download-single-btn');
+                dlBtn.addEventListener('click', () => exportSheetToPNG(chunk, sheetIndex, dlBtn));
+                card.appendChild(header);
+
+                // Collage Stage
+                const stage = document.createElement('div');
+                stage.className = `relative w-full ${state.aspectRatio === '9:16' ? 'aspect-[9/16] max-w-[340px] mx-auto' : 'aspect-square'} bg-white rounded-xl overflow-hidden border border-slate-200 shadow-inner`;
+
+                const grid = document.createElement('div');
+                grid.className = 'w-full h-full grid';
+                grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
+                grid.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
+                grid.style.gap = `${state.gap}px`;
+                grid.style.padding = `${state.gap}px`;
+                grid.style.backgroundColor = '#ffffff';
+
+                for (let i = 0; i < layout.count; i++) {
+                    const item = chunk[i];
+                    const cell = document.createElement('div');
+                    cell.className = 'relative w-full h-full bg-slate-50 overflow-hidden flex items-center justify-center rounded-sm';
+
+                    if (item) {
+                        const img = document.createElement('img');
+                        img.src = item.url;
+                        img.alt = item.name || item.code || 'Product';
+                        img.loading = 'lazy';
+                        img.className = state.fitMode === 'cover'
+                            ? 'w-full h-full object-cover'
+                            : 'w-full h-full object-contain p-1 bg-white';
+                        img.onerror = function() {
+                            this.src = 'https://placehold.co/400x400/f1f5f9/64748b?text=Image+Error';
+                        };
+                        cell.appendChild(img);
+
                         // Optional Code Label (Col C)
                         if (state.showCodeLabel && item.code) {
                             const badge = document.createElement('span');
@@ -763,7 +1418,22 @@
                         }
 
                         // Optional Price Tag (Col F, G, H, P)
-// ... existing code ... -->
+                        if (state.showPriceTag) {
+                            const { main, strike } = getItemPrices(item);
+                            if (main) {
+                                const priceEl = document.createElement('div');
+                                priceEl.className = isExtraDense
+                                    ? 'absolute top-1 right-1 px-1 py-0.5 rounded text-[8px] font-extrabold shadow-sm flex items-center gap-0.5'
+                                    : isDense
+                                        ? 'absolute top-1 right-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold shadow-sm flex items-center gap-1'
+                                        : 'absolute top-1.5 right-1.5 px-2 py-0.5 rounded-md text-[11px] font-extrabold shadow-sm flex items-center gap-1';
+                                priceEl.style.backgroundColor = theme.priceBg;
+                                priceEl.style.color = theme.priceText;
+                                priceEl.innerHTML = `${strike ? `<span class="line-through opacity-75 text-[0.8em] font-semibold">${escapeHtml(strike)}</span>` : ''}<span>${escapeHtml(main)}</span>`;
+                                cell.appendChild(priceEl);
+                            }
+                        }
+
                         // Optional Product Name Label (Col A)
                         if (state.showNameLabel && item.name) {
                             const nameBar = document.createElement('div');
@@ -778,7 +1448,38 @@
                             cell.appendChild(nameBar);
                         }
                     } else {
-// ... existing code ... -->
+                        cell.innerHTML = `<span class="text-[10px] text-slate-300 font-medium">ទំនេរ</span>`;
+                    }
+                    grid.appendChild(cell);
+                }
+
+                stage.appendChild(grid);
+
+                // Optional Logo / Watermark Overlay
+                if (state.showLogo && state.logoDataUrl) {
+                    const logoEl = document.createElement('img');
+                    logoEl.src = state.logoDataUrl;
+                    logoEl.alt = 'Logo';
+                    logoEl.style.opacity = String(state.logoOpacity / 100);
+                    logoEl.className = state.logoPosition === 'center'
+                        ? 'absolute inset-0 m-auto w-2/5 max-h-[35%] object-contain pointer-events-none z-10'
+                        : 'absolute top-2.5 right-2.5 w-14 sm:w-16 max-h-14 object-contain pointer-events-none z-10 drop-shadow';
+                    stage.appendChild(logoEl);
+                }
+
+                // Optional Center Promo Badge
+                if (state.showCenterBadge && state.centerBadgeText.trim()) {
+                    const centerWrap = document.createElement('div');
+                    centerWrap.className = 'absolute inset-0 flex items-center justify-center pointer-events-none z-10';
+                    centerWrap.innerHTML = `
+                        <div class="relative px-4 py-2.5 rounded-2xl shadow-xl border-2 text-center"
+                             style="background-color:${theme.badgeBg}; border-color:${theme.badgeBorder}; color:${theme.badgeText};">
+                            <div class="text-xs sm:text-sm font-extrabold tracking-wide leading-tight">${escapeHtml(state.centerBadgeText.trim())}</div>
+                        </div>
+                    `;
+                    stage.appendChild(centerWrap);
+                }
+
                 // Optional Bottom Contact Bar
                 if (state.showContactBar) {
                     const contactBar = document.createElement('div');
@@ -792,12 +1493,162 @@
                 }
 
                 card.appendChild(stage);
-// ... existing code ... -->
+                sheetsContainer.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 6. CANVAS DRAWING HELPERS & PNG/ZIP EXPORT
+        // ==========================================
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function loadImageForCanvas(url, isLocal = false) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                if (!isLocal) img.crossOrigin = 'anonymous';
+                img.onload = () => resolve(img);
+                img.onerror = () => {
+                    // Fallback without crossOrigin or placeholder
+                    const fallback = new Image();
+                    fallback.crossOrigin = 'anonymous';
+                    fallback.onload = () => resolve(fallback);
+                    fallback.onerror = () => resolve(null);
+                    fallback.src = 'https://placehold.co/600x600/f1f5f9/64748b?text=No+Image';
+                };
+                img.src = url;
+            });
+        }
+
+        function drawImageFitted(ctx, img, x, y, w, h, fitMode = 'contain') {
+            if (!img || !img.naturalWidth || !img.naturalHeight) {
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(x, y, w, h);
+                return;
+            }
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = w / h;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, w, h);
+            ctx.clip();
+
+            if (fitMode === 'cover') {
+                let dw = w, dh = h, dx = x, dy = y;
+                if (imgRatio > boxRatio) {
+                    dh = h;
+                    dw = h * imgRatio;
+                    dx = x - (dw - w) / 2;
+                } else {
+                    dw = w;
+                    dh = w / imgRatio;
+                    dy = y - (dh - h) / 2;
+                }
+                ctx.drawImage(img, dx, dy, dw, dh);
+            } else {
+                const pad = Math.min(w, h) * 0.03;
+                const availW = w - pad * 2;
+                const availH = h - pad * 2;
+                let dw = availW, dh = availH;
+                if (imgRatio > availW / availH) {
+                    dw = availW;
+                    dh = availW / imgRatio;
+                } else {
+                    dh = availH;
+                    dw = availH * imgRatio;
+                }
+                const dx = x + (w - dw) / 2;
+                const dy = y + (h - dh) / 2;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(x, y, w, h);
+                ctx.drawImage(img, dx, dy, dw, dh);
+            }
+            ctx.restore();
+        }
+
+        function drawLogoOverlayOnCanvas(ctx, x, y, w, h) {
+            if (!state.showLogo || !state.logoImg) return;
+            const logo = state.logoImg;
+            if (!logo.naturalWidth || !logo.naturalHeight) return;
+
+            ctx.save();
+            ctx.globalAlpha = state.logoOpacity / 100;
+            const ratio = logo.naturalWidth / logo.naturalHeight;
+
+            if (state.logoPosition === 'center') {
+                const maxW = w * 0.42;
+                const maxH = h * 0.32;
+                let dw = maxW, dh = maxW / ratio;
+                if (dh > maxH) {
+                    dh = maxH;
+                    dw = maxH * ratio;
+                }
+                ctx.drawImage(logo, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+            } else {
+                const maxW = w * 0.16;
+                const maxH = h * 0.12;
+                let dw = maxW, dh = maxW / ratio;
+                if (dh > maxH) {
+                    dh = maxH;
+                    dw = maxH * ratio;
+                }
+                const pad = Math.round(w * 0.025);
+                ctx.drawImage(logo, x + w - dw - pad, y + pad, dw, dh);
+            }
+            ctx.restore();
+        }
+
+        async function renderSheetToCanvas(chunk, canvas) {
+            const { width: W, height: H } = getExportDimensions();
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            const layout = getActiveLayout();
+            const theme = getActiveTheme();
+            const overlayAlpha = state.overlayOpacity / 100;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            const loadedImages = await Promise.all(
+                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
+            );
+
+            const gapPx = state.gap * 2;
+            const cellW = (W - gapPx * (layout.cols + 1)) / layout.cols;
+            const cellH = (H - gapPx * (layout.rows + 1)) / layout.rows;
+
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
-            const overlayAlpha = state.overlayOpacity / 100;
             const codeFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
-// ... existing code ... -->
+            const nameFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
+            const codeOffset = isExtraDense ? 8 : 12;
+            const codePadX = isExtraDense ? 8 : 12;
+            const codeBoxH = isExtraDense ? 28 : (isDense ? 32 : 38);
+            const nameBarH = isExtraDense ? 34 : (isDense ? 40 : 48);
+
+            loadedImages.forEach((img, i) => {
+                const col = i % layout.cols;
+                const row = Math.floor(i / layout.cols);
+                const px = gapPx + col * (cellW + gapPx);
+                const py = gapPx + row * (cellH + gapPx);
+
+                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
+
+                // Code Badge (Col C)
+                if (state.showCodeLabel && chunk[i].code) {
+                    const label = chunk[i].code;
+                    ctx.save();
+                    ctx.font = `700 ${codeFontSize}px Inter, sans-serif`;
+                    const textW = ctx.measureText(label).width;
+                    const boxW = Math.min(textW + codePadX * 2, cellW * 0.6);
                     const bx = px + codeOffset;
                     const by = py + codeOffset;
 
@@ -814,8 +1665,55 @@
                     ctx.restore();
                 }
 
+                // Price Tag (Col F, G, H, P)
                 if (state.showPriceTag) {
-// ... existing code ... -->
+                    const { main, strike } = getItemPrices(chunk[i]);
+                    if (main) {
+                        ctx.save();
+                        const pFont = isExtraDense ? 16 : (isDense ? 20 : 25);
+                        const sFont = Math.round(pFont * 0.72);
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        const mainW = ctx.measureText(main).width;
+                        let strikeW = 0;
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            strikeW = ctx.measureText(strike).width + 8;
+                        }
+                        const bw = mainW + strikeW + codePadX * 2;
+                        const bh = codeBoxH + 2;
+                        const bx = px + cellW - bw - codeOffset;
+                        const by = py + codeOffset;
+
+                        ctx.fillStyle = theme.priceBg;
+                        drawRoundedRect(ctx, bx, by, bw, bh, 8);
+                        ctx.fill();
+
+                        let curX = bx + codePadX;
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            ctx.fillStyle = theme.priceText;
+                            ctx.globalAlpha = 0.75;
+                            ctx.fillText(strike, curX, by + bh / 2 + 1);
+                            const sw = ctx.measureText(strike).width;
+                            ctx.strokeStyle = theme.priceText;
+                            ctx.lineWidth = 2;
+                            ctx.beginPath();
+                            ctx.moveTo(curX, by + bh / 2 + 1);
+                            ctx.lineTo(curX + sw, by + bh / 2 + 1);
+                            ctx.stroke();
+                            ctx.globalAlpha = 1;
+                            curX += sw + 8;
+                        }
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        ctx.fillStyle = theme.priceText;
+                        ctx.fillText(main, curX, by + bh / 2 + 1);
+                        ctx.restore();
+                    }
+                }
+
+                // Product Name Label (Col A)
                 if (state.showNameLabel && chunk[i].name) {
                     const nameText = chunk[i].name;
                     ctx.save();
@@ -840,7 +1738,38 @@
             });
 
             drawLogoOverlayOnCanvas(ctx, 0, 0, W, H);
-// ... existing code ... -->
+
+            // Center Promo Badge
+            if (state.showCenterBadge && state.centerBadgeText.trim()) {
+                const text = state.centerBadgeText.trim();
+                ctx.save();
+                ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
+                const tw = ctx.measureText(text).width;
+                const bw = Math.min(tw + 64, W * 0.72);
+                const bh = 82;
+                const bx = (W - bw) / 2;
+                const by = (H - bh) / 2;
+
+                ctx.shadowColor = 'rgba(0,0,0,0.28)';
+                ctx.shadowBlur = 18;
+                ctx.shadowOffsetY = 6;
+                ctx.fillStyle = theme.badgeBg;
+                drawRoundedRect(ctx, bx, by, bw, bh, 22);
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = theme.badgeBorder;
+                ctx.stroke();
+
+                ctx.fillStyle = theme.badgeText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, W / 2, H / 2 + 2, bw - 32);
+                ctx.restore();
+            }
+
+            // Bottom Contact Bar
             if (state.showContactBar) {
                 ctx.save();
                 const barH = state.contactLine2 ? 104 : 68;
@@ -867,28 +1796,224 @@
 
             return true;
         }
-// ... existing code ... -->
-        // Gap Slider
-        gapSlider.addEventListener('input', (e) => {
-            state.gap = parseInt(e.target.value, 10) || 0;
-            gapValueLabel.textContent = `${state.gap}px`;
-            renderSheets();
-        });
 
-        // Overlay Background Opacity Slider
-        overlayOpacitySlider.addEventListener('input', (e) => {
-            state.overlayOpacity = parseInt(e.target.value, 10) || 50;
-            overlayOpacityLabel.textContent = `${state.overlayOpacity}%`;
-            renderSheets();
-        });
+        async function exportSheetToPNG(chunk, sheetIndex, btnEl = null) {
+            const origText = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = 'កំពុងទាញយក...';
+            }
+            try {
+                await renderSheetToCanvas(chunk, exportCanvas);
+                const dataUrl = exportCanvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = dataUrl;
+                a.download = `collage-${state.layoutKey}-sheet-${sheetIndex + 1}.png`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } catch (err) {
+                console.error('Export PNG failed:', err);
+                showToast('មិនអាចទាញយករូបបានទេ (អាចដោយសាររូបភាពខ្លះរារាំង CORS)។', 'error');
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origText;
+                }
+            }
+        }
 
-        // Code & Name Toggles
-// ... existing code ... -->
+        async function downloadAllSheetsAsZip() {
+            if (typeof JSZip === 'undefined') {
+                showToast('មិនអាចផ្ទុក JSZip បានទេ សូមប្រើប៊ូតុងទាញយក PNG ជំនួស។', 'error');
+                return;
+            }
+            const chunks = getSheetChunks();
+            if (chunks.length === 0) return;
+
+            downloadZipBtn.disabled = true;
+            const origHtml = downloadZipBtn.innerHTML;
+            try {
+                const zip = new JSZip();
+                for (let i = 0; i < chunks.length; i++) {
+                    downloadZipBtn.textContent = `ZIP ${i + 1}/${chunks.length}...`;
+                    await renderSheetToCanvas(chunks[i], exportCanvas);
+                    const blob = await new Promise(resolve => exportCanvas.toBlob(resolve, 'image/png'));
+                    if (blob) {
+                        zip.file(`sheet-${String(i + 1).padStart(2, '0')}-${state.layoutKey}.png`, blob);
+                    }
+                }
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `collage-sheets-${state.layoutKey}.zip`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                showToast(`ទាញយក ZIP (${toKhmerNumber(chunks.length)} សន្លឹក) បានជោគជ័យ!`, 'success');
+            } catch (err) {
+                console.error('ZIP export error:', err);
+                showToast('មានបញ្ហាក្នុងការខ្ចប់ឯកសារ ZIP។', 'error');
+            } finally {
+                downloadZipBtn.disabled = false;
+                downloadZipBtn.innerHTML = origHtml;
+            }
+        }
+
+        // ==========================================
+        // 7. FACEBOOK CAPTION GENERATOR
+        // ==========================================
+        function getCleanPageName() {
+            const raw = (state.contactLine1 || 'DADING CAMBODIA').replace(/^FACEBOOK\s*PAGE\s*:\s*/i, '').trim();
+            return raw || 'DADING CAMBODIA';
+        }
+
+        function getCleanPhone() {
+            return (state.contactLine2 || '📞 078 979 197 (Telegram)').trim();
+        }
+
+        function buildCaptionText(type) {
+            const page = getCleanPageName();
+            const phone = getCleanPhone();
+            const tag = page.replace(/[^a-zA-Z0-9\u1780-\u17FF]/g, '');
+
+            if (type === 'ads') {
+                return `🚨 ស្តុកថ្មីក្ដៅៗ! គ្រឿងជាង ${page} ចូលស្តុកវិញពេញៗហើយ! ⚡\n\nកំពុងរកឧបករណ៍ជាងគុណភាពល្អ ប្រើធន់ កម្លាំងខ្លាំង និងតម្លៃសមរម្យមែនទេ? មានស្តុកស្រាប់គ្រប់ជម្រើសសម្រាប់បងប្អូនជាង និងដេប៉ូ! 🔧✨\n\n📦 មានស្តុកស្រាប់ ដឹកជញ្ជូនរហ័សទូទាំង ២៥ ខេត្ត-ក្រុង!\n👉 ចង់ដឹងតម្លៃពិសេស គ្រាន់តែ Comment លេខកូដ ឬឆាតចូលប្រអប់សារ (Inbox) ឥឡូវនេះ!\n${phone}\n\n#${tag} #គ្រឿងជាងគុណភាពខ្ពស់ #សម្ភារៈជាង #ស្តុកថ្មីក្ដៅៗ`;
+            }
+            if (type === 'pro') {
+                return `🔧 បង្កើនល្បឿន និងប្រសិទ្ធភាពការងាររបស់អ្នកជាមួយឧបករណ៍ពី ${page}!\n\nស្តុកថ្មីទើបមកដល់ ធានាទាំងគុណភាព និងតម្លៃជូនបងប្អូនជាងៗ៖\n▪️ ប្រើស្រួលដៃ រឹងមាំ ធន់នឹងការងារប្រចាំថ្ងៃ\n▪️ មានច្រើនប្រភេទតាមតម្រូវការការងារជាក់ស្ដែង\n▪️ មានតម្លៃពិសេសសម្រាប់ជាង អ្នកម៉ៅការ និងអ្នកយកទៅលក់បន្ត\n\n📲 ត្រូវការសាកសួរព័ត៌មាន ឬកម្ម៉ង់ទិញ អាចទាក់ទងមកឥឡូវនេះ៖\n${phone}\n\n#${tag} #ឧបករណ៍ជាង #ជាងសំណង់ #ជាងជួសជុល`;
+            }
+            if (type === 'short') {
+                return `🔥 ស្តុកថ្មីក្ដៅៗពី ${page} មកដល់ហើយ!\nគុណភាពល្អ ប្រើធន់ តម្លៃសមរម្យ មានទាំងបោះដុំ និងលក់រាយទូទាំងប្រទេស! 🚚\n👉 ពេញចិត្តមួយណា ឆាតសួរតម្លៃបានភ្លាមៗ៖\n${phone}\n\n#${tag} #ស្តុកថ្មី #គ្រឿងជាង`;
+            }
+            return `🔥 ស្តុកថ្មីក្ដៅៗទើបចូលដល់ហើយបងប្អូនជាងៗ!\nគ្រឿងជាង និងឧបករណ៍សំណង់ពី ${page} ស្តង់ដារគុណភាពខ្ពស់ កម្លាំងខ្លាំង ប្រើបានយូរ ធន់នឹងការងារធ្ងន់ៗគ្រប់ប្រភេទ! 💪\n\n🌟 ហេតុអ្វីជាងជំនាញជ្រើសរើសយើង?\n✅ គុណភាពរឹងមាំ ស្តង់ដារខ្ពស់ ប្រើប្រាស់បានយូរអង្វែង\n✅ មានជម្រើសច្រើនម៉ូឌែល គ្រប់តម្រូវការការងារការដ្ឋាន និងយានដ្ឋាន\n✅ តម្លៃសមរម្យ មានទទួលបោះដុំ (តម្លៃពិសេសសម្រាប់ដេប៉ូ/ហាង) និងលក់រាយទូទាំង ២៥ ខេត្ត-ក្រុង 🚚\n\n📩 ចាប់អារម្មណ៍ម៉ូឌែលណា អាចថតអេក្រង់ ឬ Comment លេខកូដក្នុងរូប ដើម្បីសួរតម្លៃបានភ្លាមៗ!\n${phone}\n📍 ផេកផ្លូវការ៖ ${page}\n\n#${tag} #គ្រឿងជាង #ឧបករណ៍ជាង #សម្ភារៈសំណង់ #ស្តុកថ្មី`;
+        }
+
+        function updateCaptionPreview() {
+            captionPreviewArea.value = buildCaptionText(state.activeCaptionTab);
+            document.querySelectorAll('.caption-tab-btn').forEach(btn => {
+                const isAct = btn.dataset.cap === state.activeCaptionTab;
+                btn.className = isAct
+                    ? 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer'
+                    : 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+            });
+        }
+
+        // ==========================================
+        // 8. VIDEO SLIDESHOW MAKER (MP4 PRIORITY)
+        // ==========================================
+        function updateVideoSlideSummary() {
+            const mode = videoModeSelect.value;
+            const maxSlides = Math.max(1, parseInt(videoMaxSlidesInput.value, 10) || 15);
+            const sec = parseFloat(videoDurationInput.value) || 2.5;
+            const baseCount = Math.min(maxSlides, mode === 'sheets' ? getSheetChunks().length : state.items.length);
+            const totalSlides = baseCount + (videoOutroToggle.checked && baseCount > 0 ? 1 : 0);
+            const totalSec = (totalSlides * sec).toFixed(1);
+            videoSlideInfo.textContent = `សរុប ${toKhmerNumber(totalSlides)} ស្លាយ • រយៈពេលប្រហែល ${totalSec} វិនាទី`;
+        }
+
+        function buildOutroSlideCanvas(width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const theme = getActiveTheme();
+
+            const grad = ctx.createLinearGradient(0, 0, 0, height);
+            grad.addColorStop(0, theme.outroTop);
+            grad.addColorStop(1, theme.outroBot);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            let cursorY = height * 0.34;
+            if (state.showLogo && state.logoImg && state.logoImg.naturalWidth) {
+                const logo = state.logoImg;
+                const r = logo.naturalWidth / logo.naturalHeight;
+                const lh = Math.min(140, height * 0.14);
+                const lw = lh * r;
+                ctx.drawImage(logo, (width - lw) / 2, cursorY - lh - 20, lw, lh);
+                cursorY += 20;
+            }
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = theme.barText;
+            ctx.font = '800 34px "Kantumruy Pro", Inter, sans-serif';
+            ctx.fillText(getCleanPageName(), width / 2, cursorY, width - 80);
+
+            ctx.fillStyle = theme.accent;
+            ctx.font = '700 24px "Kantumruy Pro", Inter, sans-serif';
+            ctx.fillText(videoOutroCta.value.trim() || 'កម្ម៉ង់ទិញឥឡូវនេះ!', width / 2, cursorY + 72, width - 80);
+
+            if (state.contactLine2) {
+                const bw = Math.min(width - 96, 560);
+                const bh = 68;
+                const bx = (width - bw) / 2;
+                const by = cursorY + 135;
+                ctx.fillStyle = 'rgba(255,255,255,0.14)';
+                drawRoundedRect(ctx, bx, by, bw, bh, 18);
+                ctx.fill();
+                ctx.strokeStyle = theme.accent;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 24px "Kantumruy Pro", Inter, sans-serif';
+                ctx.fillText(state.contactLine2, width / 2, by + bh / 2 + 2, bw - 32);
+            }
+
+            return off;
+        }
+
+        async function buildSheetSlideCanvas(chunk, width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const layout = getActiveLayout();
+            const theme = getActiveTheme();
+            const isPortrait = height > width;
+            const overlayAlpha = state.overlayOpacity / 100;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            const loadedImages = await Promise.all(
+                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
+            );
+
+            const stageW = width;
+            const stageH = height;
+            const scale = width / 1080;
+            const gapPx = Math.round(state.gap * 2 * scale);
+            const cellW = (stageW - gapPx * (layout.cols + 1)) / layout.cols;
+            const cellH = (stageH - gapPx * (layout.rows + 1)) / layout.rows;
+
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
-            const overlayAlpha = state.overlayOpacity / 100;
             const codeFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
-// ... existing code ... -->
+            const nameFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
+            const codeOffset = Math.round((isExtraDense ? 8 : 12) * scale);
+            const codePadX = Math.round((isExtraDense ? 8 : 12) * scale);
+            const codeBoxH = Math.round((isExtraDense ? 28 : (isDense ? 32 : 38)) * scale);
+            const nameBarH = Math.round((isExtraDense ? 34 : (isDense ? 40 : 48)) * scale);
+
+            loadedImages.forEach((img, i) => {
+                const col = i % layout.cols;
+                const row = Math.floor(i / layout.cols);
+                const px = gapPx + col * (cellW + gapPx);
+                const py = gapPx + row * (cellH + gapPx);
+
+                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
+
+                if (state.showCodeLabel && chunk[i].code) {
+                    const label = chunk[i].code;
+                    ctx.save();
+                    ctx.font = `700 ${codeFontSize}px Inter, sans-serif`;
+                    const tw = ctx.measureText(label).width;
+                    const boxW = Math.min(tw + codePadX * 2, cellW * 0.6);
                     const bx = px + codeOffset;
                     const by = py + codeOffset;
 
@@ -906,7 +2031,27 @@
                 }
 
                 if (state.showPriceTag) {
-// ... existing code ... -->
+                    const { main, strike } = getItemPrices(chunk[i]);
+                    if (main) {
+                        ctx.save();
+                        const pFont = Math.round((isExtraDense ? 16 : (isDense ? 20 : 24)) * scale);
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        const mainW = ctx.measureText(main).width;
+                        const bw = mainW + codePadX * 2;
+                        const bh = codeBoxH + 2;
+                        const bx = px + cellW - bw - codeOffset;
+                        const by = py + codeOffset;
+                        ctx.fillStyle = theme.priceBg;
+                        drawRoundedRect(ctx, bx, by, bw, bh, 6);
+                        ctx.fill();
+                        ctx.fillStyle = theme.priceText;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(main, bx + bw / 2, by + bh / 2 + 1);
+                        ctx.restore();
+                    }
+                }
+
                 if (state.showNameLabel && chunk[i].name) {
                     const nameText = chunk[i].name;
                     ctx.save();
@@ -929,8 +2074,8 @@
                 }
             });
 
-            drawLogoOverlayOnCanvas(ctx, 0, stageY, stageW, stageH);
-// ... existing code ... -->
+            drawLogoOverlayOnCanvas(ctx, 0, 0, stageW, stageH);
+
             if (state.showContactBar) {
                 ctx.save();
                 const barH = state.contactLine2 ? (isPortrait ? 116 : 76) : (isPortrait ? 80 : 52);
@@ -966,77 +2111,24 @@
             const theme = getActiveTheme();
             const isPortrait = height > width;
             const overlayAlpha = state.overlayOpacity / 100;
-// ... existing code ... -->
-            if (state.showCodeLabel && item.code) {
-                ctx.save();
-                ctx.font = '700 22px Inter, sans-serif';
-                const tw = ctx.measureText(item.code).width;
-                const bw = tw + 28;
-                const bh = 40;
-                const bx = 24;
-                const by = topSpace + 20;
-                ctx.fillStyle = `rgba(15, 23, 42, ${overlayAlpha})`;
-                drawRoundedRect(ctx, bx, by, bw, bh, 10);
-                ctx.fill();
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-                ctx.shadowBlur = 3;
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(item.code, bx + 14, by + bh / 2 + 1);
-                ctx.restore();
-            }
-
-            if (state.showPriceTag) {
-// ... existing code ... -->
-            if (state.showContactBar) {
-                ctx.save();
-                const by = height - bottomBarH;
-                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
-                ctx.fillRect(0, by, width, bottomBarH);
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-                ctx.shadowBlur = 3;
-                ctx.fillStyle = theme.barText;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.font = '700 22px "Kantumruy Pro", Inter, sans-serif';
-                ctx.fillText(state.contactLine1 || '', width / 2, by + (state.contactLine2 ? bottomBarH * 0.34 : bottomBarH / 2), width - 40);
-                if (state.contactLine2) {
-                    ctx.fillStyle = theme.barSubText;
-                    ctx.font = '500 19px "Kantumruy Pro", Inter, sans-serif';
-                    ctx.fillText(state.contactLine2, width / 2, by + bottomBarH * 0.72, width - 40);
-                }
-                ctx.restore();
-            }
-
-            return off;
-        }
-
-        async function buildSingleProductSlideCanvas(item, width, height) {
-            const off = document.createElement('canvas');
-            off.width = width;
-            off.height = height;
-            const ctx = off.getContext('2d');
-            const theme = getActiveTheme();
-            const isPortrait = height > width;
 
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, width, height);
 
             const img = await loadImageForCanvas(item.url, item.isLocal);
-            const topSpace = isPortrait ? 120 : 20;
+            const topSpace = isPortrait ? 110 : 20;
             const bottomBarH = state.showContactBar ? (state.contactLine2 ? 96 : 64) : 0;
             const nameAreaH = (state.showNameLabel && item.name) ? 74 : 20;
             const imgBoxH = height - topSpace - bottomBarH - nameAreaH;
 
             if (isPortrait) {
-                ctx.fillStyle = theme.outroTop;
+                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
                 ctx.fillRect(0, 0, width, topSpace);
                 ctx.fillStyle = theme.barText;
                 ctx.font = '700 26px "Kantumruy Pro", Inter, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(state.contactLine1 || 'DADING CAMBODIA', width / 2, topSpace / 2, width - 48);
+                ctx.fillText(getCleanPageName(), width / 2, topSpace / 2, width - 48);
             }
 
             drawImageFitted(ctx, img, 24, topSpace + 12, width - 48, imgBoxH - 24, state.fitMode);
@@ -1050,9 +2142,11 @@
                 const bh = 40;
                 const bx = 24;
                 const by = topSpace + 20;
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                ctx.fillStyle = `rgba(15, 23, 42, ${overlayAlpha})`;
                 drawRoundedRect(ctx, bx, by, bw, bh, 10);
                 ctx.fill();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 3;
                 ctx.fillStyle = '#ffffff';
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
@@ -1116,9 +2210,12 @@
             }
 
             if (state.showContactBar) {
+                ctx.save();
                 const by = height - bottomBarH;
-                ctx.fillStyle = theme.barBg;
+                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
                 ctx.fillRect(0, by, width, bottomBarH);
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 3;
                 ctx.fillStyle = theme.barText;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -1129,6 +2226,7 @@
                     ctx.font = '500 19px "Kantumruy Pro", Inter, sans-serif';
                     ctx.fillText(state.contactLine2, width / 2, by + bottomBarH * 0.72, width - 40);
                 }
+                ctx.restore();
             }
 
             return off;
@@ -1185,7 +2283,6 @@
             videoProgressWrap.classList.remove('hidden');
 
             try {
-                // 1. Pre-render all slides
                 const slideCanvases = [];
                 for (let i = 0; i < sourceSlides.length; i++) {
                     if (!videoRecordingActive) return;
@@ -1204,7 +2301,6 @@
                     slideCanvases.push(buildOutroSlideCanvas(width, height));
                 }
 
-                // 2. Setup MediaStream (Canvas 30fps + Optional Audio)
                 const canvasStream = videoCanvas.captureStream(30);
                 const tracks = [...canvasStream.getVideoTracks()];
 
@@ -1267,13 +2363,12 @@
                     videoProgressBar.style.width = '100%';
                     startVideoRecordBtn.disabled = false;
                     stopVideoRecordBtn.classList.add('hidden');
-                    showToast(`បង្កើតវីដេអូ .${fileExt} រួចរាល់ហើយ! អ្នកអាចមើល និងទាញយកបានភ្លាម។`, 'success', 4000);
+                    showToast(`បង្កើតវីដេអូ .${fileExt} រួចរាល់ហើយ!`, 'success', 4000);
                 };
 
                 activeMediaRecorder.start();
                 if (activeAudioSource) activeAudioSource.start(0);
 
-                // 3. Animate Slideshow
                 const ctx = videoCanvas.getContext('2d');
                 const slideMs = secPerSlide * 1000;
                 const transMs = transition === 'none' ? 0 : Math.min(450, slideMs * 0.25);
@@ -1283,7 +2378,6 @@
                 function drawFrame(now) {
                     if (!videoRecordingActive) return;
                     const elapsed = now - startTime;
-
                     if (elapsed >= totalMs) {
                         stopVideoRecording();
                         return;
@@ -1348,6 +2442,308 @@
             }
         }
 
+        // ==========================================
+        // 9. EVENT LISTENERS
+        // ==========================================
+        // Source Tabs
+        tabSheetBtn.addEventListener('click', () => {
+            panelSheet.classList.remove('hidden');
+            panelManual.classList.add('hidden');
+            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        });
+        tabManualBtn.addEventListener('click', () => {
+            panelManual.classList.remove('hidden');
+            panelSheet.classList.add('hidden');
+            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+        });
+
+        // Google Sheet & CSV
+        fetchSheetBtn.addEventListener('click', () => fetchGoogleSheetData(false));
+        csvFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    loadRowsFromCSVText(String(reader.result || ''));
+                    showToast(`បញ្ចូល CSV បានជោគជ័យ (${toKhmerNumber(state.sheetRows.length)} មុខ)!`, 'success');
+                } catch (err) {
+                    showToast(err.message || 'ឯកសារ CSV មិនត្រឹមត្រូវទេ!', 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        // Filter Tabs & Bulk Actions
+        filterTabCategoryBtn.addEventListener('click', () => {
+            state.activeFilterTab = 'category';
+            renderFilterOptions();
+        });
+        filterTabBrandBtn.addEventListener('click', () => {
+            state.activeFilterTab = 'brand';
+            renderFilterOptions();
+        });
+        filterCheckAllBtn.addEventListener('click', () => {
+            if (state.activeFilterTab === 'category') {
+                state.selectedCategories = new Set(state.categories.map(c => c.name));
+            } else {
+                state.selectedBrands = new Set(state.brands.map(b => b.name));
+            }
+            const filtered = getFilteredSheetRows();
+            state.selectedSheetIds = new Set(filtered.map(r => r.id));
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        });
+        filterUncheckAllBtn.addEventListener('click', () => {
+            if (state.activeFilterTab === 'category') {
+                state.selectedCategories.clear();
+            } else {
+                state.selectedBrands.clear();
+            }
+            state.selectedSheetIds.clear();
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        });
+
+        sheetSearchInput.addEventListener('input', renderSheetItemsList);
+        selectFirst12Btn.addEventListener('click', () => {
+            const filtered = getFilteredSheetRows();
+            state.selectedSheetIds = new Set(filtered.slice(0, 12).map(r => r.id));
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        });
+        selectFilteredBtn.addEventListener('click', () => {
+            const filtered = getFilteredSheetRows();
+            state.selectedSheetIds = new Set(filtered.map(r => r.id));
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        });
+        deselectAllBtn.addEventListener('click', () => {
+            state.selectedSheetIds.clear();
+            renderSheetItemsList();
+            syncItemsFromSheetSelection();
+        });
+
+        // Manual URLs & Local Upload
+        generateBtn.addEventListener('click', () => {
+            const lines = urlInput.value.split(/\r?\n/).map(l => l.trim()).filter(l => /^https?:\/\//i.test(l));
+            state.items = lines.map(url => ({
+                name: '',
+                code: extractCodeFromUrl(url),
+                url,
+                isLocal: false
+            }));
+            renderSheets();
+            showToast(`បានបង្កើតសន្លឹកពី ${toKhmerNumber(state.items.length)} រូប!`, 'success');
+        });
+        clearBtn.addEventListener('click', () => {
+            urlInput.value = '';
+            state.items = [];
+            renderSheets();
+        });
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
+            const localItems = files.map(file => ({
+                name: '',
+                code: file.name.replace(/\.[^.]+$/, ''),
+                url: URL.createObjectURL(file),
+                isLocal: true
+            }));
+            state.items = [...state.items, ...localItems];
+            renderSheets();
+            showToast(`បានបន្ថែម ${toKhmerNumber(localItems.length)} រូបពីម៉ាស៊ីន!`, 'success');
+        });
+
+        // Aspect Ratio & Fit Mode
+        ratioSquareBtn.addEventListener('click', () => {
+            state.aspectRatio = '1:1';
+            renderLayoutButtons();
+            renderSheets();
+        });
+        ratioPortraitBtn.addEventListener('click', () => {
+            state.aspectRatio = '9:16';
+            renderLayoutButtons();
+            renderSheets();
+        });
+
+        fitContainBtn.addEventListener('click', () => {
+            state.fitMode = 'contain';
+            fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            renderSheets();
+        });
+        fitCoverBtn.addEventListener('click', () => {
+            state.fitMode = 'cover';
+            fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+            renderSheets();
+        });
+
+        // Sliders
+        gapSlider.addEventListener('input', (e) => {
+            state.gap = parseInt(e.target.value, 10) || 0;
+            gapValueLabel.textContent = `${state.gap}px`;
+            renderSheets();
+        });
+        overlayOpacitySlider.addEventListener('input', (e) => {
+            state.overlayOpacity = parseInt(e.target.value, 10) || 50;
+            overlayOpacityLabel.textContent = `${state.overlayOpacity}%`;
+            renderSheets();
+        });
+
+        // Brand Themes
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.theme = btn.dataset.theme;
+                document.querySelectorAll('.theme-btn').forEach(b => {
+                    const isAct = b.dataset.theme === state.theme;
+                    b.className = isAct
+                        ? 'theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-xs font-bold text-slate-800 transition cursor-pointer'
+                        : 'theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition cursor-pointer';
+                });
+                renderSheets();
+            });
+        });
+
+        // Toggles
+        toggleCodeLabel.addEventListener('change', (e) => {
+            state.showCodeLabel = e.target.checked;
+            renderSheets();
+        });
+        toggleNameLabel.addEventListener('change', (e) => {
+            state.showNameLabel = e.target.checked;
+            renderSheets();
+        });
+        togglePriceTag.addEventListener('change', (e) => {
+            state.showPriceTag = e.target.checked;
+            priceOptionsWrap.classList.toggle('hidden', !state.showPriceTag);
+            renderSheets();
+        });
+        priceTypeSelect.addEventListener('change', (e) => {
+            state.priceType = e.target.value;
+            renderSheets();
+        });
+        toggleStrikePrice.addEventListener('change', (e) => {
+            state.showStrikePrice = e.target.checked;
+            renderSheets();
+        });
+
+        // Logo / Watermark
+        toggleLogoWatermark.addEventListener('change', (e) => {
+            state.showLogo = e.target.checked;
+            logoOptionsWrap.classList.toggle('hidden', !state.showLogo);
+            renderSheets();
+        });
+        logoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            logoFileName.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = () => {
+                state.logoDataUrl = String(reader.result || '');
+                const img = new Image();
+                img.onload = () => {
+                    state.logoImg = img;
+                    renderSheets();
+                };
+                img.src = state.logoDataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+        logoPosCornerBtn.addEventListener('click', () => {
+            state.logoPosition = 'corner';
+            logoPosCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white cursor-pointer';
+            logoPosCenterBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+            renderSheets();
+        });
+        logoPosCenterBtn.addEventListener('click', () => {
+            state.logoPosition = 'center';
+            logoPosCenterBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-indigo-600 text-white cursor-pointer';
+            logoPosCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+            renderSheets();
+        });
+        logoOpacitySlider.addEventListener('input', (e) => {
+            state.logoOpacity = parseInt(e.target.value, 10) || 70;
+            logoOpacityLabel.textContent = `${state.logoOpacity}%`;
+            renderSheets();
+        });
+
+        // Center Badge & Contact Bar
+        toggleCenterBadge.addEventListener('change', (e) => {
+            state.showCenterBadge = e.target.checked;
+            centerBadgeInputWrap.classList.toggle('hidden', !state.showCenterBadge);
+            renderSheets();
+        });
+        centerBadgeText.addEventListener('input', (e) => {
+            state.centerBadgeText = e.target.value;
+            renderSheets();
+        });
+        toggleContactBar.addEventListener('change', (e) => {
+            state.showContactBar = e.target.checked;
+            contactBarInputWrap.classList.toggle('hidden', !state.showContactBar);
+            renderSheets();
+        });
+        contactLine1.addEventListener('input', (e) => {
+            state.contactLine1 = e.target.value;
+            renderSheets();
+        });
+        contactLine2.addEventListener('input', (e) => {
+            state.contactLine2 = e.target.value;
+            renderSheets();
+        });
+
+        // Download All PNGs & ZIP
+        downloadAllBtn.addEventListener('click', async () => {
+            const chunks = getSheetChunks();
+            if (chunks.length === 0) return;
+            downloadAllBtn.disabled = true;
+            const origHtml = downloadAllBtn.innerHTML;
+            try {
+                for (let i = 0; i < chunks.length; i++) {
+                    downloadAllBtn.textContent = `កំពុងទាញ ${i + 1}/${chunks.length}...`;
+                    await exportSheetToPNG(chunks[i], i);
+                    await new Promise(r => setTimeout(r, 350));
+                }
+                showToast(`ទាញយក ${toKhmerNumber(chunks.length)} សន្លឹកបានជោគជ័យ!`, 'success');
+            } finally {
+                downloadAllBtn.disabled = false;
+                downloadAllBtn.innerHTML = origHtml;
+            }
+        });
+        downloadZipBtn.addEventListener('click', downloadAllSheetsAsZip);
+
+        // Caption Modal Events
+        openCaptionModalBtn.addEventListener('click', () => {
+            updateCaptionPreview();
+            captionModal.classList.remove('hidden');
+        });
+        closeCaptionModalBtn.addEventListener('click', () => captionModal.classList.add('hidden'));
+        captionModal.addEventListener('click', (e) => {
+            if (e.target === captionModal) captionModal.classList.add('hidden');
+        });
+        document.querySelectorAll('.caption-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.activeCaptionTab = btn.dataset.cap;
+                updateCaptionPreview();
+            });
+        });
+        copyCaptionBtn.addEventListener('click', () => {
+            captionPreviewArea.select();
+            captionPreviewArea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('បានចម្លង Caption រួចរាល់! អ្នកអាច Paste លើ Facebook បានភ្លាម។', 'success');
+            } catch {
+                showToast('សូមចុច Ctrl+C ដើម្បីចម្លង Caption។', 'warning');
+            }
+        });
+
+        // Video Modal Events
         openVideoModalBtn.addEventListener('click', () => {
             videoRatioSelect.value = state.aspectRatio;
             const supportsMp4 = typeof MediaRecorder !== 'undefined' && (
@@ -1370,7 +2766,6 @@
                 videoModal.classList.add('hidden');
             }
         });
-
         videoDurationInput.addEventListener('input', (e) => {
             videoDurationLabel.textContent = `${e.target.value} វិនាទី`;
             updateVideoSlideSummary();
@@ -1378,7 +2773,6 @@
         videoModeSelect.addEventListener('change', updateVideoSlideSummary);
         videoMaxSlidesInput.addEventListener('input', updateVideoSlideSummary);
         videoOutroToggle.addEventListener('change', updateVideoSlideSummary);
-
         videoAudioInput.addEventListener('change', (e) => {
             const file = e.target.files?.[0];
             if (file) {
@@ -1386,7 +2780,6 @@
                 videoAudioName.textContent = file.name;
             }
         });
-
         startVideoRecordBtn.addEventListener('click', startVideoRecording);
         stopVideoRecordBtn.addEventListener('click', stopVideoRecording);
 
