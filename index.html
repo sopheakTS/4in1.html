@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>បង្កើតរូប ៤ ក្នុង ១ សន្លឹក (4-in-1 Collage Maker)</title>
+    <title>បង្កើតរូបច្រើនក្នុង ១ សន្លឹក (Multi-Grid Collage & Video Maker)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Kantumruy Pro for crisp Khmer typography & Inter for codes/numbers -->
+    <!-- JSZip for 1-Click ZIP Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Google Fonts: Kantumruy Pro & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Kantumruy Pro', 'Inter', sans-serif;
         }
-        /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -29,7 +30,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* Print styles so users can also print/save as PDF cleanly */
         @media print {
             body {
                 background: white !important;
@@ -54,7 +54,6 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                    <!-- 2x2 Grid Icon -->
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
                         <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
@@ -64,7 +63,7 @@
                 </div>
                 <div>
                     <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">បង្កើតរូបច្រើនក្នុង ១ សន្លឹក</h1>
-                    <p class="text-xs text-slate-500">Multi-Grid Collage Maker (2–12 រូប) • 1080×1080px សម្រាប់ Facebook</p>
+                    <p class="text-xs text-slate-500">Multi-Grid Collage Maker (2–12 រូប) • 1080×1080px & Video សម្រាប់ Facebook</p>
                 </div>
             </div>
 
@@ -86,10 +85,10 @@
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- LEFT / TOP PANEL: Input & Controls -->
+            <!-- LEFT PANEL: Input & Controls -->
             <aside class="lg:col-span-4 xl:col-span-4 space-y-5 no-print">
-                
-                <!-- Card 1: Google Sheet (Col A, C, O) & Manual URLs -->
+
+                <!-- Card 1: Google Sheet & Manual URLs -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
                     <div class="flex items-center justify-between">
                         <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -109,7 +108,7 @@
                         </button>
                     </div>
 
-                    <!-- TAB 1: Google Sheet Importer (Columns A, C, O) -->
+                    <!-- TAB 1: Google Sheet Importer -->
                     <div id="panelSheet" class="space-y-3">
                         <div class="space-y-1.5">
                             <label for="sheetUrlInput" class="block text-xs font-semibold text-slate-700">តំណភ្ជាប់ Google Sheet</label>
@@ -120,7 +119,7 @@
                         </div>
 
                         <div class="flex gap-2">
-                            <input type="text" id="sheetNameInput" placeholder="ឈ្មោះ Tab (ឧ. Sheet1 - ទុកទទេសម្រាប់ Tab ទី១)"
+                            <input type="text" id="sheetNameInput" placeholder="ឈ្មោះ Tab (ទុកទទេ = Tab ទី១)"
                                 class="flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3 py-2 text-xs text-slate-700 outline-none">
                             <button type="button" id="fetchSheetBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -131,15 +130,13 @@
                         </div>
 
                         <div class="flex items-center justify-between text-[11px] text-slate-500 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3 py-2">
-                            <span>ទាញយក៖ <strong class="text-indigo-700">A</strong> (ឈ្មោះ) • <strong class="text-indigo-700">C</strong> (កូដ) • <strong class="text-indigo-700">I</strong> (ប្រេន) • <strong class="text-indigo-700">J</strong> (ប្រភេទ) • <strong class="text-indigo-700">O</strong> (រូបភាព)</span>
+                            <span>ទាញយក៖ <strong class="text-indigo-700">A</strong> (ឈ្មោះ) • <strong class="text-indigo-700">C</strong> (កូដ) • <strong class="text-indigo-700">F,G,H,P</strong> (តម្លៃ) • <strong class="text-indigo-700">I,J</strong> (ប្រេន/ប្រភេទ) • <strong class="text-indigo-700">O</strong> (រូប)</span>
                         </div>
 
-                        <!-- Sheet Search & Selection List -->
+                        <!-- Sheet Search & Filter List -->
                         <div id="sheetListSection" class="hidden space-y-3 pt-1">
-
                             <!-- Brand (Col I) & Category (Col J) Filter Card -->
                             <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm space-y-3">
-                                <!-- Switcher: Category (J) vs Brand (I) -->
                                 <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
                                     <button type="button" id="filterTabCategoryBtn" class="py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm">
                                         ប្រភេទ (ជួរ J)
@@ -149,7 +146,6 @@
                                     </button>
                                 </div>
 
-                                <!-- Card Header with Layers Icon & X/Y Badge -->
                                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                                     <div class="flex items-center gap-2 min-w-0">
                                         <svg class="w-4 h-4 text-rose-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -160,7 +156,6 @@
                                     <span id="filterCountPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-100 shrink-0">0/0</span>
                                 </div>
 
-                                <!-- Check All / Uncheck All Row -->
                                 <div class="flex items-center justify-between text-xs px-0.5">
                                     <button type="button" id="filterCheckAllBtn" class="inline-flex items-center gap-1.5 text-rose-600 hover:text-rose-700 font-semibold transition cursor-pointer">
                                         <span class="w-4 h-4 rounded border border-rose-400 bg-rose-50 flex items-center justify-center text-[10px]">✓</span>
@@ -173,10 +168,7 @@
                                     </button>
                                 </div>
 
-                                <!-- Scrollable Checkbox List -->
-                                <div id="filterOptionsList" class="max-h-52 overflow-y-auto space-y-1 pr-1">
-                                    <!-- Dynamic Brand / Category checkboxes -->
-                                </div>
+                                <div id="filterOptionsList" class="max-h-52 overflow-y-auto space-y-1 pr-1"></div>
                             </div>
 
                             <div class="relative">
@@ -196,9 +188,7 @@
                                 </div>
                             </div>
 
-                            <div id="sheetItemsList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/40">
-                                <!-- Dynamic rows from Google Sheet -->
-                            </div>
+                            <div id="sheetItemsList" class="max-h-64 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/40"></div>
                         </div>
 
                         <!-- CSV Fallback Upload -->
@@ -223,13 +213,13 @@
                             class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3 text-xs font-mono text-slate-700 transition outline-none resize-y"></textarea>
 
                         <div class="grid grid-cols-2 gap-2.5">
-                            <button id="generateBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                            <button type="button" id="generateBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                                 </svg>
-                                <span>បង្កើតរូប ៤ ក្នុង ១</span>
+                                <span>បង្កើតសន្លឹករូបភាព</span>
                             </button>
-                            <button id="clearBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-sm font-medium transition cursor-pointer">
+                            <button type="button" id="clearBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-sm font-medium transition cursor-pointer">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                 </svg>
@@ -237,14 +227,12 @@
                             </button>
                         </div>
 
-                        <!-- Divider -->
                         <div class="relative flex items-center py-1">
                             <div class="flex-grow border-t border-slate-200"></div>
                             <span class="flex-shrink mx-3 text-xs text-slate-400">ឬ ជ្រើសរើសរូបពីម៉ាស៊ីន</span>
                             <div class="flex-grow border-t border-slate-200"></div>
                         </div>
 
-                        <!-- Local File Upload -->
                         <label for="fileInput" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/40 rounded-xl cursor-pointer transition text-center">
                             <svg class="w-6 h-6 text-indigo-500 mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
@@ -263,7 +251,7 @@
                         ការកំណត់រចនាប័ទ្ម (Style Controls)
                     </h2>
 
-                    <!-- Grid Layout Selector (2, 4, 6, 8, 9, 12 per sheet) -->
+                    <!-- Grid Layout Selector -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <label class="block text-xs font-semibold text-slate-700">ចំនួនរូបក្នុង ១ សន្លឹក (Grid Layout)</label>
@@ -303,7 +291,88 @@
 
                     <hr class="border-slate-100">
 
-                    <!-- Toggle: Show Filename / Code Label -->
+                    <!-- 1-Click Brand Themes -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-700">ពណ៌ Theme តាមប្រេន (1-Click Theme)</label>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" data-theme="dading" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-xs font-bold text-slate-800 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-red-700 shrink-0"></span>
+                                <span>DADING ក្រហម</span>
+                            </button>
+                            <button type="button" data-theme="bestir" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-amber-50 text-xs font-bold text-slate-800 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-amber-400 border border-slate-900 shrink-0"></span>
+                                <span>BESTIR លឿង-ខ្មៅ</span>
+                            </button>
+                            <button type="button" data-theme="promo" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 text-xs font-bold text-slate-800 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-red-600 to-amber-400 shrink-0"></span>
+                                <span>PROMO ក្រហម-មាស</span>
+                            </button>
+                            <button type="button" data-theme="blue" class="theme-btn flex items-center gap-2 px-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-blue-50 text-xs font-bold text-slate-800 transition cursor-pointer">
+                                <span class="w-3.5 h-3.5 rounded-full bg-blue-800 shrink-0"></span>
+                                <span>ខៀវស្តង់ដារ</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Toggle: Show Price Tag (Col F, G, H, P) -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">បង្ហាញស្លាកតម្លៃ (ជួរ F, G, H, P)</p>
+                                <p class="text-[11px] text-slate-500">បង្ហាញតម្លៃទំនិញនៅជ្រុងខាងលើស្ដាំ</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="togglePriceTag" class="sr-only peer">
+                                <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                            </label>
+                        </div>
+                        <div id="priceOptionsWrap" class="hidden space-y-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <select id="priceTypeSelect" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 outline-none">
+                                <option value="sale">តម្លៃលក់រាយ — Sale Price (ជួរ F)</option>
+                                <option value="vip">តម្លៃ VIP — VIP Price (ជួរ G)</option>
+                                <option value="vip10">តម្លៃ VIP 10% (ជួរ H)</option>
+                            </select>
+                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                                <input type="checkbox" id="toggleStrikePrice" checked class="w-4 h-4 rounded accent-indigo-600">
+                                <span>បង្ហាញតម្លៃដើមឆូតចោល (Out sale 35% ជួរ P)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Logo / Watermark Upload -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Logo ហាង / Watermark</p>
+                                <p class="text-[11px] text-slate-500">ការពារគេលួចរូប និងបង្កើនទំនុកចិត្ត</p>
+                            </div>
+                            <button type="button" id="removeLogoBtn" class="hidden text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">ដក Logo ចេញ</button>
+                        </div>
+                        <label for="logoFileInput" class="flex items-center justify-center gap-2 w-full py-2 px-3 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/30 rounded-xl cursor-pointer transition text-xs text-slate-600">
+                            <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span id="logoFileName" class="truncate">បញ្ចូលរូប Logo (PNG / JPG)</span>
+                            <input id="logoFileInput" type="file" accept="image/*" class="hidden">
+                        </label>
+                        <div id="logoOptionsWrap" class="hidden space-y-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" id="logoModeCornerBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer">ជ្រុងខាងលើស្ដាំ</button>
+                                <button type="button" id="logoModeWatermarkBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Watermark កណ្ដាល</button>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-600">
+                                <span>កម្រិតច្បាស់ (Opacity)</span>
+                                <span id="logoOpacityLabel" class="font-mono font-bold text-indigo-600">85%</span>
+                            </div>
+                            <input id="logoOpacitySlider" type="range" min="10" max="100" step="5" value="85" class="w-full accent-indigo-600 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Toggle: Show Code Label -->
                     <div class="flex items-center justify-between gap-3">
                         <div>
                             <p class="text-xs font-semibold text-slate-800">បង្ហាញលេខកូដ (ជួរ C)</p>
@@ -315,7 +384,7 @@
                         </label>
                     </div>
 
-                    <!-- Toggle: Show Product Name Label (Column A) -->
+                    <!-- Toggle: Show Product Name Label -->
                     <div class="flex items-center justify-between gap-3">
                         <div>
                             <p class="text-xs font-semibold text-slate-800">បង្ហាញឈ្មោះទំនិញ (ជួរ A)</p>
@@ -332,7 +401,7 @@
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <p class="text-xs font-semibold text-slate-800">ស្លាកប្រូម៉ូសិនកណ្ដាល (Center Badge)</p>
-                                <p class="text-[11px] text-slate-500">បង្ហាញប្រអប់កាដូពណ៌ក្រហមនៅចំកណ្ដាល</p>
+                                <p class="text-[11px] text-slate-500">បង្ហាញប្រអប់កាដូនៅចំកណ្ដាល</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer shrink-0">
                                 <input type="checkbox" id="toggleCenterBadge" class="sr-only peer">
@@ -340,7 +409,7 @@
                             </label>
                         </div>
                         <div id="centerBadgeInputWrap" class="hidden">
-                            <input type="text" id="centerBadgeText" value="FREE GIFT" placeholder="បញ្ចូលអក្សរ (ឧ. FREE GIFT)"
+                            <input type="text" id="centerBadgeText" value="ស្តុកថ្មីក្ដៅៗ" placeholder="បញ្ចូលអក្សរ (ឧ. ស្តុកថ្មីក្ដៅៗ)"
                                 class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-indigo-500 px-3 py-2 text-xs font-semibold text-slate-800 outline-none">
                         </div>
                     </div>
@@ -367,28 +436,43 @@
                 </section>
             </aside>
 
-            <!-- RIGHT / MAIN PANEL: Output Preview -->
+            <!-- RIGHT PANEL: Output Preview -->
             <section class="lg:col-span-8 xl:col-span-8 space-y-5">
-                <!-- Preview Header -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
                     <div>
                         <h2 class="text-base font-bold text-slate-900">លទ្ធផលសន្លឹករូបភាព (Preview)</h2>
                         <p id="summaryText" class="text-xs text-slate-500 mt-0.5">កំពុងរៀបចំ...</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button id="downloadAllBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="openCaptionModalBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                            </svg>
+                            <span>Caption FB</span>
+                        </button>
+                        <button type="button" id="openVideoModalBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>បង្កើតវីដេអូ</span>
+                        </button>
+                        <button type="button" id="downloadZipBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+                            </svg>
+                            <span>ទាញយក ZIP</span>
+                        </button>
+                        <button type="button" id="downloadAllBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
-                            <span>ទាញយកទាំងអស់ (Download All)</span>
+                            <span>ទាញយក PNG ទាំងអស់</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Sheets Grid Container -->
-                <div id="sheetsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Sheets will be dynamically rendered here -->
-                </div>
+                <div id="sheetsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
                 <!-- Empty State -->
                 <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center space-y-3">
@@ -398,7 +482,7 @@
                         </svg>
                     </div>
                     <h3 class="text-sm font-bold text-slate-800">មិនទាន់មានរូបភាពនៅឡើយទេ</h3>
-                    <p class="text-xs text-slate-500 max-w-sm mx-auto">សូមបិទភ្ជាប់តំណភ្ជាប់រូបភាពនៅប្រអប់ខាងឆ្វេង ឬជ្រើសរើសរូបភាពពីម៉ាស៊ីនរបស់អ្នក ដើម្បីបង្កើតសន្លឹករូប ៤ ក្នុង ១។</p>
+                    <p class="text-xs text-slate-500 max-w-sm mx-auto">សូមទាញទិន្នន័យពី Google Sheet ឬបិទភ្ជាប់តំណភ្ជាប់រូបភាពនៅប្រអប់ខាងឆ្វេង ដើម្បីបង្កើតសន្លឹករូបភាព។</p>
                 </div>
             </section>
 
@@ -408,21 +492,190 @@
     <!-- Hidden Canvas for 1080x1080 High-Res PNG Export -->
     <canvas id="exportCanvas" width="1080" height="1080" class="hidden"></canvas>
 
+    <!-- Video Slideshow Maker Modal -->
+    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">បង្កើតវីដេអូ Slideshow (Facebook / Reels / TikTok)</h3>
+                        <p id="videoSlideInfo" class="text-[11px] text-slate-500">បំប្លែងសន្លឹករូបភាព ឬទំនិញរបស់អ្នកទៅជាវីដេអូដោយស្វ័យប្រវត្តិ</p>
+                    </div>
+                </div>
+                <button type="button" id="closeVideoModalBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">របៀបបង្ហាញក្នុងវីដេអូ</label>
+                        <select id="videoModeSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-rose-500 px-3 py-2 text-xs font-medium text-slate-800 outline-none">
+                            <option value="sheets">តាមសន្លឹករូបភាព (២×២ / ៣×៣ / ៤×៣...)</option>
+                            <option value="single">បង្ហាញម្ដង ១ ទំនិញ (Single Product)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">ទំហំវីដេអូ (Aspect Ratio)</label>
+                        <select id="videoRatioSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-rose-500 px-3 py-2 text-xs font-medium text-slate-800 outline-none">
+                            <option value="1:1">1:1 ការ៉េ — Facebook Feed (720×720)</option>
+                            <option value="9:16">9:16 បញ្ឈរ — Reels / TikTok (720×1280)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <label for="videoDurationInput" class="text-xs font-semibold text-slate-700">រយៈពេលក្នុង ១ ស្លាយ</label>
+                            <span id="videoDurationLabel" class="text-xs font-mono font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">2.5 វិនាទី</span>
+                        </div>
+                        <input id="videoDurationInput" type="range" min="1.5" max="5" step="0.5" value="2.5" class="w-full accent-rose-600 cursor-pointer">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">ចលនាប្ដូររូប (Transition)</label>
+                        <select id="videoTransitionSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-rose-500 px-3 py-2 text-xs font-medium text-slate-800 outline-none">
+                            <option value="fade">រលាយចូលគ្នា + ពង្រីកស្រាល (Fade & Zoom)</option>
+                            <option value="slide">រំកិលពីស្ដាំទៅឆ្វេង (Slide Left)</option>
+                            <option value="none">ប្ដូររូបធម្មតា (Cut)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="videoMaxSlidesInput" class="block text-xs font-semibold text-slate-700">ចំនួនស្លាយអតិបរមា</label>
+                        <input id="videoMaxSlidesInput" type="number" min="1" max="50" value="15"
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-rose-500 px-3 py-2 text-xs font-mono text-slate-800 outline-none">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-700">ភ្លេងផ្ទៃខាងក្រោយ (ស្រេចចិត្ត - MP3/WAV)</label>
+                        <label for="videoAudioInput" class="flex items-center justify-between gap-2 w-full px-3 py-2 border border-dashed border-slate-300 hover:border-rose-400 hover:bg-rose-50/30 rounded-xl cursor-pointer transition text-xs text-slate-600">
+                            <span id="videoAudioName" class="truncate">ជ្រើសរើសឯកសារភ្លេង (មិនដាក់ក៏បាន)</span>
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold shrink-0">រើសភ្លេង</span>
+                            <input id="videoAudioInput" type="file" accept="audio/*" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="space-y-2 rounded-xl bg-slate-50 border border-slate-200 p-3">
+                        <label class="flex items-center justify-between gap-2 cursor-pointer">
+                            <span class="text-xs font-semibold text-slate-800">បន្ថែមស្លាយបញ្ចប់ (Outro Slide)</span>
+                            <input type="checkbox" id="videoOutroToggle" checked class="w-4 h-4 rounded accent-rose-600 cursor-pointer">
+                        </label>
+                        <input type="text" id="videoOutroCta" value="កម្ម៉ង់ទិញឥឡូវនេះ! ដឹកជញ្ជូនទូទាំង ២៥ ខេត្ត-ក្រុង 🚚"
+                            placeholder="ពាក្យបញ្ចប់ក្នុងវីដេអូ..."
+                            class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none">
+                    </div>
+
+                    <div class="pt-1 flex flex-col gap-2">
+                        <button type="button" id="startVideoRecordBtn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="7"></circle>
+                            </svg>
+                            <span>ចាប់ផ្ដើមបង្កើតវីដេអូ</span>
+                        </button>
+                        <button type="button" id="stopVideoRecordBtn" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                            <span>បញ្ឈប់ការថត (Stop)</span>
+                        </button>
+                        <a id="downloadVideoLink" href="#" download="product-slideshow.webm" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer text-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>ទាញយកវីដេអូ (Download Video)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 flex flex-col items-center space-y-3">
+                    <div class="w-full rounded-2xl bg-slate-900 p-3 flex items-center justify-center min-h-[300px] sm:min-h-[360px] relative overflow-hidden">
+                        <div id="videoPlaceholder" class="text-center text-slate-400 space-y-2 p-6">
+                            <svg class="w-10 h-10 mx-auto text-slate-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <p class="text-xs">ចុច <strong>"ចាប់ផ្ដើមបង្កើតវីដេអូ"</strong> ដើម្បីមើល និងទាញយកវីដេអូ</p>
+                        </div>
+                        <canvas id="videoCanvas" width="720" height="720" class="hidden max-h-[400px] w-auto rounded-xl shadow-lg bg-white"></canvas>
+                        <video id="videoPreviewPlayer" controls playsinline class="hidden max-h-[400px] w-auto rounded-xl shadow-lg bg-black"></video>
+                    </div>
+
+                    <div id="videoProgressWrap" class="hidden w-full space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="videoProgressText" class="font-medium text-slate-700">កំពុងរៀបចំរូបភាព...</span>
+                            <span id="videoProgressPercent" class="font-mono font-bold text-rose-600">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div id="videoProgressBar" class="h-full bg-rose-600 transition-all duration-150 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook Caption Generator Modal -->
+    <div id="captionModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">គំរូ Caption សម្រាប់បង្ហោះ Facebook</h3>
+                        <p class="text-[11px] text-slate-500">ប្ដូរឈ្មោះផេក និងលេខទូរស័ព្ទដោយស្វ័យប្រវត្តិ • ចុច Copy យកទៅបង្ហោះភ្លាម</p>
+                    </div>
+                </div>
+                <button type="button" id="closeCaptionModalBtn" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" data-cap="full" class="caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer">១. ពេញលេញ</button>
+                    <button type="button" data-cap="ads" class="caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">២. Boost Ads</button>
+                    <button type="button" data-cap="pro" class="caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">៣. ជាងជំនាញ</button>
+                    <button type="button" data-cap="short" class="caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">៤. ខ្លីបំផុត</button>
+                </div>
+
+                <textarea id="captionPreviewArea" rows="11" class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-800 outline-none resize-y"></textarea>
+
+                <div class="flex items-center justify-end gap-2">
+                    <button type="button" id="copyCaptionBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                        </svg>
+                        <span>ចម្លង Caption (Copy)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         // ==========================================
-        // 1. INITIAL DATA & APPLICATION STATE
+        // 1. CONFIGURATION & APPLICATION STATE
         // ==========================================
-        const DEFAULT_URLS = [
-            "https://i.ibb.co/k6G0Ccp1/BE211231.webp",
-            "https://i.ibb.co/HDtGmYJM/BE-P0961.webp",
-            "https://i.ibb.co/DP0BsVJJ/BE610405.webp",
-            "https://i.ibb.co/5XR8f2jN/BE-P0962.webp",
-            "https://i.ibb.co/m5VwLZgY/BE610403.webp",
-            "https://i.ibb.co/0jFtbC9C/BE610404.webp",
-            "https://i.ibb.co/398MHcg8/BE610406.webp",
-            "https://i.ibb.co/pvjgHznW/BE610205.webp",
-            "https://i.ibb.co/Kp2LTFZn/BE610407.webp",
-            "https://i.ibb.co/r2523YQ8/BE610207.webp"
+        const DEFAULT_FALLBACK_ITEMS = [
+            { name: 'ជើងទ្រឡាស៊ែរ 1.2m', code: 'BE211231', brand: 'BESTIR', category: 'ឡាស៊ែរ', salePrice: '$5.80', vipPrice: '$3.80', vip10Price: '$5.22', outSalePrice: '$9.67', url: 'https://i.ibb.co/k6G0Ccp1/BE211231.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានមួលវីសប្រើថ្ម (16V / 45N.M)', code: 'BE-P0961', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$32', vipPrice: '$25', vip10Price: '$28.80', outSalePrice: '$53.33', url: 'https://i.ibb.co/HDtGmYJM/BE-P0961.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានមួលវីសប្រើថ្ម (16V / 180N.M)', code: 'BE610405', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$42', vipPrice: '$32', vip10Price: '$37.80', outSalePrice: '$70', url: 'https://i.ibb.co/DP0BsVJJ/BE610405.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានមួលវីសប្រើថ្ម (21V / 45N.M)', code: 'BE-P0962', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$34', vipPrice: '$27', vip10Price: '$30.60', outSalePrice: '$56.67', url: 'https://i.ibb.co/5XR8f2jN/BE-P0962.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានមួលវីសប្រើថ្ម (21V / 65N.M)', code: 'BE610403', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$42', vipPrice: '$33', vip10Price: '$37.80', outSalePrice: '$70', url: 'https://i.ibb.co/m5VwLZgY/BE610403.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានមួលវីសប្រើថ្ម (21V / 90N.M)', code: 'BE610404', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$58', vipPrice: '$45', vip10Price: '$52.20', outSalePrice: '$96.67', url: 'https://i.ibb.co/0jFtbC9C/BE610404.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានដោះប្រឡុងប្រើថ្ម (21V / 380N.M)', code: 'BE610406', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$58', vipPrice: '$46', vip10Price: '$52.20', outSalePrice: '$96.67', url: 'https://i.ibb.co/398MHcg8/BE610406.webp', isLocal: false },
+            { name: 'ម៉ូទ័រស្វានដោះប្រឡុងប្រើថ្ម (21V / 500N.M)', code: 'BE610205', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$76', vipPrice: '$62', vip10Price: '$68.40', outSalePrice: '$126.67', url: 'https://i.ibb.co/pvjgHznW/BE610205.webp', isLocal: false }
         ];
 
         const LAYOUTS = {
@@ -434,22 +687,89 @@
             12: { count: 12, cols: 4, rows: 3, label: '១២ រូប (4×3)' }
         };
 
+        const THEMES = {
+            dading: {
+                name: 'DADING',
+                barBg: 'rgba(127, 29, 29, 0.96)',
+                barText: '#ffffff',
+                barSubText: '#fee2e2',
+                badgeBg: '#dc2626',
+                badgeBorder: '#f87171',
+                badgeText: '#ffffff',
+                priceBg: '#dc2626',
+                priceText: '#ffffff',
+                outroTop: '#7f1d1d',
+                outroBot: '#450a0a',
+                accent: '#fca5a5'
+            },
+            bestir: {
+                name: 'BESTIR',
+                barBg: '#0f172a',
+                barText: '#facc15',
+                barSubText: '#ffffff',
+                badgeBg: '#facc15',
+                badgeBorder: '#0f172a',
+                badgeText: '#0f172a',
+                priceBg: '#facc15',
+                priceText: '#0f172a',
+                outroTop: '#0f172a',
+                outroBot: '#1e293b',
+                accent: '#facc15'
+            },
+            promo: {
+                name: 'PROMO',
+                barBg: '#991b1b',
+                barText: '#fde047',
+                barSubText: '#ffffff',
+                badgeBg: '#b91c1c',
+                badgeBorder: '#fbbf24',
+                badgeText: '#fef08a',
+                priceBg: '#b91c1c',
+                priceText: '#fde047',
+                outroTop: '#991b1b',
+                outroBot: '#7c2d12',
+                accent: '#fbbf24'
+            },
+            blue: {
+                name: 'BLUE',
+                barBg: '#1e3a8a',
+                barText: '#ffffff',
+                barSubText: '#dbeafe',
+                badgeBg: '#2563eb',
+                badgeBorder: '#93c5fd',
+                badgeText: '#ffffff',
+                priceBg: '#2563eb',
+                priceText: '#ffffff',
+                outroTop: '#1e3a8a',
+                outroBot: '#0f172a',
+                accent: '#60a5fa'
+            }
+        };
+
         const state = {
-            items: [], // Array of { name: string, code: string, brand: string, category: string, url: string, isLocal: boolean }
-            sheetRows: [], // All valid rows fetched from Google Sheet (Col A, C, I, J, O)
-            selectedSheetIds: new Set(), // Selected row indices from sheetRows
-            activeFilterTab: 'category', // 'category' (Col J) | 'brand' (Col I)
-            categories: [], // Array of { name: string, count: number }
-            brands: [], // Array of { name: string, count: number }
+            items: [],
+            sheetRows: [],
+            selectedSheetIds: new Set(),
+            activeFilterTab: 'category',
+            categories: [],
+            brands: [],
             selectedCategories: new Set(),
             selectedBrands: new Set(),
-            perSheet: 4, // 2 | 4 | 6 | 8 | 9 | 12
-            fitMode: 'contain', // 'contain' | 'cover'
-            gap: 4, // 0 to 16 px (scaled proportionally for 1080px export)
+            perSheet: 4,
+            theme: 'dading',
+            fitMode: 'contain',
+            gap: 4,
             showCodeLabel: true,
             showNameLabel: true,
+            showPriceTag: false,
+            priceType: 'sale',
+            showStrikePrice: true,
+            logoDataUrl: null,
+            logoImgObj: null,
+            logoMode: 'corner',
+            logoOpacity: 85,
             showCenterBadge: false,
-            centerBadgeText: 'FREE GIFT',
+            centerBadgeText: 'ស្តុកថ្មីក្ដៅៗ',
             showContactBar: true,
             contactLine1: 'FACEBOOK PAGE: DADING CAMBODIA',
             contactLine2: '📞 078 979197 (Telegram)  |  078 979197'
@@ -497,6 +817,21 @@
 
         const toggleCodeLabel = document.getElementById('toggleCodeLabel');
         const toggleNameLabel = document.getElementById('toggleNameLabel');
+        const togglePriceTag = document.getElementById('togglePriceTag');
+        const priceOptionsWrap = document.getElementById('priceOptionsWrap');
+        const priceTypeSelect = document.getElementById('priceTypeSelect');
+        const toggleStrikePrice = document.getElementById('toggleStrikePrice');
+        const themeBtns = document.querySelectorAll('.theme-btn');
+
+        const logoFileInput = document.getElementById('logoFileInput');
+        const logoFileName = document.getElementById('logoFileName');
+        const removeLogoBtn = document.getElementById('removeLogoBtn');
+        const logoOptionsWrap = document.getElementById('logoOptionsWrap');
+        const logoModeCornerBtn = document.getElementById('logoModeCornerBtn');
+        const logoModeWatermarkBtn = document.getElementById('logoModeWatermarkBtn');
+        const logoOpacitySlider = document.getElementById('logoOpacitySlider');
+        const logoOpacityLabel = document.getElementById('logoOpacityLabel');
+
         const toggleCenterBadge = document.getElementById('toggleCenterBadge');
         const centerBadgeInputWrap = document.getElementById('centerBadgeInputWrap');
         const centerBadgeText = document.getElementById('centerBadgeText');
@@ -509,195 +844,125 @@
         const sheetsContainer = document.getElementById('sheetsContainer');
         const emptyState = document.getElementById('emptyState');
         const summaryText = document.getElementById('summaryText');
+        const openCaptionModalBtn = document.getElementById('openCaptionModalBtn');
+        const openVideoModalBtn = document.getElementById('openVideoModalBtn');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
         const downloadAllBtn = document.getElementById('downloadAllBtn');
         const exportCanvas = document.getElementById('exportCanvas');
         const toastContainer = document.getElementById('toastContainer');
 
-        // ==========================================
-        // 3. HELPER FUNCTIONS
-        // ==========================================
+        // Video Modal Elements
+        const videoModal = document.getElementById('videoModal');
+        const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
+        const videoSlideInfo = document.getElementById('videoSlideInfo');
+        const videoModeSelect = document.getElementById('videoModeSelect');
+        const videoRatioSelect = document.getElementById('videoRatioSelect');
+        const videoDurationInput = document.getElementById('videoDurationInput');
+        const videoDurationLabel = document.getElementById('videoDurationLabel');
+        const videoTransitionSelect = document.getElementById('videoTransitionSelect');
+        const videoMaxSlidesInput = document.getElementById('videoMaxSlidesInput');
+        const videoAudioInput = document.getElementById('videoAudioInput');
+        const videoAudioName = document.getElementById('videoAudioName');
+        const videoOutroToggle = document.getElementById('videoOutroToggle');
+        const videoOutroCta = document.getElementById('videoOutroCta');
+        const startVideoRecordBtn = document.getElementById('startVideoRecordBtn');
+        const stopVideoRecordBtn = document.getElementById('stopVideoRecordBtn');
+        const downloadVideoLink = document.getElementById('downloadVideoLink');
+        const videoPlaceholder = document.getElementById('videoPlaceholder');
+        const videoCanvas = document.getElementById('videoCanvas');
+        const videoPreviewPlayer = document.getElementById('videoPreviewPlayer');
+        const videoProgressWrap = document.getElementById('videoProgressWrap');
+        const videoProgressText = document.getElementById('videoProgressText');
+        const videoProgressPercent = document.getElementById('videoProgressPercent');
+        const videoProgressBar = document.getElementById('videoProgressBar');
 
-        /**
-         * Convert Arabic numerals to Khmer numerals
-         */
+        // Caption Modal Elements
+        const captionModal = document.getElementById('captionModal');
+        const closeCaptionModalBtn = document.getElementById('closeCaptionModalBtn');
+        const captionTabBtns = document.querySelectorAll('.caption-tab-btn');
+        const captionPreviewArea = document.getElementById('captionPreviewArea');
+        const copyCaptionBtn = document.getElementById('copyCaptionBtn');
+        let activeCaptionKey = 'full';
+
+        // ==========================================
+        // 3. HELPER FUNCTIONS & CSV PARSING
+        // ==========================================
         function toKhmerNumber(num) {
             const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
             return String(num).replace(/\d/g, d => khmerDigits[d]);
         }
 
-        /**
-         * Extract Column A (0: Name), Column C (2: Code), Column I (8: Brand), Column J (9: Category), Column O (14: Image URL)
-         */
-        function loadRowsFromCSVText(csvText) {
-            const rawRows = parseCSV(csvText);
-            const parsed = [];
-            const catCountMap = new Map();
-            const brandCountMap = new Map();
-
-            rawRows.forEach((cols, rowIndex) => {
-                const name = (cols[0] || '').trim();                    // Column A
-                const code = (cols[2] || '').trim();                    // Column C
-                const brand = (cols[8] || '').trim() || 'ផ្សេងៗ';       // Column I
-                const category = (cols[9] || '').trim() || 'ផ្សេងៗ';    // Column J
-                const url = (cols[14] || '').trim();                    // Column O
-
-                // Keep only rows that have a valid http(s) image URL in Column O
-                if (url && /^https?:\/\//i.test(url)) {
-                    parsed.push({
-                        id: rowIndex,
-                        name: name || code || 'ទំនិញ',
-                        code: code || extractCodeFromName(url),
-                        brand,
-                        category,
-                        url,
-                        isLocal: false
-                    });
-                    catCountMap.set(category, (catCountMap.get(category) || 0) + 1);
-                    brandCountMap.set(brand, (brandCountMap.get(brand) || 0) + 1);
-                }
-            });
-
-            state.sheetRows = parsed;
-            state.categories = Array.from(catCountMap.entries()).map(([name, count]) => ({ name, count }));
-            state.brands = Array.from(brandCountMap.entries()).map(([name, count]) => ({ name, count }));
-
-            // Select all categories & brands by default
-            state.selectedCategories = new Set(state.categories.map(c => c.name));
-            state.selectedBrands = new Set(state.brands.map(b => b.name));
-
-            state.selectedSheetIds.clear();
-            parsed.forEach(item => state.selectedSheetIds.add(item.id));
-
-            sheetListSection.classList.remove('hidden');
-            renderFilterPanel();
-            renderSheetItemsList();
-            syncSelectedSheetItems();
-
-            if (parsed.length > 0) {
-                showToast(`ទាញបានទំនិញសរុប ${toKhmerNumber(parsed.length)} មុខ (${toKhmerNumber(state.categories.length)} ប្រភេទ • ${toKhmerNumber(state.brands.length)} ប្រេន)!`, 'success', 4000);
-            } else {
-                showToast('រកមិនឃើញលីងរូបភាព (http/https) នៅជួរ O ទេ។ សូមពិនិត្យឈ្មោះ Tab ឡើងវិញ!', 'warning', 5000);
-            }
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        /**
-         * Render Category (Col J) or Brand (Col I) checkbox filter panel
-         */
-        function renderFilterPanel() {
-            const isCategory = state.activeFilterTab === 'category';
-            const list = isCategory ? state.categories : state.brands;
-            const selectedSet = isCategory ? state.selectedCategories : state.selectedBrands;
-
-            filterPanelTitle.textContent = isCategory ? 'ជ្រើសរើសប្រភេទ (Category)' : 'ជ្រើសរើសប្រេន (Brand)';
-            filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
-
-            filterOptionsList.innerHTML = '';
-            if (list.length === 0) {
-                filterOptionsList.innerHTML = `<div class="py-3 text-center text-xs text-slate-400">មិនមានទិន្នន័យ</div>`;
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-            list.forEach(entry => {
-                const isChecked = selectedSet.has(entry.name);
-                const label = document.createElement('label');
-                label.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-50 cursor-pointer transition';
-                label.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <input type="checkbox" value="${escapeHtml(entry.name)}" ${isChecked ? 'checked' : ''}
-                            class="filter-option-cb w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0">
-                        <span class="text-xs font-medium text-slate-700 truncate">${escapeHtml(entry.name)}</span>
-                    </div>
-                    <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">${entry.count}</span>
-                `;
-                fragment.appendChild(label);
-            });
-            filterOptionsList.appendChild(fragment);
-
-            filterOptionsList.querySelectorAll('.filter-option-cb').forEach(cb => {
-                cb.addEventListener('change', (e) => {
-                    const val = e.target.value;
-                    if (e.target.checked) {
-                        selectedSet.add(val);
-                    } else {
-                        selectedSet.delete(val);
-                    }
-                    filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
-                    applyFilterSelectionToItems();
-                });
-            });
-        }
-
-        /**
-         * Sync selected items to match active Category (J) & Brand (I) filters
-         */
-        function applyFilterSelectionToItems() {
-            const matching = getFilteredSheetRows();
-            state.selectedSheetIds = new Set(matching.map(item => item.id));
-            renderSheetItemsList();
-            syncSelectedSheetItems();
-        }
-
-        /**
-         * Extract clean product code / filename from URL or local filename
-         * e.g., "https://i.ibb.co/DP0BsVJJ/BE610405.webp" -> "BE610405"
-         */
-        function extractCodeFromName(str) {
-            try {
-                const cleanPath = str.split('?')[0].split('#')[0];
-                const lastSegment = cleanPath.substring(cleanPath.lastIndexOf('/') + 1);
-                const withoutExt = lastSegment.replace(/\.[^/.]+$/, "");
-                return decodeURIComponent(withoutExt || 'ITEM');
-            } catch (e) {
-                return 'ITEM';
-            }
-        }
-
-        /**
-         * Show a non-intrusive toast notification
-         */
-        function showToast(message, type = 'info', duration = 4500) {
-            const toast = document.createElement('div');
+        function showToast(message, type = 'info', duration = 3500) {
             const colors = {
-                info: 'bg-slate-900 text-white border-slate-700',
-                success: 'bg-emerald-600 text-white border-emerald-500',
-                warning: 'bg-amber-500 text-white border-amber-400',
-                error: 'bg-rose-600 text-white border-rose-500'
+                success: 'bg-emerald-600 text-white',
+                warning: 'bg-amber-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
             };
-            toast.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
-            toast.innerHTML = `<div class="flex items-start gap-2.5"><span class="leading-relaxed">${message}</span></div>`;
-            toastContainer.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+            el.textContent = message;
+            toastContainer.appendChild(el);
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => el.remove(), 300);
             }, duration);
         }
 
-        /**
-         * Parse URLs from textarea and update state.items
-         */
-        function parseUrlsFromTextarea() {
-            const lines = urlInput.value
-                .split(/\r?\n/)
-                .map(line => line.trim())
-                .filter(line => line.length > 0);
+        function extractCodeFromName(urlOrName) {
+            try {
+                const clean = String(urlOrName || '').split('?')[0].split('/').pop() || '';
+                return clean.replace(/\.[^/.]+$/, '');
+            } catch {
+                return '';
+            }
+        }
 
-            state.items = lines.map(url => ({
-                name: '',
-                url,
-                code: extractCodeFromName(url),
-                isLocal: false
-            }));
-            renderSheets();
+        function formatSheetPrice(raw) {
+            if (!raw) return '';
+            const num = parseFloat(String(raw).replace(/[^0-9.]/g, ''));
+            if (isNaN(num) || num <= 0) return '';
+            return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+        }
+
+        function getItemPrices(item) {
+            if (!item) return { main: '', strike: '' };
+            const main = state.priceType === 'vip'
+                ? (item.vipPrice || item.salePrice || '')
+                : state.priceType === 'vip10'
+                    ? (item.vip10Price || item.salePrice || '')
+                    : (item.salePrice || '');
+            const strike = (state.showStrikePrice && item.outSalePrice && item.outSalePrice !== main)
+                ? item.outSalePrice
+                : '';
+            return { main, strike };
+        }
+
+        function getActiveTheme() {
+            return THEMES[state.theme] || THEMES.dading;
+        }
+
+        function getSheetChunks() {
+            const per = (LAYOUTS[state.perSheet] || LAYOUTS[4]).count;
+            const chunks = [];
+            for (let i = 0; i < state.items.length; i += per) {
+                chunks.push(state.items.slice(i, i + per));
+            }
+            return chunks;
         }
 
         /**
-         * Robust CSV parser supporting quoted commas & newlines
+         * RFC 4180 compliant CSV parser (handles quoted newlines & commas)
          */
         function parseCSV(text) {
             const rows = [];
@@ -747,40 +1012,110 @@
             return rows;
         }
 
-        /**
-         * Fetch public Google Sheet directly via Google Visualization CSV endpoint
-         */
-        async function fetchGoogleSheet() {
-            const rawUrl = sheetUrlInput.value.trim();
-            const match = rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
-            if (!match) {
-                showToast('តំណភ្ជាប់ Google Sheet មិនត្រឹមត្រូវទេ!', 'error', 3500);
+        function extractSheetId(url) {
+            const match = String(url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            return match ? match[1] : null;
+        }
+
+        function loadRowsFromCSVText(csvText) {
+            const rows = parseCSV(csvText);
+            const parsed = [];
+            const catCountMap = new Map();
+            const brandCountMap = new Map();
+
+            rows.slice(1).forEach((cols, rowIndex) => {
+                const name = (cols[0] || '').trim();
+                const code = (cols[2] || '').trim();
+                const salePrice = formatSheetPrice(cols[5]);
+                const vipPrice = formatSheetPrice(cols[6]);
+                const vip10Price = formatSheetPrice(cols[7]);
+                const brand = (cols[8] || '').trim() || 'ផ្សេងៗ';
+                const category = (cols[9] || '').trim() || 'ផ្សេងៗ';
+                const url = (cols[14] || '').trim();
+                const outSalePrice = formatSheetPrice(cols[15]);
+
+                if (url && /^https?:\/\//i.test(url)) {
+                    parsed.push({
+                        id: rowIndex,
+                        name: name || code || 'ទំនិញ',
+                        code: code || extractCodeFromName(url),
+                        salePrice,
+                        vipPrice,
+                        vip10Price,
+                        outSalePrice,
+                        brand,
+                        category,
+                        url,
+                        isLocal: false
+                    });
+                    catCountMap.set(category, (catCountMap.get(category) || 0) + 1);
+                    brandCountMap.set(brand, (brandCountMap.get(brand) || 0) + 1);
+                }
+            });
+
+            if (parsed.length === 0) {
+                showToast('រកមិនឃើញតំណភ្ជាប់រូបភាពនៅជួរ O ទេ។ សូមពិនិត្យមើល Sheet ម្ដងទៀត!', 'warning', 4500);
+                return false;
+            }
+
+            state.sheetRows = parsed;
+            state.categories = Array.from(catCountMap.entries())
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count);
+            state.brands = Array.from(brandCountMap.entries())
+                .map(([name, count]) => ({ name, count }))
+                .sort((a, b) => b.count - a.count);
+
+            state.selectedCategories = new Set(state.categories.map(c => c.name));
+            state.selectedBrands = new Set(state.brands.map(b => b.name));
+
+            // Select first 12 items by default so preview loads fast
+            state.selectedSheetIds = new Set(parsed.slice(0, 12).map(r => r.id));
+
+            sheetListSection.classList.remove('hidden');
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncSelectedItemsToCollage();
+
+            showToast(`ទាញទិន្នន័យបានជោគជ័យ៖ ${toKhmerNumber(parsed.length)} មុខ!`, 'success', 3000);
+            return true;
+        }
+
+        async function fetchGoogleSheetData(silent = false) {
+            const sheetId = extractSheetId(sheetUrlInput.value);
+            if (!sheetId) {
+                if (!silent) showToast('តំណភ្ជាប់ Google Sheet មិនត្រឹមត្រូវទេ!', 'error');
                 return;
             }
 
-            const sheetId = match[1];
             const sheetName = sheetNameInput.value.trim();
-            let csvUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv`;
-            if (sheetName) {
-                csvUrl += `&sheet=${encodeURIComponent(sheetName)}`;
-            }
+            const gvizUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv${sheetName ? `&sheet=${encodeURIComponent(sheetName)}` : ''}`;
+            const exportUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
 
             const originalHtml = fetchSheetBtn.innerHTML;
             fetchSheetBtn.disabled = true;
             fetchSheetBtn.innerHTML = `<span>កំពុងទាញ...</span>`;
 
             try {
-                const res = await fetch(csvUrl);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const csvText = await res.text();
+                let response = await fetch(gvizUrl);
+                if (!response.ok) {
+                    response = await fetch(exportUrl);
+                }
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const csvText = await response.text();
+                if (!csvText || csvText.trim().startsWith('<!DOCTYPE html')) {
+                    throw new Error('Sheet មិនទាន់បើកសិទ្ធិ Anyone with the link (Viewer)');
+                }
                 loadRowsFromCSVText(csvText);
             } catch (err) {
-                console.error('Google Sheet fetch error:', err);
-                showToast('មិនអាចទាញផ្ទាល់ពី Google Sheet បានទេ (សូមប្រាកដថា Sheet បើក Public ឬប្រើប៊ូតុងបញ្ចូលឯកសារ CSV ខាងក្រោម)។', 'warning', 6000);
-                // Fallback to default URLs if empty
+                console.warn('Google Sheet fetch failed:', err);
+                if (!silent) {
+                    showToast('មិនអាចទាញពី Google Sheet បានទេ (សូមបើកសិទ្ធិ Viewer ឬប្រើប៊ូតុងបញ្ចូល CSV ខាងក្រោម)។', 'warning', 5500);
+                }
                 if (state.items.length === 0) {
-                    urlInput.value = DEFAULT_URLS.join('\n');
-                    parseUrlsFromTextarea();
+                    state.items = [...DEFAULT_FALLBACK_ITEMS];
+                    urlInput.value = DEFAULT_FALLBACK_ITEMS.map(i => i.url).join('\n');
+                    renderSheets();
                 }
             } finally {
                 fetchSheetBtn.disabled = false;
@@ -788,105 +1123,122 @@
             }
         }
 
-        /**
-         * Filter sheet rows by Brand (I), Category (J), and search query (Name in A or Code in C)
-         */
+        // ==========================================
+        // 4. FILTER & SHEET LIST RENDERING
+        // ==========================================
         function getFilteredSheetRows() {
             const q = (sheetSearchInput.value || '').trim().toLowerCase();
-            return state.sheetRows.filter(item => {
-                const matchBrand = state.selectedBrands.has(item.brand);
-                const matchCategory = state.selectedCategories.has(item.category);
-                if (!matchBrand || !matchCategory) return false;
+            return state.sheetRows.filter(row => {
+                const passCat = state.selectedCategories.has(row.category);
+                const passBrand = state.selectedBrands.has(row.brand);
+                if (!passCat || !passBrand) return false;
                 if (!q) return true;
                 return (
-                    item.name.toLowerCase().includes(q) ||
-                    item.code.toLowerCase().includes(q) ||
-                    item.brand.toLowerCase().includes(q) ||
-                    item.category.toLowerCase().includes(q)
+                    row.name.toLowerCase().includes(q) ||
+                    row.code.toLowerCase().includes(q) ||
+                    row.brand.toLowerCase().includes(q) ||
+                    row.category.toLowerCase().includes(q)
                 );
             });
         }
 
-        /**
-         * Render filtered Google Sheet rows in the selectable sidebar list
-         */
+        function renderFilterOptions() {
+            const isCat = state.activeFilterTab === 'category';
+            const list = isCat ? state.categories : state.brands;
+            const selectedSet = isCat ? state.selectedCategories : state.selectedBrands;
+
+            filterPanelTitle.textContent = isCat ? 'ជ្រើសរើសប្រភេទ (Category)' : 'ជ្រើសរើសប្រេន (Brand)';
+            filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
+
+            filterOptionsList.innerHTML = '';
+            list.forEach(entry => {
+                const checked = selectedSet.has(entry.name);
+                const label = document.createElement('label');
+                label.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer transition';
+                label.innerHTML = `
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0">
+                        <span class="text-xs font-medium text-slate-800 truncate">${escapeHtml(entry.name)}</span>
+                    </span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${entry.count}</span>
+                `;
+                const cb = label.querySelector('input');
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        selectedSet.add(entry.name);
+                    } else {
+                        selectedSet.delete(entry.name);
+                    }
+                    filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
+                    const filtered = getFilteredSheetRows();
+                    state.selectedSheetIds = new Set(filtered.map(r => r.id));
+                    renderSheetItemsList();
+                    syncSelectedItemsToCollage();
+                });
+                filterOptionsList.appendChild(label);
+            });
+        }
+
         function renderSheetItemsList() {
             const filtered = getFilteredSheetRows();
-            sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)} រូប`;
+            sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)}`;
 
             sheetItemsList.innerHTML = '';
             if (filtered.length === 0) {
-                sheetItemsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">រកមិនឃើញទំនិញដែលត្រូវគ្នាទេ</div>`;
+                sheetItemsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">មិនមានទំនិញត្រូវតាមលក្ខខណ្ឌទេ</div>`;
                 return;
             }
 
-            const fragment = document.createDocumentFragment();
-            filtered.forEach(item => {
-                const isSelected = state.selectedSheetIds.has(item.id);
-                const rowEl = document.createElement('label');
-                rowEl.className = 'flex items-center gap-2.5 p-2 hover:bg-indigo-50/50 cursor-pointer transition';
-                rowEl.innerHTML = `
-                    <input type="checkbox" data-row-id="${item.id}" ${isSelected ? 'checked' : ''}
-                        class="sheet-item-cb w-4 h-4 rounded accent-indigo-600 cursor-pointer shrink-0">
-                    <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.code)}" loading="lazy"
-                        onerror="this.onerror=null;this.src='https://placehold.co/64x64/f8fafc/94a3b8?text=IMG';"
-                        class="w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 shrink-0">
+            const renderLimit = Math.min(filtered.length, 150);
+            for (let i = 0; i < renderLimit; i++) {
+                const row = filtered[i];
+                const isChecked = state.selectedSheetIds.has(row.id);
+                const itemEl = document.createElement('label');
+                itemEl.className = 'flex items-center gap-2.5 p-2 hover:bg-white cursor-pointer transition';
+                itemEl.innerHTML = `
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
+                    <img src="${escapeHtml(row.url)}" alt="${escapeHtml(row.code)}" loading="lazy" class="w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 shrink-0">
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 shrink-0">${escapeHtml(item.code)}</span>
-                            <span class="text-[10px] text-indigo-600 truncate">${escapeHtml(item.brand)}</span>
-                        </div>
-                        <p class="text-xs font-medium text-slate-800 truncate mt-0.5">${escapeHtml(item.name)}</p>
+                        <div class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(row.name)}</div>
+                        <div class="text-[10px] text-slate-500 font-mono truncate">${escapeHtml(row.code)}${row.salePrice ? ` • ${escapeHtml(row.salePrice)}` : ''} • ${escapeHtml(row.brand)}</div>
                     </div>
                 `;
-                fragment.appendChild(rowEl);
-            });
-            sheetItemsList.appendChild(fragment);
-
-            sheetItemsList.querySelectorAll('.sheet-item-cb').forEach(cb => {
-                cb.addEventListener('change', (e) => {
-                    const id = parseInt(e.target.getAttribute('data-row-id'), 10);
-                    if (e.target.checked) {
-                        state.selectedSheetIds.add(id);
+                const cb = itemEl.querySelector('input');
+                cb.addEventListener('change', () => {
+                    if (cb.checked) {
+                        state.selectedSheetIds.add(row.id);
                     } else {
-                        state.selectedSheetIds.delete(id);
+                        state.selectedSheetIds.delete(row.id);
                     }
-                    sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)} រូប`;
-                    syncSelectedSheetItems();
+                    sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)}`;
+                    syncSelectedItemsToCollage();
                 });
-            });
+                sheetItemsList.appendChild(itemEl);
+            }
+
+            if (filtered.length > renderLimit) {
+                const moreNote = document.createElement('div');
+                moreNote.className = 'p-2 text-center text-[11px] text-slate-400 bg-slate-50';
+                moreNote.textContent = `បង្ហាញ ${toKhmerNumber(renderLimit)} ក្នុងចំណោម ${toKhmerNumber(filtered.length)} មុខ (ប្រើប្រអប់ស្វែងរកដើម្បីរកបន្ថែម)`;
+                sheetItemsList.appendChild(moreNote);
+            }
         }
 
-        /**
-         * Push selected Google Sheet rows into state.items and re-render sheets
-         */
-        function syncSelectedSheetItems() {
-            state.items = state.sheetRows.filter(item => state.selectedSheetIds.has(item.id));
+        function syncSelectedItemsToCollage() {
+            state.items = state.sheetRows.filter(r => state.selectedSheetIds.has(r.id));
             renderSheets();
         }
 
-        /**
-         * Group items into chunks based on selected layout (2, 4, 6, 8, 9, or 12 per sheet)
-         */
-        function getSheetChunks() {
-            const perSheet = state.perSheet || 4;
-            const chunks = [];
-            for (let i = 0; i < state.items.length; i += perSheet) {
-                chunks.push(state.items.slice(i, i + perSheet));
-            }
-            return chunks;
-        }
-
         // ==========================================
-        // 4. RENDER PREVIEW SHEETS (DOM)
+        // 5. PREVIEW SHEETS RENDERING
         // ==========================================
         function renderSheets() {
             const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
+            const theme = getActiveTheme();
             const chunks = getSheetChunks();
             const totalImages = state.items.length;
             const totalSheets = chunks.length;
 
-            // Update counters
             urlCountBadge.textContent = `${toKhmerNumber(totalImages)} រូប`;
 
             if (totalImages === 0) {
@@ -894,85 +1246,117 @@
                 emptyState.classList.remove('hidden');
                 summaryText.textContent = 'មិនមានរូបភាពត្រូវបង្ហាញទេ';
                 downloadAllBtn.disabled = true;
+                downloadZipBtn.disabled = true;
+                openVideoModalBtn.disabled = true;
                 return;
             }
 
             emptyState.classList.add('hidden');
             downloadAllBtn.disabled = false;
+            downloadZipBtn.disabled = false;
+            openVideoModalBtn.disabled = false;
             summaryText.textContent = `សរុប ${toKhmerNumber(totalImages)} រូប • ទម្រង់ ${layout.label} • បែងចែកជា ${toKhmerNumber(totalSheets)} សន្លឹក (1080×1080px)`;
 
             sheetsContainer.innerHTML = '';
-
-            const isDense = layout.cols >= 3;
             const isExtraDense = layout.cols >= 4;
+            const isDense = layout.cols >= 3;
 
-            chunks.forEach((chunk, sheetIdx) => {
-                const card = document.createElement('div');
-                card.className = 'print-sheet bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col';
+            chunks.forEach((chunk, sheetIndex) => {
+                const card = document.createElement('article');
+                card.className = 'print-sheet bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3 flex flex-col';
 
                 // Card Header
                 const header = document.createElement('div');
-                header.className = 'px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/60 no-print';
+                header.className = 'flex items-center justify-between gap-2 no-print';
                 header.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">${toKhmerNumber(sheetIdx + 1)}</span>
-                        <span class="text-sm font-bold text-slate-800">សន្លឹកទី ${toKhmerNumber(sheetIdx + 1)}</span>
-                        <span class="text-xs text-slate-400">(${toKhmerNumber(chunk.length)}/${toKhmerNumber(layout.count)} រូប)</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${toKhmerNumber(sheetIndex + 1)}</span>
+                        <div class="min-w-0">
+                            <span class="text-sm font-bold text-slate-900">សន្លឹកទី ${toKhmerNumber(sheetIndex + 1)}</span>
+                            <span class="text-xs text-slate-400 ml-1">(${toKhmerNumber(chunk.length)}/${toKhmerNumber(layout.count)} រូប)</span>
+                        </div>
                     </div>
-                    <button data-sheet-index="${sheetIdx}" class="download-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                        <span>ទាញយករូប (PNG)</span>
-                    </button>
                 `;
 
-                // Square Collage Stage
-                const stageWrapper = document.createElement('div');
-                stageWrapper.className = 'p-3 sm:p-4 bg-slate-100/70 flex items-center justify-center';
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition cursor-pointer shrink-0';
+                dlBtn.innerHTML = `
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>ទាញយករូប (PNG)</span>
+                `;
+                dlBtn.addEventListener('click', () => exportSheetToPNG(sheetIndex, dlBtn));
+                header.appendChild(dlBtn);
+                card.appendChild(header);
 
+                // Square 1:1 Collage Stage
                 const stage = document.createElement('div');
-                stage.className = 'relative w-full aspect-square bg-white overflow-hidden shadow-sm select-none';
-                stage.style.padding = `${state.gap}px`;
+                stage.className = 'relative w-full aspect-square bg-white rounded-xl overflow-hidden border border-slate-200 select-none';
 
-                // Dynamic Grid (cols x rows)
                 const grid = document.createElement('div');
-                grid.className = 'w-full h-full grid';
+                grid.className = 'w-full h-full grid bg-white';
                 grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
                 grid.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
                 grid.style.gap = `${state.gap}px`;
+                grid.style.padding = `${state.gap}px`;
 
                 for (let slot = 0; slot < layout.count; slot++) {
                     const item = chunk[slot];
                     const cell = document.createElement('div');
-                    cell.className = 'relative w-full h-full bg-white overflow-hidden flex items-center justify-center';
 
                     if (item) {
+                        cell.className = 'relative w-full h-full bg-white overflow-hidden flex items-center justify-center';
+
                         const img = document.createElement('img');
-                        // Note: No crossOrigin on preview <img> so it ALWAYS displays even if host blocks CORS
                         img.src = item.url;
-                        img.alt = item.code || item.name || 'Product';
+                        img.alt = item.name || item.code || '';
                         img.loading = 'lazy';
-                        img.className = `w-full h-full ${state.fitMode === 'cover' ? 'object-cover' : 'object-contain'} transition-all`;
-                        img.onerror = function () {
-                            this.onerror = null;
-                            this.src = `https://placehold.co/540x540/f8fafc/94a3b8?text=${encodeURIComponent(item.code || 'IMG')}`;
+                        img.className = state.fitMode === 'cover'
+                            ? 'w-full h-full object-cover'
+                            : 'w-full h-full object-contain';
+                        img.onerror = () => {
+                            img.style.display = 'none';
+                            const errBox = document.createElement('div');
+                            errBox.className = 'text-[10px] text-slate-400 text-center p-2';
+                            errBox.textContent = 'មិនអាចផ្ទុករូបបាន';
+                            cell.appendChild(errBox);
                         };
                         cell.appendChild(img);
 
-                        // Optional Code Label (Column C)
+                        // Optional Code Label (Col C)
                         if (state.showCodeLabel && item.code) {
                             const badge = document.createElement('span');
                             badge.className = isExtraDense
-                                ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[8px] font-mono font-semibold px-1 py-0.5 rounded shadow-sm max-w-[92%] truncate'
+                                ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[8px] font-mono font-semibold px-1 py-0.5 rounded shadow-sm max-w-[56%] truncate'
                                 : isDense
-                                    ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded shadow-sm max-w-[90%] truncate'
-                                    : 'absolute top-1.5 left-1.5 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[90%] truncate';
+                                    ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded shadow-sm max-w-[56%] truncate'
+                                    : 'absolute top-1.5 left-1.5 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[58%] truncate';
                             badge.textContent = item.code;
                             cell.appendChild(badge);
                         }
 
-                        // Optional Product Name Label (Column A)
+                        // Optional Price Tag (Col F, G, H, P)
+                        if (state.showPriceTag) {
+                            const { main, strike } = getItemPrices(item);
+                            if (main) {
+                                const priceEl = document.createElement('div');
+                                priceEl.className = isExtraDense
+                                    ? 'absolute top-1 right-1 px-1 py-0.5 rounded shadow-sm font-mono font-extrabold leading-none flex items-center gap-1'
+                                    : isDense
+                                        ? 'absolute top-1 right-1 px-1.5 py-0.5 rounded-md shadow-sm font-mono font-extrabold leading-none flex items-center gap-1'
+                                        : 'absolute top-1.5 right-1.5 px-2 py-1 rounded-lg shadow-md font-mono font-extrabold leading-none flex items-center gap-1.5';
+                                priceEl.style.backgroundColor = theme.priceBg;
+                                priceEl.style.color = theme.priceText;
+                                const strikeSize = isExtraDense ? 'text-[7px]' : (isDense ? 'text-[8px]' : 'text-[10px]');
+                                const mainSize = isExtraDense ? 'text-[8px]' : (isDense ? 'text-[10px]' : 'text-[12px]');
+                                priceEl.innerHTML = `${strike ? `<span class="${strikeSize} line-through opacity-75 font-semibold">${escapeHtml(strike)}</span>` : ''}<span class="${mainSize}">${escapeHtml(main)}</span>`;
+                                cell.appendChild(priceEl);
+                            }
+                        }
+
+                        // Optional Product Name Label (Col A)
                         if (state.showNameLabel && item.name) {
                             const nameBar = document.createElement('div');
                             nameBar.className = isExtraDense
@@ -984,7 +1368,6 @@
                             cell.appendChild(nameBar);
                         }
                     } else {
-                        // Empty slot placeholder (clean white)
                         cell.className = 'w-full h-full bg-slate-50/40';
                     }
 
@@ -993,18 +1376,29 @@
 
                 stage.appendChild(grid);
 
+                // Optional Logo / Watermark Overlay
+                if (state.logoDataUrl) {
+                    const logoWrap = document.createElement('div');
+                    if (state.logoMode === 'watermark') {
+                        logoWrap.className = 'absolute inset-0 flex items-center justify-center pointer-events-none';
+                        logoWrap.innerHTML = `<img src="${state.logoDataUrl}" alt="Watermark" class="w-1/2 max-h-[45%] object-contain" style="opacity:${state.logoOpacity / 100};">`;
+                    } else {
+                        logoWrap.className = 'absolute top-2.5 right-2.5 pointer-events-none z-10';
+                        logoWrap.innerHTML = `<img src="${state.logoDataUrl}" alt="Logo" class="h-8 sm:h-10 w-auto max-w-[96px] object-contain drop-shadow-md rounded" style="opacity:${state.logoOpacity / 100};">`;
+                    }
+                    stage.appendChild(logoWrap);
+                }
+
                 // Optional Center Promo Badge
                 if (state.showCenterBadge) {
                     const centerBadge = document.createElement('div');
-                    centerBadge.className = 'absolute inset-0 flex items-center justify-center pointer-events-none';
+                    centerBadge.className = 'absolute inset-0 flex items-center justify-center pointer-events-none z-10';
                     centerBadge.innerHTML = `
                         <div class="relative flex flex-col items-center">
-                            <!-- Gift Bow SVG -->
-                            <svg class="w-12 h-5 -mb-1 text-red-600 drop-shadow" viewBox="0 0 64 28" fill="none">
-                                <path d="M32 24C22 24 12 18 14 10C16 3 26 6 32 18C38 6 48 3 50 10C52 18 42 24 32 24Z" stroke="currentColor" stroke-width="5" fill="#ef4444"/>
+                            <svg class="w-12 h-5 -mb-1 drop-shadow" style="color:${theme.badgeBg};" viewBox="0 0 64 28" fill="none">
+                                <path d="M32 24C22 24 12 18 14 10C16 3 26 6 32 18C38 6 48 3 50 10C52 18 42 24 32 24Z" stroke="currentColor" stroke-width="5" fill="currentColor"/>
                             </svg>
-                            <!-- Gift Box Body -->
-                            <div class="bg-red-600 text-white px-4 py-2.5 rounded-xl shadow-lg border-2 border-red-400 text-center min-w-[96px]">
+                            <div class="px-4 py-2.5 rounded-xl shadow-lg border-2 text-center min-w-[96px]" style="background-color:${theme.badgeBg}; border-color:${theme.badgeBorder}; color:${theme.badgeText};">
                                 <div class="text-xs sm:text-sm font-extrabold tracking-wide leading-tight uppercase whitespace-pre-wrap">${escapeHtml(state.centerBadgeText || 'FREE GIFT')}</div>
                             </div>
                         </div>
@@ -1015,124 +1409,318 @@
                 // Optional Bottom Contact Bar
                 if (state.showContactBar) {
                     const contactBar = document.createElement('div');
-                    contactBar.className = 'absolute bottom-0 left-0 right-0 bg-red-900/95 text-white px-3 py-2 flex flex-col justify-center shadow-md pointer-events-none';
+                    contactBar.className = 'absolute bottom-0 left-0 right-0 px-3 py-2 flex flex-col justify-center shadow-md pointer-events-none z-10';
+                    contactBar.style.backgroundColor = theme.barBg;
                     contactBar.innerHTML = `
-                        <div class="text-[10px] sm:text-xs font-bold tracking-wide truncate">${escapeHtml(state.contactLine1)}</div>
-                        ${state.contactLine2 ? `<div class="text-[9px] sm:text-[11px] text-red-100 truncate mt-0.5">${escapeHtml(state.contactLine2)}</div>` : ''}
+                        <div class="text-[10px] sm:text-xs font-bold tracking-wide truncate" style="color:${theme.barText};">${escapeHtml(state.contactLine1)}</div>
+                        ${state.contactLine2 ? `<div class="text-[9px] sm:text-[11px] truncate mt-0.5" style="color:${theme.barSubText};">${escapeHtml(state.contactLine2)}</div>` : ''}
                     `;
                     stage.appendChild(contactBar);
                 }
 
-                stageWrapper.appendChild(stage);
-                card.appendChild(header);
-                card.appendChild(stageWrapper);
+                card.appendChild(stage);
                 sheetsContainer.appendChild(card);
             });
-
-            // Attach click listeners to single download buttons
-            document.querySelectorAll('.download-single-btn').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    const idx = parseInt(btn.getAttribute('data-sheet-index'), 10);
-                    await exportSheetToPNG(idx, btn);
-                });
-            });
-        }
-
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
         }
 
         // ==========================================
-        // 5. HIGH-RES 1080x1080 CANVAS EXPORT
+        // 6. CANVAS DRAWING & HIGH-RES EXPORT (PNG / ZIP)
         // ==========================================
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + w, y, x + w, y + h, radius);
+            ctx.arcTo(x + w, y + h, x, y + h, radius);
+            ctx.arcTo(x, y + h, x, y, radius);
+            ctx.arcTo(x, y, x + w, y, radius);
+            ctx.closePath();
+        }
 
-        /**
-         * Load an image with crossOrigin = "anonymous" for safe canvas export.
-         */
-        function loadImageForCanvas(url, isLocal) {
-            return new Promise((resolve, reject) => {
+        function loadImageForCanvas(url, isLocal = false) {
+            return new Promise((resolve) => {
                 const img = new Image();
                 if (!isLocal) {
                     img.crossOrigin = 'anonymous';
                 }
                 img.onload = () => resolve(img);
-                img.onerror = () => reject(new Error('CORS_OR_LOAD_ERROR'));
+                img.onerror = () => resolve(null);
                 img.src = url;
             });
         }
 
-        /**
-         * Draw image into a target rectangle with 'contain' or 'cover' fit
-         */
-        function drawImageFitted(ctx, img, x, y, w, h, mode) {
+        function drawImageFitted(ctx, img, x, y, w, h, mode = 'contain') {
             ctx.save();
             ctx.beginPath();
             ctx.rect(x, y, w, h);
             ctx.clip();
 
-            // White background behind each tile
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(x, y, w, h);
 
+            if (!img || !img.naturalWidth || !img.naturalHeight) {
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(x, y, w, h);
+                ctx.restore();
+                return;
+            }
+
             const imgRatio = img.naturalWidth / img.naturalHeight;
             const boxRatio = w / h;
-
-            let drawW, drawH, drawX, drawY;
+            let dw = w, dh = h, dx = x, dy = y;
 
             if (mode === 'cover') {
                 if (imgRatio > boxRatio) {
-                    drawH = h;
-                    drawW = h * imgRatio;
-                    drawX = x - (drawW - w) / 2;
-                    drawY = y;
+                    dh = h;
+                    dw = h * imgRatio;
+                    dx = x - (dw - w) / 2;
                 } else {
-                    drawW = w;
-                    drawH = w / imgRatio;
-                    drawX = x;
-                    drawY = y - (drawH - h) / 2;
+                    dw = w;
+                    dh = w / imgRatio;
+                    dy = y - (dh - h) / 2;
                 }
             } else {
-                // contain
                 if (imgRatio > boxRatio) {
-                    drawW = w;
-                    drawH = w / imgRatio;
-                    drawX = x;
-                    drawY = y + (h - drawH) / 2;
+                    dw = w;
+                    dh = w / imgRatio;
+                    dy = y + (h - dh) / 2;
                 } else {
-                    drawH = h;
-                    drawW = h * imgRatio;
-                    drawX = x + (w - drawW) / 2;
-                    drawY = y;
+                    dh = h;
+                    dw = h * imgRatio;
+                    dx = x + (w - dw) / 2;
                 }
             }
 
-            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            ctx.drawImage(img, dx, dy, dw, dh);
             ctx.restore();
         }
 
-        /**
-         * Draw rounded rectangle helper for Canvas
-         */
-        function drawRoundedRect(ctx, x, y, w, h, r) {
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.arcTo(x + w, y, x + w, y + h, r);
-            ctx.arcTo(x + w, y + h, x, y + h, r);
-            ctx.arcTo(x, y + h, x, y, r);
-            ctx.arcTo(x, y, x + w, y, r);
-            ctx.closePath();
+        function drawLogoOverlayOnCanvas(ctx, stageX, stageY, stageW, stageH) {
+            if (!state.logoImgObj) return;
+            const img = state.logoImgObj;
+            const ratio = img.naturalWidth / img.naturalHeight || 1;
+            ctx.save();
+            ctx.globalAlpha = state.logoOpacity / 100;
+
+            if (state.logoMode === 'watermark') {
+                let w = stageW * 0.48;
+                let h = w / ratio;
+                if (h > stageH * 0.42) {
+                    h = stageH * 0.42;
+                    w = h * ratio;
+                }
+                const x = stageX + (stageW - w) / 2;
+                const y = stageY + (stageH - h) / 2;
+                ctx.drawImage(img, x, y, w, h);
+            } else {
+                const maxH = Math.round(stageW * 0.105);
+                const maxW = Math.round(stageW * 0.24);
+                let h = maxH;
+                let w = h * ratio;
+                if (w > maxW) {
+                    w = maxW;
+                    h = w / ratio;
+                }
+                const pad = Math.round(stageW * 0.022);
+                const x = stageX + stageW - w - pad;
+                const y = stageY + pad;
+                ctx.shadowColor = 'rgba(0,0,0,0.28)';
+                ctx.shadowBlur = 10;
+                ctx.drawImage(img, x, y, w, h);
+            }
+            ctx.restore();
         }
 
-        /**
-         * Render a specific sheet onto the 1080x1080 canvas and trigger PNG download
-         */
-        async function exportSheetToPNG(sheetIndex, buttonEl = null) {
+        async function renderSheetToExportCanvas(sheetIndex) {
             const chunks = getSheetChunks();
             const chunk = chunks[sheetIndex];
             if (!chunk) return false;
 
+            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
+            const theme = getActiveTheme();
+            const SIZE = 1080;
+            const ctx = exportCanvas.getContext('2d');
+            exportCanvas.width = SIZE;
+            exportCanvas.height = SIZE;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, SIZE, SIZE);
+
+            const gapPx = state.gap * 2;
+            const cellW = (SIZE - gapPx * (layout.cols + 1)) / layout.cols;
+            const cellH = (SIZE - gapPx * (layout.rows + 1)) / layout.rows;
+
+            const loadedImages = await Promise.all(
+                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
+            );
+
+            const isExtraDense = layout.cols >= 4;
+            const isDense = layout.cols >= 3;
+            const codeFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
+            const codeBoxH = isExtraDense ? 26 : (isDense ? 32 : 38);
+            const codePadX = isExtraDense ? 8 : (isDense ? 10 : 14);
+            const codeOffset = isExtraDense ? 8 : (isDense ? 10 : 14);
+            const nameFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
+            const nameBarH = isExtraDense ? 32 : (isDense ? 40 : 48);
+
+            loadedImages.forEach((img, i) => {
+                const col = i % layout.cols;
+                const row = Math.floor(i / layout.cols);
+                const px = gapPx + col * (cellW + gapPx);
+                const py = gapPx + row * (cellH + gapPx);
+
+                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
+
+                if (state.showCodeLabel && chunk[i].code) {
+                    const label = chunk[i].code;
+                    ctx.save();
+                    ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
+                    const textWidth = ctx.measureText(label).width;
+                    const boxW = Math.min(cellW * 0.56, textWidth + codePadX * 2);
+                    const bx = px + codeOffset;
+                    const by = py + codeOffset;
+
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                    drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 7);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, bx + codePadX, by + codeBoxH / 2 + 1, boxW - codePadX * 2);
+                    ctx.restore();
+                }
+
+                if (state.showPriceTag) {
+                    const { main, strike } = getItemPrices(chunk[i]);
+                    if (main) {
+                        ctx.save();
+                        const pFont = isExtraDense ? 16 : (isDense ? 20 : 25);
+                        const sFont = isExtraDense ? 12 : (isDense ? 15 : 18);
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        const mainW = ctx.measureText(main).width;
+                        let strikeW = 0;
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            strikeW = ctx.measureText(strike).width + 8;
+                        }
+                        const boxW = mainW + strikeW + codePadX * 2;
+                        const boxH = codeBoxH + 4;
+                        const bx = px + cellW - boxW - codeOffset;
+                        const by = py + codeOffset;
+
+                        ctx.fillStyle = theme.priceBg;
+                        drawRoundedRect(ctx, bx, by, boxW, boxH, 8);
+                        ctx.fill();
+
+                        let curX = bx + codePadX;
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            ctx.fillStyle = theme.priceText;
+                            ctx.globalAlpha = 0.75;
+                            const sy = by + boxH / 2 + 1;
+                            ctx.fillText(strike, curX, sy);
+                            const sw = ctx.measureText(strike).width;
+                            ctx.strokeStyle = theme.priceText;
+                            ctx.lineWidth = 2;
+                            ctx.beginPath();
+                            ctx.moveTo(curX - 1, sy);
+                            ctx.lineTo(curX + sw + 1, sy);
+                            ctx.stroke();
+                            ctx.globalAlpha = 1;
+                            curX += sw + 8;
+                        }
+
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        ctx.fillStyle = theme.priceText;
+                        ctx.fillText(main, curX, by + boxH / 2 + 1);
+                        ctx.restore();
+                    }
+                }
+
+                if (state.showNameLabel && chunk[i].name) {
+                    const nameText = chunk[i].name;
+                    ctx.save();
+                    const by = py + cellH - nameBarH;
+                    const grad = ctx.createLinearGradient(0, by - 14, 0, py + cellH);
+                    grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+                    grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
+                    grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
+
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(px, by - 14, cellW, nameBarH + 14);
+
+                    ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(nameText, px + codeOffset, by + nameBarH / 2, cellW - codeOffset * 2);
+                    ctx.restore();
+                }
+            });
+
+            drawLogoOverlayOnCanvas(ctx, 0, 0, SIZE, SIZE);
+
+            if (state.showCenterBadge) {
+                ctx.save();
+                const text = (state.centerBadgeText || 'FREE GIFT').toUpperCase();
+                ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
+                const textW = ctx.measureText(text).width;
+                const boxW = Math.max(220, textW + 64);
+                const boxH = 110;
+                const bx = (SIZE - boxW) / 2;
+                const by = (SIZE - boxH) / 2;
+
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 8;
+
+                ctx.fillStyle = theme.badgeBg;
+                drawRoundedRect(ctx, bx, by, boxW, boxH, 24);
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = theme.badgeBorder;
+                ctx.stroke();
+
+                ctx.fillStyle = theme.badgeText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, SIZE / 2, SIZE / 2 + 2);
+                ctx.restore();
+            }
+
+            if (state.showContactBar) {
+                ctx.save();
+                const barH = state.contactLine2 ? 104 : 68;
+                const by = SIZE - barH;
+
+                ctx.fillStyle = theme.barBg;
+                ctx.fillRect(0, by, SIZE, barH);
+
+                ctx.fillStyle = theme.barText;
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
+                ctx.fillText(state.contactLine1 || '', 32, by + (state.contactLine2 ? 36 : barH / 2), SIZE - 64);
+
+                if (state.contactLine2) {
+                    ctx.fillStyle = theme.barSubText;
+                    ctx.font = '500 24px "Kantumruy Pro", Inter, sans-serif';
+                    ctx.fillText(state.contactLine2, 32, by + 74, SIZE - 64);
+                }
+                ctx.restore();
+            }
+
+            return true;
+        }
+
+        async function exportSheetToPNG(sheetIndex, buttonEl = null) {
+            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
             const originalBtnHtml = buttonEl ? buttonEl.innerHTML : null;
             if (buttonEl) {
                 buttonEl.disabled = true;
@@ -1140,146 +1728,9 @@
             }
 
             try {
-                const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-                const SIZE = 1080;
-                const ctx = exportCanvas.getContext('2d');
-                exportCanvas.width = SIZE;
-                exportCanvas.height = SIZE;
+                const rendered = await renderSheetToExportCanvas(sheetIndex);
+                if (!rendered) return false;
 
-                // Fill entire background white
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, SIZE, SIZE);
-
-                // Scale gap proportionally for 1080px canvas and calculate dynamic grid cell dimensions
-                const gapPx = state.gap * 2;
-                const cellW = (SIZE - gapPx * (layout.cols + 1)) / layout.cols;
-                const cellH = (SIZE - gapPx * (layout.rows + 1)) / layout.rows;
-
-                // Load all images in this sheet with CORS support
-                const loadedImages = await Promise.all(
-                    chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
-                );
-
-                // Scale overlay sizes cleanly for denser grids (3 or 4 columns)
-                const isExtraDense = layout.cols >= 4;
-                const isDense = layout.cols >= 3;
-                const codeFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
-                const codeBoxH = isExtraDense ? 26 : (isDense ? 32 : 38);
-                const codePadX = isExtraDense ? 8 : (isDense ? 10 : 14);
-                const codeOffset = isExtraDense ? 8 : (isDense ? 10 : 14);
-                const nameFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
-                const nameBarH = isExtraDense ? 32 : (isDense ? 40 : 48);
-
-                // Draw each image into its dynamic grid cell
-                loadedImages.forEach((img, i) => {
-                    const col = i % layout.cols;
-                    const row = Math.floor(i / layout.cols);
-                    const px = gapPx + col * (cellW + gapPx);
-                    const py = gapPx + row * (cellH + gapPx);
-
-                    drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
-
-                    // Draw optional Code Label (Column C)
-                    if (state.showCodeLabel && chunk[i].code) {
-                        const label = chunk[i].code;
-                        ctx.save();
-                        ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
-                        const textWidth = ctx.measureText(label).width;
-                        const boxW = Math.min(cellW - codeOffset * 2, textWidth + codePadX * 2);
-                        const bx = px + codeOffset;
-                        const by = py + codeOffset;
-
-                        ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-                        drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 7);
-                        ctx.fill();
-
-                        ctx.fillStyle = '#ffffff';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(label, bx + codePadX, by + codeBoxH / 2 + 1, boxW - codePadX * 2);
-                        ctx.restore();
-                    }
-
-                    // Draw optional Product Name Label (Column A)
-                    if (state.showNameLabel && chunk[i].name) {
-                        const nameText = chunk[i].name;
-                        ctx.save();
-                        const by = py + cellH - nameBarH;
-                        const grad = ctx.createLinearGradient(0, by - 14, 0, py + cellH);
-                        grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
-                        grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
-                        grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
-
-                        ctx.fillStyle = grad;
-                        ctx.fillRect(px, by - 14, cellW, nameBarH + 14);
-
-                        ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
-                        ctx.fillStyle = '#ffffff';
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(nameText, px + codeOffset, by + nameBarH / 2, cellW - codeOffset * 2);
-                        ctx.restore();
-                    }
-                });
-
-                // Draw optional Center Badge
-                if (state.showCenterBadge) {
-                    ctx.save();
-                    const text = (state.centerBadgeText || 'FREE GIFT').toUpperCase();
-                    ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
-                    const textW = ctx.measureText(text).width;
-                    const boxW = Math.max(220, textW + 64);
-                    const boxH = 110;
-                    const bx = (SIZE - boxW) / 2;
-                    const by = (SIZE - boxH) / 2;
-
-                    // Shadow
-                    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-                    ctx.shadowBlur = 24;
-                    ctx.shadowOffsetY = 8;
-
-                    // Red Gift Box
-                    ctx.fillStyle = '#dc2626';
-                    drawRoundedRect(ctx, bx, by, boxW, boxH, 24);
-                    ctx.fill();
-
-                    // Border
-                    ctx.shadowColor = 'transparent';
-                    ctx.lineWidth = 5;
-                    ctx.strokeStyle = '#f87171';
-                    ctx.stroke();
-
-                    // Text
-                    ctx.fillStyle = '#ffffff';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(text, SIZE / 2, SIZE / 2 + 2);
-                    ctx.restore();
-                }
-
-                // Draw optional Bottom Contact Bar
-                if (state.showContactBar) {
-                    ctx.save();
-                    const barH = state.contactLine2 ? 104 : 68;
-                    const by = SIZE - barH;
-
-                    ctx.fillStyle = 'rgba(127, 29, 29, 0.95)';
-                    ctx.fillRect(0, by, SIZE, barH);
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.textAlign = 'left';
-                    ctx.textBaseline = 'middle';
-                    ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
-                    ctx.fillText(state.contactLine1 || '', 32, by + (state.contactLine2 ? 36 : barH / 2));
-
-                    if (state.contactLine2) {
-                        ctx.fillStyle = '#fee2e2';
-                        ctx.font = '500 24px "Kantumruy Pro", Inter, sans-serif';
-                        ctx.fillText(state.contactLine2, 32, by + 74);
-                    }
-                    ctx.restore();
-                }
-
-                // Export to PNG data URL (throws SecurityError if canvas is tainted by CORS)
                 const dataUrl = exportCanvas.toDataURL('image/png');
                 const link = document.createElement('a');
                 link.download = `collage-${layout.count}in1-sheet-${sheetIndex + 1}.png`;
@@ -1290,11 +1741,10 @@
 
                 showToast(`ទាញយក សន្លឹកទី ${toKhmerNumber(sheetIndex + 1)} បានជោគជ័យ!`, 'success', 2500);
                 return true;
-
             } catch (err) {
                 console.error('Canvas export error:', err);
                 showToast(
-                    `មិនអាចទាញយក PNG ដោយផ្ទាល់បានទេ ដោយសារម៉ាស៊ីនមេរូបភាពរារាំង CORS។ អ្នកអាចថតអេក្រង់ (Screenshot) ឬចុចប៊ូតុង "បោះពុម្ព (Print)" ខាងលើជំនួសវិញបាន!`,
+                    'មិនអាចទាញយក PNG ដោយផ្ទាល់បានទេ ដោយសារម៉ាស៊ីនមេរូបភាពរារាំង CORS។ អ្នកអាចថតអេក្រង់ ឬចុចប៊ូតុង "បោះពុម្ព (Print)" ខាងលើជំនួសវិញបាន!',
                     'warning',
                     7000
                 );
@@ -1307,41 +1757,94 @@
             }
         }
 
+        async function downloadAllAsZip() {
+            if (typeof JSZip === 'undefined') {
+                showToast('មិនអាចផ្ទុក JSZip បានទេ។ សូមប្រើប៊ូតុងទាញយក PNG ធម្មតាវិញ!', 'error', 4000);
+                return;
+            }
+            const chunks = getSheetChunks();
+            if (chunks.length === 0) return;
+
+            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
+            const originalHtml = downloadZipBtn.innerHTML;
+            downloadZipBtn.disabled = true;
+            downloadAllBtn.disabled = true;
+
+            try {
+                const zip = new JSZip();
+                const folder = zip.folder(`collage-${layout.count}in1`);
+
+                for (let i = 0; i < chunks.length; i++) {
+                    downloadZipBtn.innerHTML = `<span>កំពុងខ្ចប់ ${toKhmerNumber(i + 1)}/${toKhmerNumber(chunks.length)}...</span>`;
+                    await renderSheetToExportCanvas(i);
+                    const dataUrl = exportCanvas.toDataURL('image/png');
+                    const base64 = dataUrl.split(',')[1];
+                    folder.file(`sheet-${String(i + 1).padStart(2, '0')}.png`, base64, { base64: true });
+                }
+
+                downloadZipBtn.innerHTML = `<span>កំពុងបង្កើត ZIP...</span>`;
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const zipUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = zipUrl;
+                a.download = `collage-${layout.count}in1-${chunks.length}sheets.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
+
+                showToast(`ទាញយកឯកសារ ZIP (${toKhmerNumber(chunks.length)} សន្លឹក) បានជោគជ័យ!`, 'success', 3500);
+            } catch (err) {
+                console.error('ZIP export error:', err);
+                showToast('មិនអាចបង្កើត ZIP បានទេ ដោយសារម៉ាស៊ីនមេរូបភាពខ្លះរារាំង CORS។', 'warning', 6000);
+            } finally {
+                downloadZipBtn.disabled = false;
+                downloadAllBtn.disabled = false;
+                downloadZipBtn.innerHTML = originalHtml;
+            }
+        }
+
         // ==========================================
-        // 6. EVENT LISTENERS
+        // 7. EVENT LISTENERS
         // ==========================================
 
-        // Source Mode Tabs
+        // Source Tabs
         tabSheetBtn.addEventListener('click', () => {
-            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
             panelSheet.classList.remove('hidden');
             panelManual.classList.add('hidden');
+            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
         });
-
         tabManualBtn.addEventListener('click', () => {
-            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
             panelManual.classList.remove('hidden');
             panelSheet.classList.add('hidden');
+            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
+            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
         });
 
-        // Google Sheet controls
-        fetchSheetBtn.addEventListener('click', fetchGoogleSheet);
+        // Sheet Fetch & CSV Upload
+        fetchSheetBtn.addEventListener('click', () => fetchGoogleSheetData(false));
+        csvFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => loadRowsFromCSVText(ev.target.result);
+            reader.readAsText(file);
+            csvFileInput.value = '';
+        });
 
-        // Brand (I) vs Category (J) filter tabs
+        // Filter Tabs (Category vs Brand)
         filterTabCategoryBtn.addEventListener('click', () => {
             state.activeFilterTab = 'category';
             filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
             filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderFilterPanel();
+            renderFilterOptions();
         });
-
         filterTabBrandBtn.addEventListener('click', () => {
             state.activeFilterTab = 'brand';
             filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
             filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderFilterPanel();
+            renderFilterOptions();
         });
 
         filterCheckAllBtn.addEventListener('click', () => {
@@ -1350,8 +1853,11 @@
             } else {
                 state.selectedBrands = new Set(state.brands.map(b => b.name));
             }
-            renderFilterPanel();
-            applyFilterSelectionToItems();
+            const filtered = getFilteredSheetRows();
+            state.selectedSheetIds = new Set(filtered.map(r => r.id));
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncSelectedItemsToCollage();
         });
 
         filterUncheckAllBtn.addEventListener('click', () => {
@@ -1360,100 +1866,106 @@
             } else {
                 state.selectedBrands.clear();
             }
-            renderFilterPanel();
-            applyFilterSelectionToItems();
+            state.selectedSheetIds.clear();
+            renderFilterOptions();
+            renderSheetItemsList();
+            syncSelectedItemsToCollage();
         });
 
         sheetSearchInput.addEventListener('input', renderSheetItemsList);
 
         selectFirst12Btn.addEventListener('click', () => {
             const filtered = getFilteredSheetRows();
-            state.selectedSheetIds.clear();
-            filtered.slice(0, 12).forEach(item => state.selectedSheetIds.add(item.id));
+            state.selectedSheetIds = new Set(filtered.slice(0, 12).map(r => r.id));
             renderSheetItemsList();
-            syncSelectedSheetItems();
+            syncSelectedItemsToCollage();
         });
 
         selectFilteredBtn.addEventListener('click', () => {
             const filtered = getFilteredSheetRows();
-            filtered.forEach(item => state.selectedSheetIds.add(item.id));
+            filtered.forEach(r => state.selectedSheetIds.add(r.id));
             renderSheetItemsList();
-            syncSelectedSheetItems();
+            syncSelectedItemsToCollage();
         });
 
         deselectAllBtn.addEventListener('click', () => {
             state.selectedSheetIds.clear();
             renderSheetItemsList();
-            syncSelectedSheetItems();
+            syncSelectedItemsToCollage();
         });
 
-        // CSV File Fallback Upload (Col A, C, O)
-        csvFileInput.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                loadRowsFromCSVText(ev.target.result || '');
-            };
-            reader.readAsText(file, 'UTF-8');
-        });
-
+        // Manual URLs & Local Images
         generateBtn.addEventListener('click', () => {
-            parseUrlsFromTextarea();
-            showToast('បានបង្កើតសន្លឹករូបភាពឡើងវិញរួចរាល់!', 'info', 2000);
+            const lines = urlInput.value.split(/\r?\n/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
+            state.items = lines.map((url, idx) => ({
+                name: extractCodeFromName(url) || `រូបទី ${idx + 1}`,
+                code: extractCodeFromName(url) || `IMG-${idx + 1}`,
+                brand: '',
+                category: '',
+                salePrice: '',
+                vipPrice: '',
+                vip10Price: '',
+                outSalePrice: '',
+                url,
+                isLocal: false
+            }));
+            renderSheets();
+            showToast(`បានបង្កើតពីតំណភ្ជាប់ ${toKhmerNumber(state.items.length)} រូប!`, 'success', 2500);
         });
 
         clearBtn.addEventListener('click', () => {
             urlInput.value = '';
-            fileInput.value = '';
             state.items = [];
+            state.selectedSheetIds.clear();
+            renderSheetItemsList();
             renderSheets();
-            showToast('បានលុបរូបភាពទាំងអស់ចេញហើយ។', 'info', 2000);
         });
 
-        // Local file upload
         fileInput.addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
             if (files.length === 0) return;
-
-            const newItems = files.map(file => ({
+            const localItems = files.map(file => ({
+                name: file.name.replace(/\.[^/.]+$/, ''),
+                code: file.name.replace(/\.[^/.]+$/, ''),
+                brand: '',
+                category: '',
+                salePrice: '',
+                vipPrice: '',
+                vip10Price: '',
+                outSalePrice: '',
                 url: URL.createObjectURL(file),
-                code: extractCodeFromName(file.name),
                 isLocal: true
             }));
-
-            state.items = newItems;
-            urlInput.value = ''; // Clear URL box when switching to local files
+            state.items = [...state.items, ...localItems];
             renderSheets();
-            showToast(`បានបញ្ចូលរូបភាពពីម៉ាស៊ីនចំនួន ${toKhmerNumber(files.length)} រូប!`, 'success', 3000);
+            fileInput.value = '';
+            showToast(`បានបញ្ចូលរូបភាព ${toKhmerNumber(localItems.length)} រូបពីម៉ាស៊ីន!`, 'success', 2500);
         });
 
-        // Fit Mode buttons
+        // Grid Layout Selector
         layoutOptionBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 const count = parseInt(btn.getAttribute('data-layout'), 10);
                 if (!LAYOUTS[count]) return;
                 state.perSheet = count;
                 layoutValueLabel.textContent = LAYOUTS[count].label;
-
                 layoutOptionBtns.forEach(b => {
-                    const isActive = parseInt(b.getAttribute('data-layout'), 10) === count;
-                    b.className = isActive
+                    const active = parseInt(b.getAttribute('data-layout'), 10) === count;
+                    b.className = active
                         ? 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm'
                         : 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
                 });
-
                 renderSheets();
             });
         });
 
+        // Fit Mode
         fitContainBtn.addEventListener('click', () => {
             state.fitMode = 'contain';
             fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
             fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
             renderSheets();
         });
-
         fitCoverBtn.addEventListener('click', () => {
             state.fitMode = 'cover';
             fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
@@ -1461,26 +1973,116 @@
             renderSheets();
         });
 
-        // Gap slider
+        // Gap Slider
         gapSlider.addEventListener('input', (e) => {
             state.gap = parseInt(e.target.value, 10) || 0;
             gapValueLabel.textContent = `${state.gap}px`;
             renderSheets();
         });
 
-        // Code label toggle (Column C)
+        // Code & Name Toggles
         toggleCodeLabel.addEventListener('change', (e) => {
             state.showCodeLabel = e.target.checked;
             renderSheets();
         });
-
-        // Name label toggle (Column A)
         toggleNameLabel.addEventListener('change', (e) => {
             state.showNameLabel = e.target.checked;
             renderSheets();
         });
 
-        // Center badge toggle & input
+        // 1-Click Brand Theme Selector
+        themeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selectedTheme = btn.getAttribute('data-theme');
+                if (!THEMES[selectedTheme]) return;
+                state.theme = selectedTheme;
+                themeBtns.forEach(b => {
+                    const active = b.getAttribute('data-theme') === selectedTheme;
+                    b.classList.toggle('border-2', active);
+                    b.classList.toggle('border-indigo-600', active);
+                    b.classList.toggle('bg-indigo-50', active);
+                    b.classList.toggle('border', !active);
+                    b.classList.toggle('border-slate-200', !active);
+                    b.classList.toggle('bg-slate-50', !active);
+                });
+                renderSheets();
+            });
+        });
+
+        // Price Tag Controls
+        togglePriceTag.addEventListener('change', (e) => {
+            state.showPriceTag = e.target.checked;
+            priceOptionsWrap.classList.toggle('hidden', !state.showPriceTag);
+            renderSheets();
+        });
+        priceTypeSelect.addEventListener('change', (e) => {
+            state.priceType = e.target.value;
+            renderSheets();
+        });
+        toggleStrikePrice.addEventListener('change', (e) => {
+            state.showStrikePrice = e.target.checked;
+            renderSheets();
+        });
+
+        // Logo / Watermark Controls
+        logoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const dataUrl = ev.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    state.logoDataUrl = dataUrl;
+                    state.logoImgObj = img;
+                    logoFileName.textContent = file.name;
+                    removeLogoBtn.classList.remove('hidden');
+                    logoOptionsWrap.classList.remove('hidden');
+                    renderSheets();
+                    showToast('បានបញ្ចូល Logo រួចរាល់!', 'success', 2500);
+                };
+                img.src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeLogoBtn.addEventListener('click', () => {
+            state.logoDataUrl = null;
+            state.logoImgObj = null;
+            logoFileInput.value = '';
+            logoFileName.textContent = 'បញ្ចូលរូប Logo (PNG / JPG)';
+            removeLogoBtn.classList.add('hidden');
+            logoOptionsWrap.classList.add('hidden');
+            renderSheets();
+        });
+
+        logoModeCornerBtn.addEventListener('click', () => {
+            state.logoMode = 'corner';
+            logoModeCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer';
+            logoModeWatermarkBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+            state.logoOpacity = 90;
+            logoOpacitySlider.value = 90;
+            logoOpacityLabel.textContent = '90%';
+            renderSheets();
+        });
+
+        logoModeWatermarkBtn.addEventListener('click', () => {
+            state.logoMode = 'watermark';
+            logoModeWatermarkBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer';
+            logoModeCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+            state.logoOpacity = 25;
+            logoOpacitySlider.value = 25;
+            logoOpacityLabel.textContent = '25%';
+            renderSheets();
+        });
+
+        logoOpacitySlider.addEventListener('input', (e) => {
+            state.logoOpacity = parseInt(e.target.value, 10) || 50;
+            logoOpacityLabel.textContent = `${state.logoOpacity}%`;
+            renderSheets();
+        });
+
+        // Center Badge & Contact Bar
         toggleCenterBadge.addEventListener('change', (e) => {
             state.showCenterBadge = e.target.checked;
             centerBadgeInputWrap.classList.toggle('hidden', !state.showCenterBadge);
@@ -1491,7 +2093,6 @@
             renderSheets();
         });
 
-        // Contact bar toggle & inputs
         toggleContactBar.addEventListener('change', (e) => {
             state.showContactBar = e.target.checked;
             contactBarInputWrap.classList.toggle('hidden', !state.showContactBar);
@@ -1506,34 +2107,736 @@
             renderSheets();
         });
 
-        // Download All Sheets
+        // Download Buttons
+        downloadZipBtn.addEventListener('click', downloadAllAsZip);
         downloadAllBtn.addEventListener('click', async () => {
             const chunks = getSheetChunks();
             if (chunks.length === 0) return;
-
             const originalHtml = downloadAllBtn.innerHTML;
             downloadAllBtn.disabled = true;
             downloadAllBtn.innerHTML = `<span>កំពុងទាញយកទាំងអស់...</span>`;
-
             for (let i = 0; i < chunks.length; i++) {
                 const ok = await exportSheetToPNG(i);
-                if (!ok) break; // Stop if CORS blocks
-                // Small delay between downloads so browser doesn't block multiple files
+                if (!ok) break;
                 await new Promise(r => setTimeout(r, 400));
             }
-
             downloadAllBtn.disabled = false;
             downloadAllBtn.innerHTML = originalHtml;
         });
 
         // ==========================================
-        // 7. INITIALIZE ON LOAD
+        // 8. FACEBOOK CAPTION MODAL
         // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            urlInput.value = DEFAULT_URLS.join('\n');
-            // Auto-fetch Google Sheet (Columns A, C, O) on startup
-            fetchGoogleSheet();
+        function buildCaptionText(type) {
+            const pageRaw = (state.contactLine1 || 'DADING CAMBODIA').replace(/^FACEBOOK\s*PAGE\s*:\s*/i, '').trim() || 'DADING CAMBODIA';
+            const phoneRaw = (state.contactLine2 || '078 979 197').replace(/📞/g, '').trim();
+            const brandTag = pageRaw.replace(/\s+/g, '');
+
+            if (type === 'ads') {
+                return `🚨 ស្តុកថ្មីក្ដៅៗ! គ្រឿងជាងពី ${pageRaw} ចូលស្តុកវិញពេញៗហើយ! ⚡\n\nកំពុងរកឧបករណ៍ជាងគុណភាពល្អ ប្រើធន់ កម្លាំងខ្លាំង និងតម្លៃសមរម្យមែនទេ? មានស្តុកស្រាប់គ្រប់ជម្រើសសម្រាប់បងប្អូនជាង និងដេប៉ូ! 🔧✨\n\n📦 មានស្តុកស្រាប់ ដឹកជញ្ជូនរហ័សទូទាំង ២៥ ខេត្ត-ក្រុង!\n👉 ចង់ដឹងតម្លៃពិសេស គ្រាន់តែ Comment លេខកូដ ឬឆាតចូលប្រអប់សារ (Inbox) ឥឡូវនេះ!\n☎️ ${phoneRaw}\n\n#${brandTag} #គ្រឿងជាងគុណភាពខ្ពស់ #សម្ភារៈជាង #ស្តុកថ្មីក្ដៅៗ`;
+            }
+            if (type === 'pro') {
+                return `🔧 បង្កើនល្បឿន និងប្រសិទ្ធភាពការងាររបស់អ្នកជាមួយឧបករណ៍ពី ${pageRaw}! 💪\n\nស្តុកថ្មីទើបមកដល់ ធានាទាំងគុណភាព និងតម្លៃជូនបងប្អូនជាងៗ៖\n▪️ ប្រើស្រួលដៃ រឹងមាំ ធន់នឹងការងារប្រចាំថ្ងៃ\n▪️ មានច្រើនប្រភេទតាមតម្រូវការការងារជាក់ស្ដែង\n▪️ មានតម្លៃពិសេសសម្រាប់ជាង អ្នកម៉ៅការ និងអ្នកយកទៅលក់បន្ត\n\n📲 ត្រូវការសាកសួរព័ត៌មាន ឬកម្ម៉ង់ទិញ អាចទាក់ទងមកឥឡូវនេះ៖\n📞 ${phoneRaw}\n\n#${brandTag} #ឧបករណ៍ជាង #ជាងសំណង់ #ជាងជួសជុល #គ្រឿងជាងស្តង់ដារ`;
+            }
+            if (type === 'short') {
+                return `🔥 ស្តុកថ្មីក្ដៅៗពី ${pageRaw} មកដល់ហើយ! ✨\nគុណភាពល្អ ប្រើធន់ តម្លៃសមរម្យ មានទាំងបោះដុំ និងលក់រាយទូទាំងប្រទេស! 🚚\n👉 ពេញចិត្តមួយណា ឆាតសួរតម្លៃបានភ្លាមៗ៖\n📞 ${phoneRaw}\n\n#${brandTag} #ស្តុកថ្មី #គ្រឿងជាង`;
+            }
+            return `🔥 ស្តុកថ្មីក្ដៅៗទើបចូលដល់ហើយបងប្អូនជាងៗ! 💪\nគ្រឿងជាង និងឧបករណ៍សំណង់ពី ${pageRaw} ស្តង់ដារគុណភាពខ្ពស់ កម្លាំងខ្លាំង ប្រើបានយូរ ធន់នឹងការងារធ្ងន់ៗគ្រប់ប្រភេទ!\n\n🌟 ហេតុអ្វីជាងជំនាញជ្រើសរើសយើង?\n✅ គុណភាពរឹងមាំ ស្តង់ដារខ្ពស់ ប្រើប្រាស់បានយូរអង្វែង\n✅ មានជម្រើសច្រើនម៉ូឌែល គ្រប់តម្រូវការការងារការដ្ឋាន និងយានដ្ឋាន\n✅ តម្លៃសមរម្យ មានទទួលបោះដុំ (តម្លៃពិសេសសម្រាប់ដេប៉ូ/ហាង) និងលក់រាយទូទាំង ២៥ ខេត្ត-ក្រុង 🚚\n\n📩 ចាប់អារម្មណ៍ម៉ូឌែលណា អាចថតអេក្រង់ ឬ Comment លេខកូដក្នុងរូប ដើម្បីសួរតម្លៃបានភ្លាមៗ!\n📞 ${phoneRaw}\n📍 ផេកផ្លូវការ៖ ${pageRaw}\n\n#${brandTag} #គ្រឿងជាង #ឧបករណ៍ជាង #សម្ភារៈសំណង់ #ស្តុកថ្មី #លក់ដុំនិងរាយ`;
+        }
+
+        function refreshCaptionModal() {
+            captionPreviewArea.value = buildCaptionText(activeCaptionKey);
+        }
+
+        openCaptionModalBtn.addEventListener('click', () => {
+            refreshCaptionModal();
+            captionModal.classList.remove('hidden');
         });
+        closeCaptionModalBtn.addEventListener('click', () => captionModal.classList.add('hidden'));
+        captionModal.addEventListener('click', (e) => {
+            if (e.target === captionModal) captionModal.classList.add('hidden');
+        });
+
+        captionTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCaptionKey = btn.getAttribute('data-cap');
+                captionTabBtns.forEach(b => {
+                    const active = b.getAttribute('data-cap') === activeCaptionKey;
+                    b.className = active
+                        ? 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer'
+                        : 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+                });
+                refreshCaptionModal();
+            });
+        });
+
+        copyCaptionBtn.addEventListener('click', async () => {
+            const text = captionPreviewArea.value;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    captionPreviewArea.select();
+                    document.execCommand('copy');
+                }
+                showToast('បានចម្លង (Copy) Caption រួចរាល់! អាចយកទៅ Paste លើ Facebook បានភ្លាម។', 'success', 3000);
+            } catch {
+                captionPreviewArea.select();
+                showToast('សូមចុច Ctrl+C ដើម្បីចម្លងអត្ថបទ។', 'info', 3000);
+            }
+        });
+
+        // ==========================================
+        // 9. VIDEO SLIDESHOW MAKER (CANVAS + MEDIARECORDER)
+        // ==========================================
+        let videoRecordingActive = false;
+        let activeMediaRecorder = null;
+        let activeVideoAnimId = null;
+        let activeAudioCtx = null;
+        let activeAudioSource = null;
+        let lastVideoBlobUrl = null;
+        let selectedAudioFile = null;
+
+        function updateVideoSlideSummary() {
+            const mode = videoModeSelect.value;
+            const maxSlides = Math.max(1, parseInt(videoMaxSlidesInput.value, 10) || 15);
+            const totalAvailable = mode === 'sheets' ? getSheetChunks().length : state.items.length;
+            const usedSlides = Math.min(totalAvailable, maxSlides);
+            const hasOutro = videoOutroToggle.checked ? 1 : 0;
+            const secPerSlide = parseFloat(videoDurationInput.value) || 2.5;
+            const totalSec = ((usedSlides + hasOutro) * secPerSlide).toFixed(1);
+            videoSlideInfo.textContent = `នឹងបង្កើត ${toKhmerNumber(usedSlides)} ស្លាយ${hasOutro ? ' + ១ ស្លាយបញ្ចប់' : ''} • រយៈពេលសរុបប្រហែល ${totalSec} វិនាទី`;
+        }
+
+        function buildOutroSlideCanvas(width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const theme = getActiveTheme();
+
+            const grad = ctx.createLinearGradient(0, 0, 0, height);
+            grad.addColorStop(0, theme.outroTop);
+            grad.addColorStop(1, theme.outroBot);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = theme.accent;
+            ctx.globalAlpha = 0.35;
+            ctx.lineWidth = 4;
+            drawRoundedRect(ctx, 28, 28, width - 56, height - 56, 24);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            let curY = height * 0.28;
+
+            if (state.logoImgObj) {
+                const img = state.logoImgObj;
+                const r = img.naturalWidth / img.naturalHeight || 1;
+                let h = 110;
+                let w = h * r;
+                if (w > width * 0.45) {
+                    w = width * 0.45;
+                    h = w / r;
+                }
+                ctx.drawImage(img, (width - w) / 2, curY - h / 2 - 20, w, h);
+                curY += 95;
+            }
+
+            ctx.fillStyle = theme.barText;
+            ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const titleText = (state.contactLine1 || 'DADING CAMBODIA').replace(/^FACEBOOK\s*PAGE\s*:\s*/i, '').trim();
+            ctx.fillText(titleText, width / 2, curY, width - 80);
+
+            const ctaText = videoOutroCta.value.trim() || 'កម្ម៉ង់ទិញឥឡូវនេះ! ដឹកជញ្ជូនទូទាំង ២៥ ខេត្ត-ក្រុង 🚚';
+            curY += 86;
+            ctx.fillStyle = theme.badgeBg;
+            drawRoundedRect(ctx, 56, curY - 34, width - 112, 68, 18);
+            ctx.fill();
+            ctx.fillStyle = theme.badgeText;
+            ctx.font = '700 22px "Kantumruy Pro", Inter, sans-serif';
+            ctx.fillText(ctaText, width / 2, curY + 1, width - 140);
+
+            if (state.contactLine2) {
+                curY += 96;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
+                ctx.fillText(state.contactLine2, width / 2, curY, width - 80);
+            }
+
+            return off;
+        }
+
+        async function buildSheetSlideCanvas(chunk, width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
+            const theme = getActiveTheme();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            const isPortrait = height > width;
+            const bottomPad = isPortrait ? 150 : (state.showContactBar ? (state.contactLine2 ? 76 : 52) : 0);
+            const stageW = width;
+            const stageH = isPortrait ? width : (height - bottomPad);
+            const stageY = isPortrait ? Math.floor((height - stageH) / 2) - 10 : 0;
+
+            if (isPortrait) {
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
+                bgGrad.addColorStop(0, theme.outroTop);
+                bgGrad.addColorStop(1, theme.outroBot);
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, width, height);
+
+                ctx.fillStyle = theme.barText;
+                ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(state.contactLine1 || 'ស្តុកថ្មីក្ដៅៗ', width / 2, stageY / 2, width - 48);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, stageY, stageW, stageH);
+            }
+
+            const scale = width / 1080;
+            const gapPx = Math.round(state.gap * 2 * scale);
+            const cellW = (stageW - gapPx * (layout.cols + 1)) / layout.cols;
+            const cellH = (stageH - gapPx * (layout.rows + 1)) / layout.rows;
+
+            const loadedImages = await Promise.all(
+                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
+            );
+
+            const isExtraDense = layout.cols >= 4;
+            const isDense = layout.cols >= 3;
+            const codeFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
+            const codeBoxH = Math.round((isExtraDense ? 26 : (isDense ? 32 : 38)) * scale);
+            const codePadX = Math.round((isExtraDense ? 8 : (isDense ? 10 : 14)) * scale);
+            const codeOffset = Math.round((isExtraDense ? 8 : (isDense ? 10 : 14)) * scale);
+            const nameFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
+            const nameBarH = Math.round((isExtraDense ? 32 : (isDense ? 40 : 48)) * scale);
+
+            loadedImages.forEach((img, i) => {
+                const col = i % layout.cols;
+                const row = Math.floor(i / layout.cols);
+                const px = gapPx + col * (cellW + gapPx);
+                const py = stageY + gapPx + row * (cellH + gapPx);
+
+                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
+
+                if (state.showCodeLabel && chunk[i].code) {
+                    const label = chunk[i].code;
+                    ctx.save();
+                    ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
+                    const textWidth = ctx.measureText(label).width;
+                    const boxW = Math.min(cellW * 0.56, textWidth + codePadX * 2);
+                    const bx = px + codeOffset;
+                    const by = py + codeOffset;
+
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                    drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 6);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, bx + codePadX, by + codeBoxH / 2 + 1, boxW - codePadX * 2);
+                    ctx.restore();
+                }
+
+                if (state.showPriceTag) {
+                    const { main, strike } = getItemPrices(chunk[i]);
+                    if (main) {
+                        ctx.save();
+                        const pFont = Math.round((isExtraDense ? 16 : (isDense ? 20 : 24)) * scale);
+                        const sFont = Math.round((isExtraDense ? 12 : (isDense ? 14 : 17)) * scale);
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        const mainW = ctx.measureText(main).width;
+                        let strikeW = 0;
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            strikeW = ctx.measureText(strike).width + 6;
+                        }
+                        const boxW = mainW + strikeW + codePadX * 2;
+                        const boxH = codeBoxH + 2;
+                        const bx = px + cellW - boxW - codeOffset;
+                        const by = py + codeOffset;
+
+                        ctx.fillStyle = theme.priceBg;
+                        drawRoundedRect(ctx, bx, by, boxW, boxH, 6);
+                        ctx.fill();
+
+                        let curX = bx + codePadX;
+                        ctx.textAlign = 'left';
+                        ctx.textBaseline = 'middle';
+                        if (strike) {
+                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
+                            ctx.fillStyle = theme.priceText;
+                            ctx.globalAlpha = 0.75;
+                            ctx.fillText(strike, curX, by + boxH / 2 + 1);
+                            const sw = ctx.measureText(strike).width;
+                            ctx.strokeStyle = theme.priceText;
+                            ctx.lineWidth = 1.5;
+                            ctx.beginPath();
+                            ctx.moveTo(curX, by + boxH / 2 + 1);
+                            ctx.lineTo(curX + sw, by + boxH / 2 + 1);
+                            ctx.stroke();
+                            ctx.globalAlpha = 1;
+                            curX += sw + 6;
+                        }
+                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
+                        ctx.fillStyle = theme.priceText;
+                        ctx.fillText(main, curX, by + boxH / 2 + 1);
+                        ctx.restore();
+                    }
+                }
+
+                if (state.showNameLabel && chunk[i].name) {
+                    const nameText = chunk[i].name;
+                    ctx.save();
+                    const by = py + cellH - nameBarH;
+                    const grad = ctx.createLinearGradient(0, by - 10, 0, py + cellH);
+                    grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
+                    grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
+                    grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(px, by - 10, cellW, nameBarH + 10);
+
+                    ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(nameText, px + codeOffset, by + nameBarH / 2, cellW - codeOffset * 2);
+                    ctx.restore();
+                }
+            });
+
+            drawLogoOverlayOnCanvas(ctx, 0, stageY, stageW, stageH);
+
+            if (state.showCenterBadge) {
+                ctx.save();
+                const text = (state.centerBadgeText || 'FREE GIFT').toUpperCase();
+                ctx.font = `800 ${Math.round(36 * scale)}px "Kantumruy Pro", Inter, sans-serif`;
+                const textW = ctx.measureText(text).width;
+                const boxW = Math.max(Math.round(200 * scale), textW + Math.round(54 * scale));
+                const boxH = Math.round(96 * scale);
+                const centerY = stageY + stageH / 2;
+                const bx = (width - boxW) / 2;
+                const by = centerY - boxH / 2;
+
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+                ctx.shadowBlur = 18;
+                ctx.shadowOffsetY = 6;
+                ctx.fillStyle = theme.badgeBg;
+                drawRoundedRect(ctx, bx, by, boxW, boxH, 18);
+                ctx.fill();
+
+                ctx.shadowColor = 'transparent';
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = theme.badgeBorder;
+                ctx.stroke();
+
+                ctx.fillStyle = theme.badgeText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, width / 2, centerY + 1);
+                ctx.restore();
+            }
+
+            if (state.showContactBar) {
+                ctx.save();
+                const barH = state.contactLine2 ? (isPortrait ? 116 : 76) : (isPortrait ? 80 : 52);
+                const by = height - barH;
+                ctx.fillStyle = theme.barBg;
+                ctx.fillRect(0, by, width, barH);
+
+                ctx.fillStyle = theme.barText;
+                ctx.textAlign = isPortrait ? 'center' : 'left';
+                ctx.textBaseline = 'middle';
+                ctx.font = `700 ${isPortrait ? 24 : 20}px "Kantumruy Pro", Inter, sans-serif`;
+                const tx = isPortrait ? width / 2 : 22;
+                ctx.fillText(state.contactLine1 || '', tx, by + (state.contactLine2 ? barH * 0.34 : barH / 2), width - 44);
+
+                if (state.contactLine2) {
+                    ctx.fillStyle = theme.barSubText;
+                    ctx.font = `500 ${isPortrait ? 20 : 17}px "Kantumruy Pro", Inter, sans-serif`;
+                    ctx.fillText(state.contactLine2, tx, by + barH * 0.70, width - 44);
+                }
+                ctx.restore();
+            }
+
+            return off;
+        }
+
+        async function buildSingleProductSlideCanvas(item, width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const theme = getActiveTheme();
+            const isPortrait = height > width;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            const img = await loadImageForCanvas(item.url, item.isLocal);
+            const topSpace = isPortrait ? 120 : 20;
+            const bottomBarH = state.showContactBar ? (state.contactLine2 ? 96 : 64) : 0;
+            const nameAreaH = (state.showNameLabel && item.name) ? 74 : 20;
+            const imgBoxH = height - topSpace - bottomBarH - nameAreaH;
+
+            if (isPortrait) {
+                ctx.fillStyle = theme.outroTop;
+                ctx.fillRect(0, 0, width, topSpace);
+                ctx.fillStyle = theme.barText;
+                ctx.font = '700 26px "Kantumruy Pro", Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(state.contactLine1 || 'DADING CAMBODIA', width / 2, topSpace / 2, width - 48);
+            }
+
+            drawImageFitted(ctx, img, 24, topSpace + 12, width - 48, imgBoxH - 24, state.fitMode);
+            drawLogoOverlayOnCanvas(ctx, 0, topSpace, width, imgBoxH);
+
+            if (state.showCodeLabel && item.code) {
+                ctx.save();
+                ctx.font = '700 22px Inter, sans-serif';
+                const tw = ctx.measureText(item.code).width;
+                const bw = tw + 28;
+                const bh = 40;
+                const bx = 24;
+                const by = topSpace + 20;
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                drawRoundedRect(ctx, bx, by, bw, bh, 10);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(item.code, bx + 14, by + bh / 2 + 1);
+                ctx.restore();
+            }
+
+            if (state.showPriceTag) {
+                const { main, strike } = getItemPrices(item);
+                if (main) {
+                    ctx.save();
+                    ctx.font = '800 28px Inter, sans-serif';
+                    const mainW = ctx.measureText(main).width;
+                    let strikeW = 0;
+                    if (strike) {
+                        ctx.font = '600 20px Inter, sans-serif';
+                        strikeW = ctx.measureText(strike).width + 10;
+                    }
+                    const bw = mainW + strikeW + 32;
+                    const bh = 46;
+                    const bx = width - bw - 24;
+                    const by = topSpace + 20;
+                    ctx.fillStyle = theme.priceBg;
+                    drawRoundedRect(ctx, bx, by, bw, bh, 12);
+                    ctx.fill();
+
+                    let curX = bx + 16;
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    if (strike) {
+                        ctx.font = '600 20px Inter, sans-serif';
+                        ctx.fillStyle = theme.priceText;
+                        ctx.globalAlpha = 0.75;
+                        ctx.fillText(strike, curX, by + bh / 2 + 1);
+                        const sw = ctx.measureText(strike).width;
+                        ctx.strokeStyle = theme.priceText;
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.moveTo(curX, by + bh / 2 + 1);
+                        ctx.lineTo(curX + sw, by + bh / 2 + 1);
+                        ctx.stroke();
+                        ctx.globalAlpha = 1;
+                        curX += sw + 10;
+                    }
+                    ctx.font = '800 28px Inter, sans-serif';
+                    ctx.fillStyle = theme.priceText;
+                    ctx.fillText(main, curX, by + bh / 2 + 1);
+                    ctx.restore();
+                }
+            }
+
+            if (state.showNameLabel && item.name) {
+                const ny = height - bottomBarH - nameAreaH;
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, ny, width, nameAreaH);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 24px "Kantumruy Pro", Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(item.name, width / 2, ny + nameAreaH / 2, width - 48);
+            }
+
+            if (state.showContactBar) {
+                const by = height - bottomBarH;
+                ctx.fillStyle = theme.barBg;
+                ctx.fillRect(0, by, width, bottomBarH);
+                ctx.fillStyle = theme.barText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '700 22px "Kantumruy Pro", Inter, sans-serif';
+                ctx.fillText(state.contactLine1 || '', width / 2, by + (state.contactLine2 ? bottomBarH * 0.34 : bottomBarH / 2), width - 40);
+                if (state.contactLine2) {
+                    ctx.fillStyle = theme.barSubText;
+                    ctx.font = '500 19px "Kantumruy Pro", Inter, sans-serif';
+                    ctx.fillText(state.contactLine2, width / 2, by + bottomBarH * 0.72, width - 40);
+                }
+            }
+
+            return off;
+        }
+
+        function stopVideoRecording() {
+            videoRecordingActive = false;
+            if (activeVideoAnimId) {
+                cancelAnimationFrame(activeVideoAnimId);
+                activeVideoAnimId = null;
+            }
+            if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                activeMediaRecorder.stop();
+            }
+            if (activeAudioSource) {
+                try { activeAudioSource.stop(); } catch {}
+                activeAudioSource = null;
+            }
+            if (activeAudioCtx) {
+                try { activeAudioCtx.close(); } catch {}
+                activeAudioCtx = null;
+            }
+        }
+
+        async function startVideoRecording() {
+            if (typeof MediaRecorder === 'undefined') {
+                showToast('Browser របស់អ្នកមិនគាំទ្រការបង្កើតវីដេអូទេ។ សូមប្រើ Chrome ឬ Edge!', 'error', 5000);
+                return;
+            }
+
+            const mode = videoModeSelect.value;
+            const ratio = videoRatioSelect.value;
+            const width = 720;
+            const height = ratio === '9:16' ? 1280 : 720;
+            const secPerSlide = parseFloat(videoDurationInput.value) || 2.5;
+            const transition = videoTransitionSelect.value;
+            const maxSlides = Math.max(1, parseInt(videoMaxSlidesInput.value, 10) || 15);
+
+            const sourceSlides = (mode === 'sheets' ? getSheetChunks() : state.items).slice(0, maxSlides);
+            if (sourceSlides.length === 0) {
+                showToast('មិនមានរូបភាពសម្រាប់បង្កើតវីដេអូទេ!', 'warning');
+                return;
+            }
+
+            videoRecordingActive = true;
+            startVideoRecordBtn.disabled = true;
+            stopVideoRecordBtn.classList.remove('hidden');
+            downloadVideoLink.classList.add('hidden');
+            videoPreviewPlayer.classList.add('hidden');
+            videoPlaceholder.classList.add('hidden');
+            videoCanvas.width = width;
+            videoCanvas.height = height;
+            videoCanvas.classList.remove('hidden');
+            videoProgressWrap.classList.remove('hidden');
+
+            try {
+                // 1. Pre-render all slides
+                const slideCanvases = [];
+                for (let i = 0; i < sourceSlides.length; i++) {
+                    if (!videoRecordingActive) return;
+                    const pct = Math.round(((i + 1) / sourceSlides.length) * 35);
+                    videoProgressText.textContent = `កំពុងរៀបចំស្លាយទី ${toKhmerNumber(i + 1)}/${toKhmerNumber(sourceSlides.length)}...`;
+                    videoProgressPercent.textContent = `${pct}%`;
+                    videoProgressBar.style.width = `${pct}%`;
+
+                    const slideCanvas = mode === 'sheets'
+                        ? await buildSheetSlideCanvas(sourceSlides[i], width, height)
+                        : await buildSingleProductSlideCanvas(sourceSlides[i], width, height);
+                    slideCanvases.push(slideCanvas);
+                }
+
+                if (videoOutroToggle.checked) {
+                    slideCanvases.push(buildOutroSlideCanvas(width, height));
+                }
+
+                // 2. Setup MediaStream (Canvas 30fps + Optional Audio)
+                const canvasStream = videoCanvas.captureStream(30);
+                const tracks = [...canvasStream.getVideoTracks()];
+
+                if (selectedAudioFile) {
+                    try {
+                        activeAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        const arrayBuf = await selectedAudioFile.arrayBuffer();
+                        const audioBuf = await activeAudioCtx.decodeAudioData(arrayBuf);
+                        const dest = activeAudioCtx.createMediaStreamDestination();
+                        activeAudioSource = activeAudioCtx.createBufferSource();
+                        activeAudioSource.buffer = audioBuf;
+                        activeAudioSource.loop = true;
+                        activeAudioSource.connect(dest);
+                        tracks.push(...dest.stream.getAudioTracks());
+                    } catch (audioErr) {
+                        console.warn('Audio decode error:', audioErr);
+                        showToast('មិនអាចដាក់ភ្លេងបានទេ វីដេអូនឹងត្រូវបង្កើតដោយគ្មានសំឡេង។', 'warning', 4000);
+                    }
+                }
+
+                const combinedStream = new MediaStream(tracks);
+                const mimeCandidates = [
+                    'video/webm;codecs=vp9,opus',
+                    'video/webm;codecs=vp8,opus',
+                    'video/webm'
+                ];
+                const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                const chunks = [];
+                activeMediaRecorder = new MediaRecorder(combinedStream, mimeType ? { mimeType } : undefined);
+
+                activeMediaRecorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunks.push(e.data);
+                };
+
+                activeMediaRecorder.onstop = () => {
+                    const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+                    if (lastVideoBlobUrl) URL.revokeObjectURL(lastVideoBlobUrl);
+                    lastVideoBlobUrl = URL.createObjectURL(blob);
+
+                    videoCanvas.classList.add('hidden');
+                    videoPreviewPlayer.src = lastVideoBlobUrl;
+                    videoPreviewPlayer.classList.remove('hidden');
+                    downloadVideoLink.href = lastVideoBlobUrl;
+                    downloadVideoLink.download = `product-video-${ratio.replace(':', 'x')}.webm`;
+                    downloadVideoLink.classList.remove('hidden');
+
+                    videoProgressText.textContent = 'បង្កើតវីដេអូបានជោគជ័យ!';
+                    videoProgressPercent.textContent = '100%';
+                    videoProgressBar.style.width = '100%';
+                    startVideoRecordBtn.disabled = false;
+                    stopVideoRecordBtn.classList.add('hidden');
+                    showToast('បង្កើតវីដេអូរួចរាល់ហើយ! អ្នកអាចមើល និងទាញយកបានភ្លាម។', 'success', 4000);
+                };
+
+                activeMediaRecorder.start();
+                if (activeAudioSource) activeAudioSource.start(0);
+
+                // 3. Animate Slideshow
+                const ctx = videoCanvas.getContext('2d');
+                const slideMs = secPerSlide * 1000;
+                const transMs = transition === 'none' ? 0 : Math.min(450, slideMs * 0.25);
+                const totalMs = slideCanvases.length * slideMs;
+                const startTime = performance.now();
+
+                function drawFrame(now) {
+                    if (!videoRecordingActive) return;
+                    const elapsed = now - startTime;
+
+                    if (elapsed >= totalMs) {
+                        stopVideoRecording();
+                        return;
+                    }
+
+                    const slideIdx = Math.min(slideCanvases.length - 1, Math.floor(elapsed / slideMs));
+                    const localTime = elapsed - slideIdx * slideMs;
+                    const currentSlide = slideCanvases[slideIdx];
+                    const prevSlide = slideIdx > 0 ? slideCanvases[slideIdx - 1] : null;
+
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, width, height);
+
+                    if (transition === 'fade') {
+                        const zoom = 1 + (localTime / slideMs) * 0.04;
+                        const zw = width * zoom;
+                        const zh = height * zoom;
+                        const zx = (width - zw) / 2;
+                        const zy = (height - zh) / 2;
+
+                        if (prevSlide && localTime < transMs) {
+                            const alpha = localTime / transMs;
+                            ctx.drawImage(prevSlide, 0, 0, width, height);
+                            ctx.save();
+                            ctx.globalAlpha = alpha;
+                            ctx.drawImage(currentSlide, zx, zy, zw, zh);
+                            ctx.restore();
+                        } else {
+                            ctx.drawImage(currentSlide, zx, zy, zw, zh);
+                        }
+                    } else if (transition === 'slide') {
+                        if (prevSlide && localTime < transMs) {
+                            const t = localTime / transMs;
+                            const ease = 1 - Math.pow(1 - t, 3);
+                            const offset = Math.round(width * ease);
+                            ctx.drawImage(prevSlide, -offset, 0, width, height);
+                            ctx.drawImage(currentSlide, width - offset, 0, width, height);
+                        } else {
+                            ctx.drawImage(currentSlide, 0, 0, width, height);
+                        }
+                    } else {
+                        ctx.drawImage(currentSlide, 0, 0, width, height);
+                    }
+
+                    const pct = Math.min(99, 35 + Math.round((elapsed / totalMs) * 65));
+                    videoProgressText.textContent = `កំពុងថតវីដេអូ៖ ស្លាយទី ${toKhmerNumber(slideIdx + 1)}/${toKhmerNumber(slideCanvases.length)}`;
+                    videoProgressPercent.textContent = `${pct}%`;
+                    videoProgressBar.style.width = `${pct}%`;
+
+                    activeVideoAnimId = requestAnimationFrame(drawFrame);
+                }
+
+                activeVideoAnimId = requestAnimationFrame(drawFrame);
+
+            } catch (err) {
+                console.error('Video recording error:', err);
+                stopVideoRecording();
+                startVideoRecordBtn.disabled = false;
+                stopVideoRecordBtn.classList.add('hidden');
+                showToast('មានបញ្ហាក្នុងការបង្កើតវីដេអូ (អាចដោយសាររូបភាពខ្លះរារាំង CORS)។', 'error', 5500);
+            }
+        }
+
+        openVideoModalBtn.addEventListener('click', () => {
+            updateVideoSlideSummary();
+            videoModal.classList.remove('hidden');
+        });
+        closeVideoModalBtn.addEventListener('click', () => {
+            stopVideoRecording();
+            videoModal.classList.add('hidden');
+        });
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal && !videoRecordingActive) {
+                videoModal.classList.add('hidden');
+            }
+        });
+
+        videoDurationInput.addEventListener('input', (e) => {
+            videoDurationLabel.textContent = `${e.target.value} វិនាទី`;
+            updateVideoSlideSummary();
+        });
+        videoModeSelect.addEventListener('change', updateVideoSlideSummary);
+        videoMaxSlidesInput.addEventListener('input', updateVideoSlideSummary);
+        videoOutroToggle.addEventListener('change', updateVideoSlideSummary);
+
+        videoAudioInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+                selectedAudioFile = file;
+                videoAudioName.textContent = file.name;
+            }
+        });
+
+        startVideoRecordBtn.addEventListener('click', startVideoRecording);
+        stopVideoRecordBtn.addEventListener('click', stopVideoRecording);
+
+        // ==========================================
+        // 10. INITIALIZATION
+        // ==========================================
+        (function init() {
+            fetchGoogleSheetData(true);
+        })();
     </script>
 </body>
 </html>
