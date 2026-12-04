@@ -251,20 +251,26 @@
                         ការកំណត់រចនាប័ទ្ម (Style Controls)
                     </h2>
 
+                    <!-- Aspect Ratio Selector (1:1 Square vs 9:16 Portrait) -->
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-700">ទំហំសន្លឹករូបភាព (Aspect Ratio)</label>
+                        <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                            <button type="button" id="ratioSquareBtn" class="py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">
+                                ៤ជ្រុង 1:1 (1080×1080)
+                            </button>
+                            <button type="button" id="ratioPortraitBtn" class="py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">
+                                បញ្ឈរ 9:16 (1080×1920)
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Grid Layout Selector -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <label class="block text-xs font-semibold text-slate-700">ចំនួនរូបក្នុង ១ សន្លឹក (Grid Layout)</label>
                             <span id="layoutValueLabel" class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">៤ រូប (2×2)</span>
                         </div>
-                        <div id="layoutSelector" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
-                            <button type="button" data-layout="2" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">២ រូប (2×1)</button>
-                            <button type="button" data-layout="4" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">៤ រូប (2×2)</button>
-                            <button type="button" data-layout="6" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៦ រូប (3×2)</button>
-                            <button type="button" data-layout="8" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៨ រូប (4×2)</button>
-                            <button type="button" data-layout="9" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៩ រូប (3×3)</button>
-                            <button type="button" data-layout="12" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">១២ រូប (4×3)</button>
-                        </div>
+                        <div id="layoutSelector" class="grid grid-cols-2 sm:grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl"></div>
                     </div>
 
                     <!-- Fit Mode Toggle -->
@@ -316,61 +322,14 @@
 
                     <hr class="border-slate-100">
 
-                    <!-- Toggle: Show Price Tag (Col F, G, H, P) -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-3">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-800">បង្ហាញស្លាកតម្លៃ (ជួរ F, G, H, P)</p>
-                                <p class="text-[11px] text-slate-500">បង្ហាញតម្លៃទំនិញនៅជ្រុងខាងលើស្ដាំ</p>
-                            </div>
-                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                                <input type="checkbox" id="togglePriceTag" class="sr-only peer">
-                                <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
-                            </label>
+                    <!-- Overlay Background Opacity Slider (Code, Name, Contact Bar) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="overlayOpacitySlider" class="text-xs font-semibold text-slate-700">កម្រិតច្បាស់ផ្ទៃក្រោយអក្សរ (កូដ / ឈ្មោះ / ផេក)</label>
+                            <span id="overlayOpacityLabel" class="text-xs font-mono font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">50%</span>
                         </div>
-                        <div id="priceOptionsWrap" class="hidden space-y-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                            <select id="priceTypeSelect" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 outline-none">
-                                <option value="sale">តម្លៃលក់រាយ — Sale Price (ជួរ F)</option>
-                                <option value="vip">តម្លៃ VIP — VIP Price (ជួរ G)</option>
-                                <option value="vip10">តម្លៃ VIP 10% (ជួរ H)</option>
-                            </select>
-                            <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="toggleStrikePrice" checked class="w-4 h-4 rounded accent-indigo-600">
-                                <span>បង្ហាញតម្លៃដើមឆូតចោល (Out sale 35% ជួរ P)</span>
-                            </label>
-                        </div>
+                        <input id="overlayOpacitySlider" type="range" min="15" max="100" step="5" value="50" class="w-full accent-indigo-600 cursor-pointer">
                     </div>
-
-                    <!-- Logo / Watermark Upload -->
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <p class="text-xs font-semibold text-slate-800">Logo ហាង / Watermark</p>
-                                <p class="text-[11px] text-slate-500">ការពារគេលួចរូប និងបង្កើនទំនុកចិត្ត</p>
-                            </div>
-                            <button type="button" id="removeLogoBtn" class="hidden text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer">ដក Logo ចេញ</button>
-                        </div>
-                        <label for="logoFileInput" class="flex items-center justify-center gap-2 w-full py-2 px-3 border border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/30 rounded-xl cursor-pointer transition text-xs text-slate-600">
-                            <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                            <span id="logoFileName" class="truncate">បញ្ចូលរូប Logo (PNG / JPG)</span>
-                            <input id="logoFileInput" type="file" accept="image/*" class="hidden">
-                        </label>
-                        <div id="logoOptionsWrap" class="hidden space-y-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <button type="button" id="logoModeCornerBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer">ជ្រុងខាងលើស្ដាំ</button>
-                                <button type="button" id="logoModeWatermarkBtn" class="py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Watermark កណ្ដាល</button>
-                            </div>
-                            <div class="flex items-center justify-between text-[11px] text-slate-600">
-                                <span>កម្រិតច្បាស់ (Opacity)</span>
-                                <span id="logoOpacityLabel" class="font-mono font-bold text-indigo-600">85%</span>
-                            </div>
-                            <input id="logoOpacitySlider" type="range" min="10" max="100" step="5" value="85" class="w-full accent-indigo-600 cursor-pointer">
-                        </div>
-                    </div>
-
-                    <hr class="border-slate-100">
 
                     <!-- Toggle: Show Code Label -->
                     <div class="flex items-center justify-between gap-3">
@@ -584,12 +543,13 @@
                         <button type="button" id="stopVideoRecordBtn" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
                             <span>បញ្ឈប់ការថត (Stop)</span>
                         </button>
-                        <a id="downloadVideoLink" href="#" download="product-slideshow.webm" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer text-center">
+                        <a id="downloadVideoLink" href="#" download="product-slideshow.mp4" class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer text-center">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
-                            <span>ទាញយកវីដេអូ (Download Video)</span>
+                            <span id="downloadVideoText">ទាញយកវីដេអូ (MP4)</span>
                         </a>
+                        <p id="videoFormatNote" class="text-[11px] text-slate-500 text-center"></p>
                     </div>
                 </div>
 
@@ -678,19 +638,27 @@
             { name: 'ម៉ូទ័រស្វានដោះប្រឡុងប្រើថ្ម (21V / 500N.M)', code: 'BE610205', brand: 'BESTIR', category: 'ម៉ូទ័រប្រើថ្ម', salePrice: '$76', vipPrice: '$62', vip10Price: '$68.40', outSalePrice: '$126.67', url: 'https://i.ibb.co/pvjgHznW/BE610205.webp', isLocal: false }
         ];
 
-        const LAYOUTS = {
-            2:  { count: 2,  cols: 2, rows: 1, label: '២ រូប (2×1)' },
-            4:  { count: 4,  cols: 2, rows: 2, label: '៤ រូប (2×2)' },
-            6:  { count: 6,  cols: 3, rows: 2, label: '៦ រូប (3×2)' },
-            8:  { count: 8,  cols: 4, rows: 2, label: '៨ រូប (4×2)' },
-            9:  { count: 9,  cols: 3, rows: 3, label: '៩ រូប (3×3)' },
-            12: { count: 12, cols: 4, rows: 3, label: '១២ រូប (4×3)' }
+        const LAYOUT_PRESETS = {
+            '1:1': [
+                { key: '1x1', count: 1,  cols: 1, rows: 1, label: '១ រូប (1×1)' },
+                { key: '2x2', count: 4,  cols: 2, rows: 2, label: '៤ រូប (2×2)' },
+                { key: '3x3', count: 9,  cols: 3, rows: 3, label: '៩ រូប (3×3)' },
+                { key: '4x4', count: 16, cols: 4, rows: 4, label: '១៦ រូប (4×4)' }
+            ],
+            '9:16': [
+                { key: '1x1', count: 1, cols: 1, rows: 1, label: '១ រូប (1)' },
+                { key: '1x2', count: 2, cols: 1, rows: 2, label: '២ រូប (លើ-ក្រោម)' },
+                { key: '2x2', count: 4, cols: 2, rows: 2, label: '៤ រូប (2×2)' },
+                { key: '2x3', count: 6, cols: 2, rows: 3, label: '៦ រូប (2×3)' },
+                { key: '3x3', count: 9, cols: 3, rows: 3, label: '៩ រូប (3×3)' }
+            ]
         };
 
         const THEMES = {
             dading: {
                 name: 'DADING',
                 barBg: 'rgba(127, 29, 29, 0.96)',
+                barRgb: '127, 29, 29',
                 barText: '#ffffff',
                 barSubText: '#fee2e2',
                 badgeBg: '#dc2626',
@@ -705,6 +673,7 @@
             bestir: {
                 name: 'BESTIR',
                 barBg: '#0f172a',
+                barRgb: '15, 23, 42',
                 barText: '#facc15',
                 barSubText: '#ffffff',
                 badgeBg: '#facc15',
@@ -719,6 +688,7 @@
             promo: {
                 name: 'PROMO',
                 barBg: '#991b1b',
+                barRgb: '153, 27, 27',
                 barText: '#fde047',
                 barSubText: '#ffffff',
                 badgeBg: '#b91c1c',
@@ -733,6 +703,7 @@
             blue: {
                 name: 'BLUE',
                 barBg: '#1e3a8a',
+                barRgb: '30, 58, 138',
                 barText: '#ffffff',
                 barSubText: '#dbeafe',
                 badgeBg: '#2563eb',
@@ -755,835 +726,87 @@
             brands: [],
             selectedCategories: new Set(),
             selectedBrands: new Set(),
-            perSheet: 4,
+            aspectRatio: '1:1',
+            layoutKey: '2x2',
             theme: 'dading',
             fitMode: 'contain',
             gap: 4,
+            overlayOpacity: 50,
             showCodeLabel: true,
-            showNameLabel: true,
-            showPriceTag: false,
-            priceType: 'sale',
-            showStrikePrice: true,
-            logoDataUrl: null,
-            logoImgObj: null,
-            logoMode: 'corner',
-            logoOpacity: 85,
-            showCenterBadge: false,
-            centerBadgeText: 'ស្តុកថ្មីក្ដៅៗ',
-            showContactBar: true,
-            contactLine1: 'FACEBOOK PAGE: DADING CAMBODIA',
-            contactLine2: '📞 078 979197 (Telegram)  |  078 979197'
-        };
-
-        // ==========================================
-        // 2. DOM ELEMENTS
-        // ==========================================
-        const tabSheetBtn = document.getElementById('tabSheetBtn');
-        const tabManualBtn = document.getElementById('tabManualBtn');
-        const panelSheet = document.getElementById('panelSheet');
-        const panelManual = document.getElementById('panelManual');
-
-        const sheetUrlInput = document.getElementById('sheetUrlInput');
-        const sheetNameInput = document.getElementById('sheetNameInput');
-        const fetchSheetBtn = document.getElementById('fetchSheetBtn');
-        const sheetListSection = document.getElementById('sheetListSection');
-        const filterTabCategoryBtn = document.getElementById('filterTabCategoryBtn');
-        const filterTabBrandBtn = document.getElementById('filterTabBrandBtn');
-        const filterPanelTitle = document.getElementById('filterPanelTitle');
-        const filterCountPill = document.getElementById('filterCountPill');
-        const filterCheckAllBtn = document.getElementById('filterCheckAllBtn');
-        const filterUncheckAllBtn = document.getElementById('filterUncheckAllBtn');
-        const filterOptionsList = document.getElementById('filterOptionsList');
-        const sheetSearchInput = document.getElementById('sheetSearchInput');
-        const sheetMatchCount = document.getElementById('sheetMatchCount');
-        const sheetItemsList = document.getElementById('sheetItemsList');
-        const selectFirst12Btn = document.getElementById('selectFirst12Btn');
-        const selectFilteredBtn = document.getElementById('selectFilteredBtn');
-        const deselectAllBtn = document.getElementById('deselectAllBtn');
-        const csvFileInput = document.getElementById('csvFileInput');
-
-        const urlInput = document.getElementById('urlInput');
-        const urlCountBadge = document.getElementById('urlCountBadge');
-        const generateBtn = document.getElementById('generateBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const fileInput = document.getElementById('fileInput');
-
-        const fitContainBtn = document.getElementById('fitContainBtn');
-        const fitCoverBtn = document.getElementById('fitCoverBtn');
-        const layoutValueLabel = document.getElementById('layoutValueLabel');
-        const layoutOptionBtns = document.querySelectorAll('.layout-option-btn');
+// ... existing code ... -->
         const gapSlider = document.getElementById('gapSlider');
         const gapValueLabel = document.getElementById('gapValueLabel');
+        const overlayOpacitySlider = document.getElementById('overlayOpacitySlider');
+        const overlayOpacityLabel = document.getElementById('overlayOpacityLabel');
 
         const toggleCodeLabel = document.getElementById('toggleCodeLabel');
-        const toggleNameLabel = document.getElementById('toggleNameLabel');
-        const togglePriceTag = document.getElementById('togglePriceTag');
-        const priceOptionsWrap = document.getElementById('priceOptionsWrap');
-        const priceTypeSelect = document.getElementById('priceTypeSelect');
-        const toggleStrikePrice = document.getElementById('toggleStrikePrice');
-        const themeBtns = document.querySelectorAll('.theme-btn');
-
-        const logoFileInput = document.getElementById('logoFileInput');
-        const logoFileName = document.getElementById('logoFileName');
-        const removeLogoBtn = document.getElementById('removeLogoBtn');
-        const logoOptionsWrap = document.getElementById('logoOptionsWrap');
-        const logoModeCornerBtn = document.getElementById('logoModeCornerBtn');
-        const logoModeWatermarkBtn = document.getElementById('logoModeWatermarkBtn');
-        const logoOpacitySlider = document.getElementById('logoOpacitySlider');
-        const logoOpacityLabel = document.getElementById('logoOpacityLabel');
-
-        const toggleCenterBadge = document.getElementById('toggleCenterBadge');
-        const centerBadgeInputWrap = document.getElementById('centerBadgeInputWrap');
-        const centerBadgeText = document.getElementById('centerBadgeText');
-
-        const toggleContactBar = document.getElementById('toggleContactBar');
-        const contactBarInputWrap = document.getElementById('contactBarInputWrap');
-        const contactLine1 = document.getElementById('contactLine1');
-        const contactLine2 = document.getElementById('contactLine2');
-
-        const sheetsContainer = document.getElementById('sheetsContainer');
-        const emptyState = document.getElementById('emptyState');
-        const summaryText = document.getElementById('summaryText');
-        const openCaptionModalBtn = document.getElementById('openCaptionModalBtn');
-        const openVideoModalBtn = document.getElementById('openVideoModalBtn');
-        const downloadZipBtn = document.getElementById('downloadZipBtn');
-        const downloadAllBtn = document.getElementById('downloadAllBtn');
-        const exportCanvas = document.getElementById('exportCanvas');
-        const toastContainer = document.getElementById('toastContainer');
-
-        // Video Modal Elements
-        const videoModal = document.getElementById('videoModal');
-        const closeVideoModalBtn = document.getElementById('closeVideoModalBtn');
-        const videoSlideInfo = document.getElementById('videoSlideInfo');
-        const videoModeSelect = document.getElementById('videoModeSelect');
-        const videoRatioSelect = document.getElementById('videoRatioSelect');
-        const videoDurationInput = document.getElementById('videoDurationInput');
-        const videoDurationLabel = document.getElementById('videoDurationLabel');
-        const videoTransitionSelect = document.getElementById('videoTransitionSelect');
-        const videoMaxSlidesInput = document.getElementById('videoMaxSlidesInput');
-        const videoAudioInput = document.getElementById('videoAudioInput');
-        const videoAudioName = document.getElementById('videoAudioName');
-        const videoOutroToggle = document.getElementById('videoOutroToggle');
-        const videoOutroCta = document.getElementById('videoOutroCta');
-        const startVideoRecordBtn = document.getElementById('startVideoRecordBtn');
-        const stopVideoRecordBtn = document.getElementById('stopVideoRecordBtn');
-        const downloadVideoLink = document.getElementById('downloadVideoLink');
-        const videoPlaceholder = document.getElementById('videoPlaceholder');
-        const videoCanvas = document.getElementById('videoCanvas');
-        const videoPreviewPlayer = document.getElementById('videoPreviewPlayer');
-        const videoProgressWrap = document.getElementById('videoProgressWrap');
-        const videoProgressText = document.getElementById('videoProgressText');
-        const videoProgressPercent = document.getElementById('videoProgressPercent');
-        const videoProgressBar = document.getElementById('videoProgressBar');
-
-        // Caption Modal Elements
-        const captionModal = document.getElementById('captionModal');
-        const closeCaptionModalBtn = document.getElementById('closeCaptionModalBtn');
-        const captionTabBtns = document.querySelectorAll('.caption-tab-btn');
-        const captionPreviewArea = document.getElementById('captionPreviewArea');
-        const copyCaptionBtn = document.getElementById('copyCaptionBtn');
-        let activeCaptionKey = 'full';
-
-        // ==========================================
-        // 3. HELPER FUNCTIONS & CSV PARSING
-        // ==========================================
-        function toKhmerNumber(num) {
-            const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
-            return String(num).replace(/\d/g, d => khmerDigits[d]);
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function showToast(message, type = 'info', duration = 3500) {
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                warning: 'bg-amber-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-slate-800 text-white'
-            };
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto rounded-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
-            el.textContent = message;
-            toastContainer.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(8px)';
-                setTimeout(() => el.remove(), 300);
-            }, duration);
-        }
-
-        function extractCodeFromName(urlOrName) {
-            try {
-                const clean = String(urlOrName || '').split('?')[0].split('/').pop() || '';
-                return clean.replace(/\.[^/.]+$/, '');
-            } catch {
-                return '';
-            }
-        }
-
-        function formatSheetPrice(raw) {
-            if (!raw) return '';
-            const num = parseFloat(String(raw).replace(/[^0-9.]/g, ''));
-            if (isNaN(num) || num <= 0) return '';
-            return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
-        }
-
-        function getItemPrices(item) {
-            if (!item) return { main: '', strike: '' };
-            const main = state.priceType === 'vip'
-                ? (item.vipPrice || item.salePrice || '')
-                : state.priceType === 'vip10'
-                    ? (item.vip10Price || item.salePrice || '')
-                    : (item.salePrice || '');
-            const strike = (state.showStrikePrice && item.outSalePrice && item.outSalePrice !== main)
-                ? item.outSalePrice
-                : '';
-            return { main, strike };
-        }
-
-        function getActiveTheme() {
-            return THEMES[state.theme] || THEMES.dading;
-        }
-
-        function getSheetChunks() {
-            const per = (LAYOUTS[state.perSheet] || LAYOUTS[4]).count;
-            const chunks = [];
-            for (let i = 0; i < state.items.length; i += per) {
-                chunks.push(state.items.slice(i, i + per));
-            }
-            return chunks;
-        }
-
-        /**
-         * RFC 4180 compliant CSV parser (handles quoted newlines & commas)
-         */
-        function parseCSV(text) {
-            const rows = [];
-            let row = [];
-            let current = '';
-            let inQuotes = false;
-
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const next = text[i + 1];
-
-                if (inQuotes) {
-                    if (char === '"' && next === '"') {
-                        current += '"';
-                        i++;
-                    } else if (char === '"') {
-                        inQuotes = false;
-                    } else {
-                        current += char;
-                    }
-                } else {
-                    if (char === '"') {
-                        inQuotes = true;
-                    } else if (char === ',') {
-                        row.push(current);
-                        current = '';
-                    } else if (char === '\r' && next === '\n') {
-                        row.push(current);
-                        rows.push(row);
-                        row = [];
-                        current = '';
-                        i++;
-                    } else if (char === '\n' || char === '\r') {
-                        row.push(current);
-                        rows.push(row);
-                        row = [];
-                        current = '';
-                    } else {
-                        current += char;
-                    }
-                }
-            }
-            if (current.length > 0 || row.length > 0) {
-                row.push(current);
-                rows.push(row);
-            }
-            return rows;
-        }
-
-        function extractSheetId(url) {
-            const match = String(url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-            return match ? match[1] : null;
-        }
-
-        function loadRowsFromCSVText(csvText) {
-            const rows = parseCSV(csvText);
-            const parsed = [];
-            const catCountMap = new Map();
-            const brandCountMap = new Map();
-
-            rows.slice(1).forEach((cols, rowIndex) => {
-                const name = (cols[0] || '').trim();
-                const code = (cols[2] || '').trim();
-                const salePrice = formatSheetPrice(cols[5]);
-                const vipPrice = formatSheetPrice(cols[6]);
-                const vip10Price = formatSheetPrice(cols[7]);
-                const brand = (cols[8] || '').trim() || 'ផ្សេងៗ';
-                const category = (cols[9] || '').trim() || 'ផ្សេងៗ';
-                const url = (cols[14] || '').trim();
-                const outSalePrice = formatSheetPrice(cols[15]);
-
-                if (url && /^https?:\/\//i.test(url)) {
-                    parsed.push({
-                        id: rowIndex,
-                        name: name || code || 'ទំនិញ',
-                        code: code || extractCodeFromName(url),
-                        salePrice,
-                        vipPrice,
-                        vip10Price,
-                        outSalePrice,
-                        brand,
-                        category,
-                        url,
-                        isLocal: false
-                    });
-                    catCountMap.set(category, (catCountMap.get(category) || 0) + 1);
-                    brandCountMap.set(brand, (brandCountMap.get(brand) || 0) + 1);
-                }
-            });
-
-            if (parsed.length === 0) {
-                showToast('រកមិនឃើញតំណភ្ជាប់រូបភាពនៅជួរ O ទេ។ សូមពិនិត្យមើល Sheet ម្ដងទៀត!', 'warning', 4500);
-                return false;
-            }
-
-            state.sheetRows = parsed;
-            state.categories = Array.from(catCountMap.entries())
-                .map(([name, count]) => ({ name, count }))
-                .sort((a, b) => b.count - a.count);
-            state.brands = Array.from(brandCountMap.entries())
-                .map(([name, count]) => ({ name, count }))
-                .sort((a, b) => b.count - a.count);
-
-            state.selectedCategories = new Set(state.categories.map(c => c.name));
-            state.selectedBrands = new Set(state.brands.map(b => b.name));
-
-            // Select first 12 items by default so preview loads fast
-            state.selectedSheetIds = new Set(parsed.slice(0, 12).map(r => r.id));
-
-            sheetListSection.classList.remove('hidden');
-            renderFilterOptions();
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-
-            showToast(`ទាញទិន្នន័យបានជោគជ័យ៖ ${toKhmerNumber(parsed.length)} មុខ!`, 'success', 3000);
-            return true;
-        }
-
-        async function fetchGoogleSheetData(silent = false) {
-            const sheetId = extractSheetId(sheetUrlInput.value);
-            if (!sheetId) {
-                if (!silent) showToast('តំណភ្ជាប់ Google Sheet មិនត្រឹមត្រូវទេ!', 'error');
-                return;
-            }
-
-            const sheetName = sheetNameInput.value.trim();
-            const gvizUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv${sheetName ? `&sheet=${encodeURIComponent(sheetName)}` : ''}`;
-            const exportUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
-
-            const originalHtml = fetchSheetBtn.innerHTML;
-            fetchSheetBtn.disabled = true;
-            fetchSheetBtn.innerHTML = `<span>កំពុងទាញ...</span>`;
-
-            try {
-                let response = await fetch(gvizUrl);
-                if (!response.ok) {
-                    response = await fetch(exportUrl);
-                }
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const csvText = await response.text();
-                if (!csvText || csvText.trim().startsWith('<!DOCTYPE html')) {
-                    throw new Error('Sheet មិនទាន់បើកសិទ្ធិ Anyone with the link (Viewer)');
-                }
-                loadRowsFromCSVText(csvText);
-            } catch (err) {
-                console.warn('Google Sheet fetch failed:', err);
-                if (!silent) {
-                    showToast('មិនអាចទាញពី Google Sheet បានទេ (សូមបើកសិទ្ធិ Viewer ឬប្រើប៊ូតុងបញ្ចូល CSV ខាងក្រោម)។', 'warning', 5500);
-                }
-                if (state.items.length === 0) {
-                    state.items = [...DEFAULT_FALLBACK_ITEMS];
-                    urlInput.value = DEFAULT_FALLBACK_ITEMS.map(i => i.url).join('\n');
-                    renderSheets();
-                }
-            } finally {
-                fetchSheetBtn.disabled = false;
-                fetchSheetBtn.innerHTML = originalHtml;
-            }
-        }
-
-        // ==========================================
-        // 4. FILTER & SHEET LIST RENDERING
-        // ==========================================
-        function getFilteredSheetRows() {
-            const q = (sheetSearchInput.value || '').trim().toLowerCase();
-            return state.sheetRows.filter(row => {
-                const passCat = state.selectedCategories.has(row.category);
-                const passBrand = state.selectedBrands.has(row.brand);
-                if (!passCat || !passBrand) return false;
-                if (!q) return true;
-                return (
-                    row.name.toLowerCase().includes(q) ||
-                    row.code.toLowerCase().includes(q) ||
-                    row.brand.toLowerCase().includes(q) ||
-                    row.category.toLowerCase().includes(q)
-                );
-            });
-        }
-
-        function renderFilterOptions() {
-            const isCat = state.activeFilterTab === 'category';
-            const list = isCat ? state.categories : state.brands;
-            const selectedSet = isCat ? state.selectedCategories : state.selectedBrands;
-
-            filterPanelTitle.textContent = isCat ? 'ជ្រើសរើសប្រភេទ (Category)' : 'ជ្រើសរើសប្រេន (Brand)';
-            filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
-
-            filterOptionsList.innerHTML = '';
-            list.forEach(entry => {
-                const checked = selectedSet.has(entry.name);
-                const label = document.createElement('label');
-                label.className = 'flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer transition';
-                label.innerHTML = `
-                    <span class="flex items-center gap-2.5 min-w-0">
-                        <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0">
-                        <span class="text-xs font-medium text-slate-800 truncate">${escapeHtml(entry.name)}</span>
-                    </span>
-                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">${entry.count}</span>
-                `;
-                const cb = label.querySelector('input');
-                cb.addEventListener('change', () => {
-                    if (cb.checked) {
-                        selectedSet.add(entry.name);
-                    } else {
-                        selectedSet.delete(entry.name);
-                    }
-                    filterCountPill.textContent = `${selectedSet.size}/${list.length}`;
-                    const filtered = getFilteredSheetRows();
-                    state.selectedSheetIds = new Set(filtered.map(r => r.id));
-                    renderSheetItemsList();
-                    syncSelectedItemsToCollage();
-                });
-                filterOptionsList.appendChild(label);
-            });
-        }
-
-        function renderSheetItemsList() {
-            const filtered = getFilteredSheetRows();
-            sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)}`;
-
-            sheetItemsList.innerHTML = '';
-            if (filtered.length === 0) {
-                sheetItemsList.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">មិនមានទំនិញត្រូវតាមលក្ខខណ្ឌទេ</div>`;
-                return;
-            }
-
-            const renderLimit = Math.min(filtered.length, 150);
-            for (let i = 0; i < renderLimit; i++) {
-                const row = filtered[i];
-                const isChecked = state.selectedSheetIds.has(row.id);
-                const itemEl = document.createElement('label');
-                itemEl.className = 'flex items-center gap-2.5 p-2 hover:bg-white cursor-pointer transition';
-                itemEl.innerHTML = `
-                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
-                    <img src="${escapeHtml(row.url)}" alt="${escapeHtml(row.code)}" loading="lazy" class="w-9 h-9 rounded-lg object-contain bg-white border border-slate-200 shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <div class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(row.name)}</div>
-                        <div class="text-[10px] text-slate-500 font-mono truncate">${escapeHtml(row.code)}${row.salePrice ? ` • ${escapeHtml(row.salePrice)}` : ''} • ${escapeHtml(row.brand)}</div>
-                    </div>
-                `;
-                const cb = itemEl.querySelector('input');
-                cb.addEventListener('change', () => {
-                    if (cb.checked) {
-                        state.selectedSheetIds.add(row.id);
-                    } else {
-                        state.selectedSheetIds.delete(row.id);
-                    }
-                    sheetMatchCount.textContent = `រកឃើញ ${toKhmerNumber(filtered.length)} មុខ • បានរើស ${toKhmerNumber(state.selectedSheetIds.size)}`;
-                    syncSelectedItemsToCollage();
-                });
-                sheetItemsList.appendChild(itemEl);
-            }
-
-            if (filtered.length > renderLimit) {
-                const moreNote = document.createElement('div');
-                moreNote.className = 'p-2 text-center text-[11px] text-slate-400 bg-slate-50';
-                moreNote.textContent = `បង្ហាញ ${toKhmerNumber(renderLimit)} ក្នុងចំណោម ${toKhmerNumber(filtered.length)} មុខ (ប្រើប្រអប់ស្វែងរកដើម្បីរកបន្ថែម)`;
-                sheetItemsList.appendChild(moreNote);
-            }
-        }
-
-        function syncSelectedItemsToCollage() {
-            state.items = state.sheetRows.filter(r => state.selectedSheetIds.has(r.id));
-            renderSheets();
-        }
-
-        // ==========================================
-        // 5. PREVIEW SHEETS RENDERING
-        // ==========================================
-        function renderSheets() {
-            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-            const theme = getActiveTheme();
-            const chunks = getSheetChunks();
-            const totalImages = state.items.length;
-            const totalSheets = chunks.length;
-
-            urlCountBadge.textContent = `${toKhmerNumber(totalImages)} រូប`;
-
-            if (totalImages === 0) {
-                sheetsContainer.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                summaryText.textContent = 'មិនមានរូបភាពត្រូវបង្ហាញទេ';
-                downloadAllBtn.disabled = true;
-                downloadZipBtn.disabled = true;
-                openVideoModalBtn.disabled = true;
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            downloadAllBtn.disabled = false;
-            downloadZipBtn.disabled = false;
-            openVideoModalBtn.disabled = false;
-            summaryText.textContent = `សរុប ${toKhmerNumber(totalImages)} រូប • ទម្រង់ ${layout.label} • បែងចែកជា ${toKhmerNumber(totalSheets)} សន្លឹក (1080×1080px)`;
-
+// ... existing code ... -->
             sheetsContainer.innerHTML = '';
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
+            const overlayAlpha = state.overlayOpacity / 100;
 
             chunks.forEach((chunk, sheetIndex) => {
-                const card = document.createElement('article');
-                card.className = 'print-sheet bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3 flex flex-col';
-
-                // Card Header
-                const header = document.createElement('div');
-                header.className = 'flex items-center justify-between gap-2 no-print';
-                header.innerHTML = `
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${toKhmerNumber(sheetIndex + 1)}</span>
-                        <div class="min-w-0">
-                            <span class="text-sm font-bold text-slate-900">សន្លឹកទី ${toKhmerNumber(sheetIndex + 1)}</span>
-                            <span class="text-xs text-slate-400 ml-1">(${toKhmerNumber(chunk.length)}/${toKhmerNumber(layout.count)} រូប)</span>
-                        </div>
-                    </div>
-                `;
-
-                const dlBtn = document.createElement('button');
-                dlBtn.type = 'button';
-                dlBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition cursor-pointer shrink-0';
-                dlBtn.innerHTML = `
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                    </svg>
-                    <span>ទាញយករូប (PNG)</span>
-                `;
-                dlBtn.addEventListener('click', () => exportSheetToPNG(sheetIndex, dlBtn));
-                header.appendChild(dlBtn);
-                card.appendChild(header);
-
-                // Square 1:1 Collage Stage
-                const stage = document.createElement('div');
-                stage.className = 'relative w-full aspect-square bg-white rounded-xl overflow-hidden border border-slate-200 select-none';
-
-                const grid = document.createElement('div');
-                grid.className = 'w-full h-full grid bg-white';
-                grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
-                grid.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
-                grid.style.gap = `${state.gap}px`;
-                grid.style.padding = `${state.gap}px`;
-
-                for (let slot = 0; slot < layout.count; slot++) {
-                    const item = chunk[slot];
-                    const cell = document.createElement('div');
-
-                    if (item) {
-                        cell.className = 'relative w-full h-full bg-white overflow-hidden flex items-center justify-center';
-
-                        const img = document.createElement('img');
-                        img.src = item.url;
-                        img.alt = item.name || item.code || '';
-                        img.loading = 'lazy';
-                        img.className = state.fitMode === 'cover'
-                            ? 'w-full h-full object-cover'
-                            : 'w-full h-full object-contain';
-                        img.onerror = () => {
-                            img.style.display = 'none';
-                            const errBox = document.createElement('div');
-                            errBox.className = 'text-[10px] text-slate-400 text-center p-2';
-                            errBox.textContent = 'មិនអាចផ្ទុករូបបាន';
-                            cell.appendChild(errBox);
-                        };
-                        cell.appendChild(img);
-
+// ... existing code ... -->
                         // Optional Code Label (Col C)
                         if (state.showCodeLabel && item.code) {
                             const badge = document.createElement('span');
                             badge.className = isExtraDense
-                                ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[8px] font-mono font-semibold px-1 py-0.5 rounded shadow-sm max-w-[56%] truncate'
+                                ? 'absolute top-1 left-1 backdrop-blur-[2px] text-white text-[8px] font-mono font-semibold px-1 py-0.5 rounded shadow-sm max-w-[56%] truncate'
                                 : isDense
-                                    ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded shadow-sm max-w-[56%] truncate'
-                                    : 'absolute top-1.5 left-1.5 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[58%] truncate';
+                                    ? 'absolute top-1 left-1 backdrop-blur-[2px] text-white text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded shadow-sm max-w-[56%] truncate'
+                                    : 'absolute top-1.5 left-1.5 backdrop-blur-[2px] text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[58%] truncate';
+                            badge.style.backgroundColor = `rgba(15, 23, 42, ${overlayAlpha})`;
+                            badge.style.textShadow = '0 1px 2px rgba(0,0,0,0.5)';
                             badge.textContent = item.code;
                             cell.appendChild(badge);
                         }
 
                         // Optional Price Tag (Col F, G, H, P)
-                        if (state.showPriceTag) {
-                            const { main, strike } = getItemPrices(item);
-                            if (main) {
-                                const priceEl = document.createElement('div');
-                                priceEl.className = isExtraDense
-                                    ? 'absolute top-1 right-1 px-1 py-0.5 rounded shadow-sm font-mono font-extrabold leading-none flex items-center gap-1'
-                                    : isDense
-                                        ? 'absolute top-1 right-1 px-1.5 py-0.5 rounded-md shadow-sm font-mono font-extrabold leading-none flex items-center gap-1'
-                                        : 'absolute top-1.5 right-1.5 px-2 py-1 rounded-lg shadow-md font-mono font-extrabold leading-none flex items-center gap-1.5';
-                                priceEl.style.backgroundColor = theme.priceBg;
-                                priceEl.style.color = theme.priceText;
-                                const strikeSize = isExtraDense ? 'text-[7px]' : (isDense ? 'text-[8px]' : 'text-[10px]');
-                                const mainSize = isExtraDense ? 'text-[8px]' : (isDense ? 'text-[10px]' : 'text-[12px]');
-                                priceEl.innerHTML = `${strike ? `<span class="${strikeSize} line-through opacity-75 font-semibold">${escapeHtml(strike)}</span>` : ''}<span class="${mainSize}">${escapeHtml(main)}</span>`;
-                                cell.appendChild(priceEl);
-                            }
-                        }
-
+// ... existing code ... -->
                         // Optional Product Name Label (Col A)
                         if (state.showNameLabel && item.name) {
                             const nameBar = document.createElement('div');
                             nameBar.className = isExtraDense
-                                ? 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[8px] font-medium px-1 pt-2 pb-1 truncate'
+                                ? 'absolute bottom-0 left-0 right-0 text-white text-[8px] font-medium px-1 pt-2 pb-1 truncate'
                                 : isDense
-                                    ? 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[9px] font-medium px-1.5 pt-2.5 pb-1 truncate'
-                                    : 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[10px] sm:text-[11px] font-medium px-2 pt-3 pb-1.5 truncate';
+                                    ? 'absolute bottom-0 left-0 right-0 text-white text-[9px] font-medium px-1.5 pt-2.5 pb-1 truncate'
+                                    : 'absolute bottom-0 left-0 right-0 text-white text-[10px] sm:text-[11px] font-medium px-2 pt-3 pb-1.5 truncate';
+                            nameBar.style.background = `linear-gradient(to top, rgba(15, 23, 42, ${overlayAlpha}), rgba(15, 23, 42, ${(overlayAlpha * 0.72).toFixed(2)}) 62%, rgba(15, 23, 42, 0))`;
+                            nameBar.style.textShadow = '0 1px 2px rgba(0,0,0,0.55)';
                             nameBar.textContent = item.name;
                             cell.appendChild(nameBar);
                         }
                     } else {
-                        cell.className = 'w-full h-full bg-slate-50/40';
-                    }
-
-                    grid.appendChild(cell);
-                }
-
-                stage.appendChild(grid);
-
-                // Optional Logo / Watermark Overlay
-                if (state.logoDataUrl) {
-                    const logoWrap = document.createElement('div');
-                    if (state.logoMode === 'watermark') {
-                        logoWrap.className = 'absolute inset-0 flex items-center justify-center pointer-events-none';
-                        logoWrap.innerHTML = `<img src="${state.logoDataUrl}" alt="Watermark" class="w-1/2 max-h-[45%] object-contain" style="opacity:${state.logoOpacity / 100};">`;
-                    } else {
-                        logoWrap.className = 'absolute top-2.5 right-2.5 pointer-events-none z-10';
-                        logoWrap.innerHTML = `<img src="${state.logoDataUrl}" alt="Logo" class="h-8 sm:h-10 w-auto max-w-[96px] object-contain drop-shadow-md rounded" style="opacity:${state.logoOpacity / 100};">`;
-                    }
-                    stage.appendChild(logoWrap);
-                }
-
-                // Optional Center Promo Badge
-                if (state.showCenterBadge) {
-                    const centerBadge = document.createElement('div');
-                    centerBadge.className = 'absolute inset-0 flex items-center justify-center pointer-events-none z-10';
-                    centerBadge.innerHTML = `
-                        <div class="relative flex flex-col items-center">
-                            <svg class="w-12 h-5 -mb-1 drop-shadow" style="color:${theme.badgeBg};" viewBox="0 0 64 28" fill="none">
-                                <path d="M32 24C22 24 12 18 14 10C16 3 26 6 32 18C38 6 48 3 50 10C52 18 42 24 32 24Z" stroke="currentColor" stroke-width="5" fill="currentColor"/>
-                            </svg>
-                            <div class="px-4 py-2.5 rounded-xl shadow-lg border-2 text-center min-w-[96px]" style="background-color:${theme.badgeBg}; border-color:${theme.badgeBorder}; color:${theme.badgeText};">
-                                <div class="text-xs sm:text-sm font-extrabold tracking-wide leading-tight uppercase whitespace-pre-wrap">${escapeHtml(state.centerBadgeText || 'FREE GIFT')}</div>
-                            </div>
-                        </div>
-                    `;
-                    stage.appendChild(centerBadge);
-                }
-
+// ... existing code ... -->
                 // Optional Bottom Contact Bar
                 if (state.showContactBar) {
                     const contactBar = document.createElement('div');
-                    contactBar.className = 'absolute bottom-0 left-0 right-0 px-3 py-2 flex flex-col justify-center shadow-md pointer-events-none z-10';
-                    contactBar.style.backgroundColor = theme.barBg;
+                    contactBar.className = 'absolute bottom-0 left-0 right-0 px-3 py-2 flex flex-col justify-center shadow-sm backdrop-blur-[2px] pointer-events-none z-10';
+                    contactBar.style.backgroundColor = `rgba(${theme.barRgb}, ${overlayAlpha})`;
                     contactBar.innerHTML = `
-                        <div class="text-[10px] sm:text-xs font-bold tracking-wide truncate" style="color:${theme.barText};">${escapeHtml(state.contactLine1)}</div>
-                        ${state.contactLine2 ? `<div class="text-[9px] sm:text-[11px] truncate mt-0.5" style="color:${theme.barSubText};">${escapeHtml(state.contactLine2)}</div>` : ''}
+                        <div class="text-[10px] sm:text-xs font-bold tracking-wide truncate" style="color:${theme.barText}; text-shadow: 0 1px 2px rgba(0,0,0,0.45);">${escapeHtml(state.contactLine1)}</div>
+                        ${state.contactLine2 ? `<div class="text-[9px] sm:text-[11px] truncate mt-0.5" style="color:${theme.barSubText}; text-shadow: 0 1px 2px rgba(0,0,0,0.45);">${escapeHtml(state.contactLine2)}</div>` : ''}
                     `;
                     stage.appendChild(contactBar);
                 }
 
                 card.appendChild(stage);
-                sheetsContainer.appendChild(card);
-            });
-        }
-
-        // ==========================================
-        // 6. CANVAS DRAWING & HIGH-RES EXPORT (PNG / ZIP)
-        // ==========================================
-        function drawRoundedRect(ctx, x, y, w, h, r) {
-            const radius = Math.min(r, w / 2, h / 2);
-            ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.arcTo(x + w, y, x + w, y + h, radius);
-            ctx.arcTo(x + w, y + h, x, y + h, radius);
-            ctx.arcTo(x, y + h, x, y, radius);
-            ctx.arcTo(x, y, x + w, y, radius);
-            ctx.closePath();
-        }
-
-        function loadImageForCanvas(url, isLocal = false) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                if (!isLocal) {
-                    img.crossOrigin = 'anonymous';
-                }
-                img.onload = () => resolve(img);
-                img.onerror = () => resolve(null);
-                img.src = url;
-            });
-        }
-
-        function drawImageFitted(ctx, img, x, y, w, h, mode = 'contain') {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(x, y, w, h);
-            ctx.clip();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(x, y, w, h);
-
-            if (!img || !img.naturalWidth || !img.naturalHeight) {
-                ctx.fillStyle = '#f1f5f9';
-                ctx.fillRect(x, y, w, h);
-                ctx.restore();
-                return;
-            }
-
-            const imgRatio = img.naturalWidth / img.naturalHeight;
-            const boxRatio = w / h;
-            let dw = w, dh = h, dx = x, dy = y;
-
-            if (mode === 'cover') {
-                if (imgRatio > boxRatio) {
-                    dh = h;
-                    dw = h * imgRatio;
-                    dx = x - (dw - w) / 2;
-                } else {
-                    dw = w;
-                    dh = w / imgRatio;
-                    dy = y - (dh - h) / 2;
-                }
-            } else {
-                if (imgRatio > boxRatio) {
-                    dw = w;
-                    dh = w / imgRatio;
-                    dy = y + (h - dh) / 2;
-                } else {
-                    dh = h;
-                    dw = h * imgRatio;
-                    dx = x + (w - dw) / 2;
-                }
-            }
-
-            ctx.drawImage(img, dx, dy, dw, dh);
-            ctx.restore();
-        }
-
-        function drawLogoOverlayOnCanvas(ctx, stageX, stageY, stageW, stageH) {
-            if (!state.logoImgObj) return;
-            const img = state.logoImgObj;
-            const ratio = img.naturalWidth / img.naturalHeight || 1;
-            ctx.save();
-            ctx.globalAlpha = state.logoOpacity / 100;
-
-            if (state.logoMode === 'watermark') {
-                let w = stageW * 0.48;
-                let h = w / ratio;
-                if (h > stageH * 0.42) {
-                    h = stageH * 0.42;
-                    w = h * ratio;
-                }
-                const x = stageX + (stageW - w) / 2;
-                const y = stageY + (stageH - h) / 2;
-                ctx.drawImage(img, x, y, w, h);
-            } else {
-                const maxH = Math.round(stageW * 0.105);
-                const maxW = Math.round(stageW * 0.24);
-                let h = maxH;
-                let w = h * ratio;
-                if (w > maxW) {
-                    w = maxW;
-                    h = w / ratio;
-                }
-                const pad = Math.round(stageW * 0.022);
-                const x = stageX + stageW - w - pad;
-                const y = stageY + pad;
-                ctx.shadowColor = 'rgba(0,0,0,0.28)';
-                ctx.shadowBlur = 10;
-                ctx.drawImage(img, x, y, w, h);
-            }
-            ctx.restore();
-        }
-
-        async function renderSheetToExportCanvas(sheetIndex) {
-            const chunks = getSheetChunks();
-            const chunk = chunks[sheetIndex];
-            if (!chunk) return false;
-
-            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-            const theme = getActiveTheme();
-            const SIZE = 1080;
-            const ctx = exportCanvas.getContext('2d');
-            exportCanvas.width = SIZE;
-            exportCanvas.height = SIZE;
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, SIZE, SIZE);
-
-            const gapPx = state.gap * 2;
-            const cellW = (SIZE - gapPx * (layout.cols + 1)) / layout.cols;
-            const cellH = (SIZE - gapPx * (layout.rows + 1)) / layout.rows;
-
-            const loadedImages = await Promise.all(
-                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
-            );
-
+// ... existing code ... -->
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
+            const overlayAlpha = state.overlayOpacity / 100;
             const codeFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
-            const codeBoxH = isExtraDense ? 26 : (isDense ? 32 : 38);
-            const codePadX = isExtraDense ? 8 : (isDense ? 10 : 14);
-            const codeOffset = isExtraDense ? 8 : (isDense ? 10 : 14);
-            const nameFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
-            const nameBarH = isExtraDense ? 32 : (isDense ? 40 : 48);
-
-            loadedImages.forEach((img, i) => {
-                const col = i % layout.cols;
-                const row = Math.floor(i / layout.cols);
-                const px = gapPx + col * (cellW + gapPx);
-                const py = gapPx + row * (cellH + gapPx);
-
-                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
-
-                if (state.showCodeLabel && chunk[i].code) {
-                    const label = chunk[i].code;
-                    ctx.save();
-                    ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
-                    const textWidth = ctx.measureText(label).width;
-                    const boxW = Math.min(cellW * 0.56, textWidth + codePadX * 2);
+// ... existing code ... -->
                     const bx = px + codeOffset;
                     const by = py + codeOffset;
 
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                    ctx.fillStyle = `rgba(15, 23, 42, ${overlayAlpha})`;
                     drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 7);
                     ctx.fill();
 
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                    ctx.shadowBlur = 4;
                     ctx.fillStyle = '#ffffff';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
@@ -1592,67 +815,21 @@
                 }
 
                 if (state.showPriceTag) {
-                    const { main, strike } = getItemPrices(chunk[i]);
-                    if (main) {
-                        ctx.save();
-                        const pFont = isExtraDense ? 16 : (isDense ? 20 : 25);
-                        const sFont = isExtraDense ? 12 : (isDense ? 15 : 18);
-                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
-                        const mainW = ctx.measureText(main).width;
-                        let strikeW = 0;
-                        if (strike) {
-                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
-                            strikeW = ctx.measureText(strike).width + 8;
-                        }
-                        const boxW = mainW + strikeW + codePadX * 2;
-                        const boxH = codeBoxH + 4;
-                        const bx = px + cellW - boxW - codeOffset;
-                        const by = py + codeOffset;
-
-                        ctx.fillStyle = theme.priceBg;
-                        drawRoundedRect(ctx, bx, by, boxW, boxH, 8);
-                        ctx.fill();
-
-                        let curX = bx + codePadX;
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = 'middle';
-
-                        if (strike) {
-                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
-                            ctx.fillStyle = theme.priceText;
-                            ctx.globalAlpha = 0.75;
-                            const sy = by + boxH / 2 + 1;
-                            ctx.fillText(strike, curX, sy);
-                            const sw = ctx.measureText(strike).width;
-                            ctx.strokeStyle = theme.priceText;
-                            ctx.lineWidth = 2;
-                            ctx.beginPath();
-                            ctx.moveTo(curX - 1, sy);
-                            ctx.lineTo(curX + sw + 1, sy);
-                            ctx.stroke();
-                            ctx.globalAlpha = 1;
-                            curX += sw + 8;
-                        }
-
-                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
-                        ctx.fillStyle = theme.priceText;
-                        ctx.fillText(main, curX, by + boxH / 2 + 1);
-                        ctx.restore();
-                    }
-                }
-
+// ... existing code ... -->
                 if (state.showNameLabel && chunk[i].name) {
                     const nameText = chunk[i].name;
                     ctx.save();
                     const by = py + cellH - nameBarH;
                     const grad = ctx.createLinearGradient(0, by - 14, 0, py + cellH);
                     grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
-                    grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
-                    grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
+                    grad.addColorStop(0.4, `rgba(15, 23, 42, ${(overlayAlpha * 0.78).toFixed(2)})`);
+                    grad.addColorStop(1, `rgba(15, 23, 42, ${overlayAlpha})`);
 
                     ctx.fillStyle = grad;
                     ctx.fillRect(px, by - 14, cellW, nameBarH + 14);
 
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+                    ctx.shadowBlur = 4;
                     ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
                     ctx.fillStyle = '#ffffff';
                     ctx.textAlign = 'left';
@@ -1662,317 +839,35 @@
                 }
             });
 
-            drawLogoOverlayOnCanvas(ctx, 0, 0, SIZE, SIZE);
-
-            if (state.showCenterBadge) {
-                ctx.save();
-                const text = (state.centerBadgeText || 'FREE GIFT').toUpperCase();
-                ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
-                const textW = ctx.measureText(text).width;
-                const boxW = Math.max(220, textW + 64);
-                const boxH = 110;
-                const bx = (SIZE - boxW) / 2;
-                const by = (SIZE - boxH) / 2;
-
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-                ctx.shadowBlur = 24;
-                ctx.shadowOffsetY = 8;
-
-                ctx.fillStyle = theme.badgeBg;
-                drawRoundedRect(ctx, bx, by, boxW, boxH, 24);
-                ctx.fill();
-
-                ctx.shadowColor = 'transparent';
-                ctx.lineWidth = 5;
-                ctx.strokeStyle = theme.badgeBorder;
-                ctx.stroke();
-
-                ctx.fillStyle = theme.badgeText;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(text, SIZE / 2, SIZE / 2 + 2);
-                ctx.restore();
-            }
-
+            drawLogoOverlayOnCanvas(ctx, 0, 0, W, H);
+// ... existing code ... -->
             if (state.showContactBar) {
                 ctx.save();
                 const barH = state.contactLine2 ? 104 : 68;
-                const by = SIZE - barH;
+                const by = H - barH;
 
-                ctx.fillStyle = theme.barBg;
-                ctx.fillRect(0, by, SIZE, barH);
+                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
+                ctx.fillRect(0, by, W, barH);
 
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 4;
                 ctx.fillStyle = theme.barText;
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'middle';
                 ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
-                ctx.fillText(state.contactLine1 || '', 32, by + (state.contactLine2 ? 36 : barH / 2), SIZE - 64);
+                ctx.fillText(state.contactLine1 || '', 32, by + (state.contactLine2 ? 36 : barH / 2), W - 64);
 
                 if (state.contactLine2) {
                     ctx.fillStyle = theme.barSubText;
                     ctx.font = '500 24px "Kantumruy Pro", Inter, sans-serif';
-                    ctx.fillText(state.contactLine2, 32, by + 74, SIZE - 64);
+                    ctx.fillText(state.contactLine2, 32, by + 74, W - 64);
                 }
                 ctx.restore();
             }
 
             return true;
         }
-
-        async function exportSheetToPNG(sheetIndex, buttonEl = null) {
-            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-            const originalBtnHtml = buttonEl ? buttonEl.innerHTML : null;
-            if (buttonEl) {
-                buttonEl.disabled = true;
-                buttonEl.innerHTML = `<span>កំពុងទាញយក...</span>`;
-            }
-
-            try {
-                const rendered = await renderSheetToExportCanvas(sheetIndex);
-                if (!rendered) return false;
-
-                const dataUrl = exportCanvas.toDataURL('image/png');
-                const link = document.createElement('a');
-                link.download = `collage-${layout.count}in1-sheet-${sheetIndex + 1}.png`;
-                link.href = dataUrl;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-
-                showToast(`ទាញយក សន្លឹកទី ${toKhmerNumber(sheetIndex + 1)} បានជោគជ័យ!`, 'success', 2500);
-                return true;
-            } catch (err) {
-                console.error('Canvas export error:', err);
-                showToast(
-                    'មិនអាចទាញយក PNG ដោយផ្ទាល់បានទេ ដោយសារម៉ាស៊ីនមេរូបភាពរារាំង CORS។ អ្នកអាចថតអេក្រង់ ឬចុចប៊ូតុង "បោះពុម្ព (Print)" ខាងលើជំនួសវិញបាន!',
-                    'warning',
-                    7000
-                );
-                return false;
-            } finally {
-                if (buttonEl && originalBtnHtml) {
-                    buttonEl.disabled = false;
-                    buttonEl.innerHTML = originalBtnHtml;
-                }
-            }
-        }
-
-        async function downloadAllAsZip() {
-            if (typeof JSZip === 'undefined') {
-                showToast('មិនអាចផ្ទុក JSZip បានទេ។ សូមប្រើប៊ូតុងទាញយក PNG ធម្មតាវិញ!', 'error', 4000);
-                return;
-            }
-            const chunks = getSheetChunks();
-            if (chunks.length === 0) return;
-
-            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-            const originalHtml = downloadZipBtn.innerHTML;
-            downloadZipBtn.disabled = true;
-            downloadAllBtn.disabled = true;
-
-            try {
-                const zip = new JSZip();
-                const folder = zip.folder(`collage-${layout.count}in1`);
-
-                for (let i = 0; i < chunks.length; i++) {
-                    downloadZipBtn.innerHTML = `<span>កំពុងខ្ចប់ ${toKhmerNumber(i + 1)}/${toKhmerNumber(chunks.length)}...</span>`;
-                    await renderSheetToExportCanvas(i);
-                    const dataUrl = exportCanvas.toDataURL('image/png');
-                    const base64 = dataUrl.split(',')[1];
-                    folder.file(`sheet-${String(i + 1).padStart(2, '0')}.png`, base64, { base64: true });
-                }
-
-                downloadZipBtn.innerHTML = `<span>កំពុងបង្កើត ZIP...</span>`;
-                const blob = await zip.generateAsync({ type: 'blob' });
-                const zipUrl = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = zipUrl;
-                a.download = `collage-${layout.count}in1-${chunks.length}sheets.zip`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                setTimeout(() => URL.revokeObjectURL(zipUrl), 3000);
-
-                showToast(`ទាញយកឯកសារ ZIP (${toKhmerNumber(chunks.length)} សន្លឹក) បានជោគជ័យ!`, 'success', 3500);
-            } catch (err) {
-                console.error('ZIP export error:', err);
-                showToast('មិនអាចបង្កើត ZIP បានទេ ដោយសារម៉ាស៊ីនមេរូបភាពខ្លះរារាំង CORS។', 'warning', 6000);
-            } finally {
-                downloadZipBtn.disabled = false;
-                downloadAllBtn.disabled = false;
-                downloadZipBtn.innerHTML = originalHtml;
-            }
-        }
-
-        // ==========================================
-        // 7. EVENT LISTENERS
-        // ==========================================
-
-        // Source Tabs
-        tabSheetBtn.addEventListener('click', () => {
-            panelSheet.classList.remove('hidden');
-            panelManual.classList.add('hidden');
-            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-        });
-        tabManualBtn.addEventListener('click', () => {
-            panelManual.classList.remove('hidden');
-            panelSheet.classList.add('hidden');
-            tabManualBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            tabSheetBtn.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-        });
-
-        // Sheet Fetch & CSV Upload
-        fetchSheetBtn.addEventListener('click', () => fetchGoogleSheetData(false));
-        csvFileInput.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => loadRowsFromCSVText(ev.target.result);
-            reader.readAsText(file);
-            csvFileInput.value = '';
-        });
-
-        // Filter Tabs (Category vs Brand)
-        filterTabCategoryBtn.addEventListener('click', () => {
-            state.activeFilterTab = 'category';
-            filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
-            filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderFilterOptions();
-        });
-        filterTabBrandBtn.addEventListener('click', () => {
-            state.activeFilterTab = 'brand';
-            filterTabBrandBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-rose-600 shadow-sm';
-            filterTabCategoryBtn.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderFilterOptions();
-        });
-
-        filterCheckAllBtn.addEventListener('click', () => {
-            if (state.activeFilterTab === 'category') {
-                state.selectedCategories = new Set(state.categories.map(c => c.name));
-            } else {
-                state.selectedBrands = new Set(state.brands.map(b => b.name));
-            }
-            const filtered = getFilteredSheetRows();
-            state.selectedSheetIds = new Set(filtered.map(r => r.id));
-            renderFilterOptions();
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-        });
-
-        filterUncheckAllBtn.addEventListener('click', () => {
-            if (state.activeFilterTab === 'category') {
-                state.selectedCategories.clear();
-            } else {
-                state.selectedBrands.clear();
-            }
-            state.selectedSheetIds.clear();
-            renderFilterOptions();
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-        });
-
-        sheetSearchInput.addEventListener('input', renderSheetItemsList);
-
-        selectFirst12Btn.addEventListener('click', () => {
-            const filtered = getFilteredSheetRows();
-            state.selectedSheetIds = new Set(filtered.slice(0, 12).map(r => r.id));
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-        });
-
-        selectFilteredBtn.addEventListener('click', () => {
-            const filtered = getFilteredSheetRows();
-            filtered.forEach(r => state.selectedSheetIds.add(r.id));
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-        });
-
-        deselectAllBtn.addEventListener('click', () => {
-            state.selectedSheetIds.clear();
-            renderSheetItemsList();
-            syncSelectedItemsToCollage();
-        });
-
-        // Manual URLs & Local Images
-        generateBtn.addEventListener('click', () => {
-            const lines = urlInput.value.split(/\r?\n/).map(s => s.trim()).filter(s => /^https?:\/\//i.test(s));
-            state.items = lines.map((url, idx) => ({
-                name: extractCodeFromName(url) || `រូបទី ${idx + 1}`,
-                code: extractCodeFromName(url) || `IMG-${idx + 1}`,
-                brand: '',
-                category: '',
-                salePrice: '',
-                vipPrice: '',
-                vip10Price: '',
-                outSalePrice: '',
-                url,
-                isLocal: false
-            }));
-            renderSheets();
-            showToast(`បានបង្កើតពីតំណភ្ជាប់ ${toKhmerNumber(state.items.length)} រូប!`, 'success', 2500);
-        });
-
-        clearBtn.addEventListener('click', () => {
-            urlInput.value = '';
-            state.items = [];
-            state.selectedSheetIds.clear();
-            renderSheetItemsList();
-            renderSheets();
-        });
-
-        fileInput.addEventListener('change', (e) => {
-            const files = Array.from(e.target.files || []);
-            if (files.length === 0) return;
-            const localItems = files.map(file => ({
-                name: file.name.replace(/\.[^/.]+$/, ''),
-                code: file.name.replace(/\.[^/.]+$/, ''),
-                brand: '',
-                category: '',
-                salePrice: '',
-                vipPrice: '',
-                vip10Price: '',
-                outSalePrice: '',
-                url: URL.createObjectURL(file),
-                isLocal: true
-            }));
-            state.items = [...state.items, ...localItems];
-            renderSheets();
-            fileInput.value = '';
-            showToast(`បានបញ្ចូលរូបភាព ${toKhmerNumber(localItems.length)} រូបពីម៉ាស៊ីន!`, 'success', 2500);
-        });
-
-        // Grid Layout Selector
-        layoutOptionBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const count = parseInt(btn.getAttribute('data-layout'), 10);
-                if (!LAYOUTS[count]) return;
-                state.perSheet = count;
-                layoutValueLabel.textContent = LAYOUTS[count].label;
-                layoutOptionBtns.forEach(b => {
-                    const active = parseInt(b.getAttribute('data-layout'), 10) === count;
-                    b.className = active
-                        ? 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm'
-                        : 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-                });
-                renderSheets();
-            });
-        });
-
-        // Fit Mode
-        fitContainBtn.addEventListener('click', () => {
-            state.fitMode = 'contain';
-            fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderSheets();
-        });
-        fitCoverBtn.addEventListener('click', () => {
-            state.fitMode = 'cover';
-            fitCoverBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
-            fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
-            renderSheets();
-        });
-
+// ... existing code ... -->
         // Gap Slider
         gapSlider.addEventListener('input', (e) => {
             state.gap = parseInt(e.target.value, 10) || 0;
@@ -1980,368 +875,29 @@
             renderSheets();
         });
 
+        // Overlay Background Opacity Slider
+        overlayOpacitySlider.addEventListener('input', (e) => {
+            state.overlayOpacity = parseInt(e.target.value, 10) || 50;
+            overlayOpacityLabel.textContent = `${state.overlayOpacity}%`;
+            renderSheets();
+        });
+
         // Code & Name Toggles
-        toggleCodeLabel.addEventListener('change', (e) => {
-            state.showCodeLabel = e.target.checked;
-            renderSheets();
-        });
-        toggleNameLabel.addEventListener('change', (e) => {
-            state.showNameLabel = e.target.checked;
-            renderSheets();
-        });
-
-        // 1-Click Brand Theme Selector
-        themeBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const selectedTheme = btn.getAttribute('data-theme');
-                if (!THEMES[selectedTheme]) return;
-                state.theme = selectedTheme;
-                themeBtns.forEach(b => {
-                    const active = b.getAttribute('data-theme') === selectedTheme;
-                    b.classList.toggle('border-2', active);
-                    b.classList.toggle('border-indigo-600', active);
-                    b.classList.toggle('bg-indigo-50', active);
-                    b.classList.toggle('border', !active);
-                    b.classList.toggle('border-slate-200', !active);
-                    b.classList.toggle('bg-slate-50', !active);
-                });
-                renderSheets();
-            });
-        });
-
-        // Price Tag Controls
-        togglePriceTag.addEventListener('change', (e) => {
-            state.showPriceTag = e.target.checked;
-            priceOptionsWrap.classList.toggle('hidden', !state.showPriceTag);
-            renderSheets();
-        });
-        priceTypeSelect.addEventListener('change', (e) => {
-            state.priceType = e.target.value;
-            renderSheets();
-        });
-        toggleStrikePrice.addEventListener('change', (e) => {
-            state.showStrikePrice = e.target.checked;
-            renderSheets();
-        });
-
-        // Logo / Watermark Controls
-        logoFileInput.addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const dataUrl = ev.target.result;
-                const img = new Image();
-                img.onload = () => {
-                    state.logoDataUrl = dataUrl;
-                    state.logoImgObj = img;
-                    logoFileName.textContent = file.name;
-                    removeLogoBtn.classList.remove('hidden');
-                    logoOptionsWrap.classList.remove('hidden');
-                    renderSheets();
-                    showToast('បានបញ្ចូល Logo រួចរាល់!', 'success', 2500);
-                };
-                img.src = dataUrl;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        removeLogoBtn.addEventListener('click', () => {
-            state.logoDataUrl = null;
-            state.logoImgObj = null;
-            logoFileInput.value = '';
-            logoFileName.textContent = 'បញ្ចូលរូប Logo (PNG / JPG)';
-            removeLogoBtn.classList.add('hidden');
-            logoOptionsWrap.classList.add('hidden');
-            renderSheets();
-        });
-
-        logoModeCornerBtn.addEventListener('click', () => {
-            state.logoMode = 'corner';
-            logoModeCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer';
-            logoModeWatermarkBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
-            state.logoOpacity = 90;
-            logoOpacitySlider.value = 90;
-            logoOpacityLabel.textContent = '90%';
-            renderSheets();
-        });
-
-        logoModeWatermarkBtn.addEventListener('click', () => {
-            state.logoMode = 'watermark';
-            logoModeWatermarkBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white text-indigo-700 shadow-sm cursor-pointer';
-            logoModeCornerBtn.className = 'py-1.5 px-2 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
-            state.logoOpacity = 25;
-            logoOpacitySlider.value = 25;
-            logoOpacityLabel.textContent = '25%';
-            renderSheets();
-        });
-
-        logoOpacitySlider.addEventListener('input', (e) => {
-            state.logoOpacity = parseInt(e.target.value, 10) || 50;
-            logoOpacityLabel.textContent = `${state.logoOpacity}%`;
-            renderSheets();
-        });
-
-        // Center Badge & Contact Bar
-        toggleCenterBadge.addEventListener('change', (e) => {
-            state.showCenterBadge = e.target.checked;
-            centerBadgeInputWrap.classList.toggle('hidden', !state.showCenterBadge);
-            renderSheets();
-        });
-        centerBadgeText.addEventListener('input', (e) => {
-            state.centerBadgeText = e.target.value;
-            renderSheets();
-        });
-
-        toggleContactBar.addEventListener('change', (e) => {
-            state.showContactBar = e.target.checked;
-            contactBarInputWrap.classList.toggle('hidden', !state.showContactBar);
-            renderSheets();
-        });
-        contactLine1.addEventListener('input', (e) => {
-            state.contactLine1 = e.target.value;
-            renderSheets();
-        });
-        contactLine2.addEventListener('input', (e) => {
-            state.contactLine2 = e.target.value;
-            renderSheets();
-        });
-
-        // Download Buttons
-        downloadZipBtn.addEventListener('click', downloadAllAsZip);
-        downloadAllBtn.addEventListener('click', async () => {
-            const chunks = getSheetChunks();
-            if (chunks.length === 0) return;
-            const originalHtml = downloadAllBtn.innerHTML;
-            downloadAllBtn.disabled = true;
-            downloadAllBtn.innerHTML = `<span>កំពុងទាញយកទាំងអស់...</span>`;
-            for (let i = 0; i < chunks.length; i++) {
-                const ok = await exportSheetToPNG(i);
-                if (!ok) break;
-                await new Promise(r => setTimeout(r, 400));
-            }
-            downloadAllBtn.disabled = false;
-            downloadAllBtn.innerHTML = originalHtml;
-        });
-
-        // ==========================================
-        // 8. FACEBOOK CAPTION MODAL
-        // ==========================================
-        function buildCaptionText(type) {
-            const pageRaw = (state.contactLine1 || 'DADING CAMBODIA').replace(/^FACEBOOK\s*PAGE\s*:\s*/i, '').trim() || 'DADING CAMBODIA';
-            const phoneRaw = (state.contactLine2 || '078 979 197').replace(/📞/g, '').trim();
-            const brandTag = pageRaw.replace(/\s+/g, '');
-
-            if (type === 'ads') {
-                return `🚨 ស្តុកថ្មីក្ដៅៗ! គ្រឿងជាងពី ${pageRaw} ចូលស្តុកវិញពេញៗហើយ! ⚡\n\nកំពុងរកឧបករណ៍ជាងគុណភាពល្អ ប្រើធន់ កម្លាំងខ្លាំង និងតម្លៃសមរម្យមែនទេ? មានស្តុកស្រាប់គ្រប់ជម្រើសសម្រាប់បងប្អូនជាង និងដេប៉ូ! 🔧✨\n\n📦 មានស្តុកស្រាប់ ដឹកជញ្ជូនរហ័សទូទាំង ២៥ ខេត្ត-ក្រុង!\n👉 ចង់ដឹងតម្លៃពិសេស គ្រាន់តែ Comment លេខកូដ ឬឆាតចូលប្រអប់សារ (Inbox) ឥឡូវនេះ!\n☎️ ${phoneRaw}\n\n#${brandTag} #គ្រឿងជាងគុណភាពខ្ពស់ #សម្ភារៈជាង #ស្តុកថ្មីក្ដៅៗ`;
-            }
-            if (type === 'pro') {
-                return `🔧 បង្កើនល្បឿន និងប្រសិទ្ធភាពការងាររបស់អ្នកជាមួយឧបករណ៍ពី ${pageRaw}! 💪\n\nស្តុកថ្មីទើបមកដល់ ធានាទាំងគុណភាព និងតម្លៃជូនបងប្អូនជាងៗ៖\n▪️ ប្រើស្រួលដៃ រឹងមាំ ធន់នឹងការងារប្រចាំថ្ងៃ\n▪️ មានច្រើនប្រភេទតាមតម្រូវការការងារជាក់ស្ដែង\n▪️ មានតម្លៃពិសេសសម្រាប់ជាង អ្នកម៉ៅការ និងអ្នកយកទៅលក់បន្ត\n\n📲 ត្រូវការសាកសួរព័ត៌មាន ឬកម្ម៉ង់ទិញ អាចទាក់ទងមកឥឡូវនេះ៖\n📞 ${phoneRaw}\n\n#${brandTag} #ឧបករណ៍ជាង #ជាងសំណង់ #ជាងជួសជុល #គ្រឿងជាងស្តង់ដារ`;
-            }
-            if (type === 'short') {
-                return `🔥 ស្តុកថ្មីក្ដៅៗពី ${pageRaw} មកដល់ហើយ! ✨\nគុណភាពល្អ ប្រើធន់ តម្លៃសមរម្យ មានទាំងបោះដុំ និងលក់រាយទូទាំងប្រទេស! 🚚\n👉 ពេញចិត្តមួយណា ឆាតសួរតម្លៃបានភ្លាមៗ៖\n📞 ${phoneRaw}\n\n#${brandTag} #ស្តុកថ្មី #គ្រឿងជាង`;
-            }
-            return `🔥 ស្តុកថ្មីក្ដៅៗទើបចូលដល់ហើយបងប្អូនជាងៗ! 💪\nគ្រឿងជាង និងឧបករណ៍សំណង់ពី ${pageRaw} ស្តង់ដារគុណភាពខ្ពស់ កម្លាំងខ្លាំង ប្រើបានយូរ ធន់នឹងការងារធ្ងន់ៗគ្រប់ប្រភេទ!\n\n🌟 ហេតុអ្វីជាងជំនាញជ្រើសរើសយើង?\n✅ គុណភាពរឹងមាំ ស្តង់ដារខ្ពស់ ប្រើប្រាស់បានយូរអង្វែង\n✅ មានជម្រើសច្រើនម៉ូឌែល គ្រប់តម្រូវការការងារការដ្ឋាន និងយានដ្ឋាន\n✅ តម្លៃសមរម្យ មានទទួលបោះដុំ (តម្លៃពិសេសសម្រាប់ដេប៉ូ/ហាង) និងលក់រាយទូទាំង ២៥ ខេត្ត-ក្រុង 🚚\n\n📩 ចាប់អារម្មណ៍ម៉ូឌែលណា អាចថតអេក្រង់ ឬ Comment លេខកូដក្នុងរូប ដើម្បីសួរតម្លៃបានភ្លាមៗ!\n📞 ${phoneRaw}\n📍 ផេកផ្លូវការ៖ ${pageRaw}\n\n#${brandTag} #គ្រឿងជាង #ឧបករណ៍ជាង #សម្ភារៈសំណង់ #ស្តុកថ្មី #លក់ដុំនិងរាយ`;
-        }
-
-        function refreshCaptionModal() {
-            captionPreviewArea.value = buildCaptionText(activeCaptionKey);
-        }
-
-        openCaptionModalBtn.addEventListener('click', () => {
-            refreshCaptionModal();
-            captionModal.classList.remove('hidden');
-        });
-        closeCaptionModalBtn.addEventListener('click', () => captionModal.classList.add('hidden'));
-        captionModal.addEventListener('click', (e) => {
-            if (e.target === captionModal) captionModal.classList.add('hidden');
-        });
-
-        captionTabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeCaptionKey = btn.getAttribute('data-cap');
-                captionTabBtns.forEach(b => {
-                    const active = b.getAttribute('data-cap') === activeCaptionKey;
-                    b.className = active
-                        ? 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-sm cursor-pointer'
-                        : 'caption-tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-                });
-                refreshCaptionModal();
-            });
-        });
-
-        copyCaptionBtn.addEventListener('click', async () => {
-            const text = captionPreviewArea.value;
-            try {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(text);
-                } else {
-                    captionPreviewArea.select();
-                    document.execCommand('copy');
-                }
-                showToast('បានចម្លង (Copy) Caption រួចរាល់! អាចយកទៅ Paste លើ Facebook បានភ្លាម។', 'success', 3000);
-            } catch {
-                captionPreviewArea.select();
-                showToast('សូមចុច Ctrl+C ដើម្បីចម្លងអត្ថបទ។', 'info', 3000);
-            }
-        });
-
-        // ==========================================
-        // 9. VIDEO SLIDESHOW MAKER (CANVAS + MEDIARECORDER)
-        // ==========================================
-        let videoRecordingActive = false;
-        let activeMediaRecorder = null;
-        let activeVideoAnimId = null;
-        let activeAudioCtx = null;
-        let activeAudioSource = null;
-        let lastVideoBlobUrl = null;
-        let selectedAudioFile = null;
-
-        function updateVideoSlideSummary() {
-            const mode = videoModeSelect.value;
-            const maxSlides = Math.max(1, parseInt(videoMaxSlidesInput.value, 10) || 15);
-            const totalAvailable = mode === 'sheets' ? getSheetChunks().length : state.items.length;
-            const usedSlides = Math.min(totalAvailable, maxSlides);
-            const hasOutro = videoOutroToggle.checked ? 1 : 0;
-            const secPerSlide = parseFloat(videoDurationInput.value) || 2.5;
-            const totalSec = ((usedSlides + hasOutro) * secPerSlide).toFixed(1);
-            videoSlideInfo.textContent = `នឹងបង្កើត ${toKhmerNumber(usedSlides)} ស្លាយ${hasOutro ? ' + ១ ស្លាយបញ្ចប់' : ''} • រយៈពេលសរុបប្រហែល ${totalSec} វិនាទី`;
-        }
-
-        function buildOutroSlideCanvas(width, height) {
-            const off = document.createElement('canvas');
-            off.width = width;
-            off.height = height;
-            const ctx = off.getContext('2d');
-            const theme = getActiveTheme();
-
-            const grad = ctx.createLinearGradient(0, 0, 0, height);
-            grad.addColorStop(0, theme.outroTop);
-            grad.addColorStop(1, theme.outroBot);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, width, height);
-
-            ctx.strokeStyle = theme.accent;
-            ctx.globalAlpha = 0.35;
-            ctx.lineWidth = 4;
-            drawRoundedRect(ctx, 28, 28, width - 56, height - 56, 24);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-
-            let curY = height * 0.28;
-
-            if (state.logoImgObj) {
-                const img = state.logoImgObj;
-                const r = img.naturalWidth / img.naturalHeight || 1;
-                let h = 110;
-                let w = h * r;
-                if (w > width * 0.45) {
-                    w = width * 0.45;
-                    h = w / r;
-                }
-                ctx.drawImage(img, (width - w) / 2, curY - h / 2 - 20, w, h);
-                curY += 95;
-            }
-
-            ctx.fillStyle = theme.barText;
-            ctx.font = '800 36px "Kantumruy Pro", Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            const titleText = (state.contactLine1 || 'DADING CAMBODIA').replace(/^FACEBOOK\s*PAGE\s*:\s*/i, '').trim();
-            ctx.fillText(titleText, width / 2, curY, width - 80);
-
-            const ctaText = videoOutroCta.value.trim() || 'កម្ម៉ង់ទិញឥឡូវនេះ! ដឹកជញ្ជូនទូទាំង ២៥ ខេត្ត-ក្រុង 🚚';
-            curY += 86;
-            ctx.fillStyle = theme.badgeBg;
-            drawRoundedRect(ctx, 56, curY - 34, width - 112, 68, 18);
-            ctx.fill();
-            ctx.fillStyle = theme.badgeText;
-            ctx.font = '700 22px "Kantumruy Pro", Inter, sans-serif';
-            ctx.fillText(ctaText, width / 2, curY + 1, width - 140);
-
-            if (state.contactLine2) {
-                curY += 96;
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
-                ctx.fillText(state.contactLine2, width / 2, curY, width - 80);
-            }
-
-            return off;
-        }
-
-        async function buildSheetSlideCanvas(chunk, width, height) {
-            const off = document.createElement('canvas');
-            off.width = width;
-            off.height = height;
-            const ctx = off.getContext('2d');
-            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
-            const theme = getActiveTheme();
-
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, width, height);
-
-            const isPortrait = height > width;
-            const bottomPad = isPortrait ? 150 : (state.showContactBar ? (state.contactLine2 ? 76 : 52) : 0);
-            const stageW = width;
-            const stageH = isPortrait ? width : (height - bottomPad);
-            const stageY = isPortrait ? Math.floor((height - stageH) / 2) - 10 : 0;
-
-            if (isPortrait) {
-                const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-                bgGrad.addColorStop(0, theme.outroTop);
-                bgGrad.addColorStop(1, theme.outroBot);
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, width, height);
-
-                ctx.fillStyle = theme.barText;
-                ctx.font = '700 28px "Kantumruy Pro", Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(state.contactLine1 || 'ស្តុកថ្មីក្ដៅៗ', width / 2, stageY / 2, width - 48);
-
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, stageY, stageW, stageH);
-            }
-
-            const scale = width / 1080;
-            const gapPx = Math.round(state.gap * 2 * scale);
-            const cellW = (stageW - gapPx * (layout.cols + 1)) / layout.cols;
-            const cellH = (stageH - gapPx * (layout.rows + 1)) / layout.rows;
-
-            const loadedImages = await Promise.all(
-                chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
-            );
-
+// ... existing code ... -->
             const isExtraDense = layout.cols >= 4;
             const isDense = layout.cols >= 3;
+            const overlayAlpha = state.overlayOpacity / 100;
             const codeFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
-            const codeBoxH = Math.round((isExtraDense ? 26 : (isDense ? 32 : 38)) * scale);
-            const codePadX = Math.round((isExtraDense ? 8 : (isDense ? 10 : 14)) * scale);
-            const codeOffset = Math.round((isExtraDense ? 8 : (isDense ? 10 : 14)) * scale);
-            const nameFontSize = Math.round((isExtraDense ? 15 : (isDense ? 18 : 22)) * scale);
-            const nameBarH = Math.round((isExtraDense ? 32 : (isDense ? 40 : 48)) * scale);
-
-            loadedImages.forEach((img, i) => {
-                const col = i % layout.cols;
-                const row = Math.floor(i / layout.cols);
-                const px = gapPx + col * (cellW + gapPx);
-                const py = stageY + gapPx + row * (cellH + gapPx);
-
-                drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
-
-                if (state.showCodeLabel && chunk[i].code) {
-                    const label = chunk[i].code;
-                    ctx.save();
-                    ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
-                    const textWidth = ctx.measureText(label).width;
-                    const boxW = Math.min(cellW * 0.56, textWidth + codePadX * 2);
+// ... existing code ... -->
                     const bx = px + codeOffset;
                     const by = py + codeOffset;
 
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+                    ctx.fillStyle = `rgba(15, 23, 42, ${overlayAlpha})`;
                     drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 6);
                     ctx.fill();
 
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                    ctx.shadowBlur = 3;
                     ctx.fillStyle = '#ffffff';
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'middle';
@@ -2350,63 +906,20 @@
                 }
 
                 if (state.showPriceTag) {
-                    const { main, strike } = getItemPrices(chunk[i]);
-                    if (main) {
-                        ctx.save();
-                        const pFont = Math.round((isExtraDense ? 16 : (isDense ? 20 : 24)) * scale);
-                        const sFont = Math.round((isExtraDense ? 12 : (isDense ? 14 : 17)) * scale);
-                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
-                        const mainW = ctx.measureText(main).width;
-                        let strikeW = 0;
-                        if (strike) {
-                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
-                            strikeW = ctx.measureText(strike).width + 6;
-                        }
-                        const boxW = mainW + strikeW + codePadX * 2;
-                        const boxH = codeBoxH + 2;
-                        const bx = px + cellW - boxW - codeOffset;
-                        const by = py + codeOffset;
-
-                        ctx.fillStyle = theme.priceBg;
-                        drawRoundedRect(ctx, bx, by, boxW, boxH, 6);
-                        ctx.fill();
-
-                        let curX = bx + codePadX;
-                        ctx.textAlign = 'left';
-                        ctx.textBaseline = 'middle';
-                        if (strike) {
-                            ctx.font = `600 ${sFont}px Inter, sans-serif`;
-                            ctx.fillStyle = theme.priceText;
-                            ctx.globalAlpha = 0.75;
-                            ctx.fillText(strike, curX, by + boxH / 2 + 1);
-                            const sw = ctx.measureText(strike).width;
-                            ctx.strokeStyle = theme.priceText;
-                            ctx.lineWidth = 1.5;
-                            ctx.beginPath();
-                            ctx.moveTo(curX, by + boxH / 2 + 1);
-                            ctx.lineTo(curX + sw, by + boxH / 2 + 1);
-                            ctx.stroke();
-                            ctx.globalAlpha = 1;
-                            curX += sw + 6;
-                        }
-                        ctx.font = `800 ${pFont}px Inter, sans-serif`;
-                        ctx.fillStyle = theme.priceText;
-                        ctx.fillText(main, curX, by + boxH / 2 + 1);
-                        ctx.restore();
-                    }
-                }
-
+// ... existing code ... -->
                 if (state.showNameLabel && chunk[i].name) {
                     const nameText = chunk[i].name;
                     ctx.save();
                     const by = py + cellH - nameBarH;
                     const grad = ctx.createLinearGradient(0, by - 10, 0, py + cellH);
                     grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
-                    grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
-                    grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
+                    grad.addColorStop(0.4, `rgba(15, 23, 42, ${(overlayAlpha * 0.78).toFixed(2)})`);
+                    grad.addColorStop(1, `rgba(15, 23, 42, ${overlayAlpha})`);
                     ctx.fillStyle = grad;
                     ctx.fillRect(px, by - 10, cellW, nameBarH + 10);
 
+                    ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+                    ctx.shadowBlur = 3;
                     ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
                     ctx.fillStyle = '#ffffff';
                     ctx.textAlign = 'left';
@@ -2417,44 +930,16 @@
             });
 
             drawLogoOverlayOnCanvas(ctx, 0, stageY, stageW, stageH);
-
-            if (state.showCenterBadge) {
-                ctx.save();
-                const text = (state.centerBadgeText || 'FREE GIFT').toUpperCase();
-                ctx.font = `800 ${Math.round(36 * scale)}px "Kantumruy Pro", Inter, sans-serif`;
-                const textW = ctx.measureText(text).width;
-                const boxW = Math.max(Math.round(200 * scale), textW + Math.round(54 * scale));
-                const boxH = Math.round(96 * scale);
-                const centerY = stageY + stageH / 2;
-                const bx = (width - boxW) / 2;
-                const by = centerY - boxH / 2;
-
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
-                ctx.shadowBlur = 18;
-                ctx.shadowOffsetY = 6;
-                ctx.fillStyle = theme.badgeBg;
-                drawRoundedRect(ctx, bx, by, boxW, boxH, 18);
-                ctx.fill();
-
-                ctx.shadowColor = 'transparent';
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = theme.badgeBorder;
-                ctx.stroke();
-
-                ctx.fillStyle = theme.badgeText;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(text, width / 2, centerY + 1);
-                ctx.restore();
-            }
-
+// ... existing code ... -->
             if (state.showContactBar) {
                 ctx.save();
                 const barH = state.contactLine2 ? (isPortrait ? 116 : 76) : (isPortrait ? 80 : 52);
                 const by = height - barH;
-                ctx.fillStyle = theme.barBg;
+                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
                 ctx.fillRect(0, by, width, barH);
 
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 3;
                 ctx.fillStyle = theme.barText;
                 ctx.textAlign = isPortrait ? 'center' : 'left';
                 ctx.textBaseline = 'middle';
@@ -2466,6 +951,60 @@
                     ctx.fillStyle = theme.barSubText;
                     ctx.font = `500 ${isPortrait ? 20 : 17}px "Kantumruy Pro", Inter, sans-serif`;
                     ctx.fillText(state.contactLine2, tx, by + barH * 0.70, width - 44);
+                }
+                ctx.restore();
+            }
+
+            return off;
+        }
+
+        async function buildSingleProductSlideCanvas(item, width, height) {
+            const off = document.createElement('canvas');
+            off.width = width;
+            off.height = height;
+            const ctx = off.getContext('2d');
+            const theme = getActiveTheme();
+            const isPortrait = height > width;
+            const overlayAlpha = state.overlayOpacity / 100;
+// ... existing code ... -->
+            if (state.showCodeLabel && item.code) {
+                ctx.save();
+                ctx.font = '700 22px Inter, sans-serif';
+                const tw = ctx.measureText(item.code).width;
+                const bw = tw + 28;
+                const bh = 40;
+                const bx = 24;
+                const by = topSpace + 20;
+                ctx.fillStyle = `rgba(15, 23, 42, ${overlayAlpha})`;
+                drawRoundedRect(ctx, bx, by, bw, bh, 10);
+                ctx.fill();
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 3;
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(item.code, bx + 14, by + bh / 2 + 1);
+                ctx.restore();
+            }
+
+            if (state.showPriceTag) {
+// ... existing code ... -->
+            if (state.showContactBar) {
+                ctx.save();
+                const by = height - bottomBarH;
+                ctx.fillStyle = `rgba(${theme.barRgb}, ${overlayAlpha})`;
+                ctx.fillRect(0, by, width, bottomBarH);
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+                ctx.shadowBlur = 3;
+                ctx.fillStyle = theme.barText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = '700 22px "Kantumruy Pro", Inter, sans-serif';
+                ctx.fillText(state.contactLine1 || '', width / 2, by + (state.contactLine2 ? bottomBarH * 0.34 : bottomBarH / 2), width - 40);
+                if (state.contactLine2) {
+                    ctx.fillStyle = theme.barSubText;
+                    ctx.font = '500 19px "Kantumruy Pro", Inter, sans-serif';
+                    ctx.fillText(state.contactLine2, width / 2, by + bottomBarH * 0.72, width - 40);
                 }
                 ctx.restore();
             }
@@ -2687,12 +1226,22 @@
                 }
 
                 const combinedStream = new MediaStream(tracks);
-                const mimeCandidates = [
+                const mp4Candidates = [
+                    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+                    'video/mp4;codecs=avc1,mp4a.40.2',
+                    'video/mp4;codecs=h264,aac',
+                    'video/mp4;codecs=avc1',
+                    'video/mp4'
+                ];
+                const webmCandidates = [
                     'video/webm;codecs=vp9,opus',
                     'video/webm;codecs=vp8,opus',
                     'video/webm'
                 ];
-                const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                const matchedMp4 = mp4Candidates.find(m => MediaRecorder.isTypeSupported(m));
+                const mimeType = matchedMp4 || webmCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+                const isMp4 = Boolean(matchedMp4);
+                const fileExt = isMp4 ? 'mp4' : 'webm';
                 const chunks = [];
                 activeMediaRecorder = new MediaRecorder(combinedStream, mimeType ? { mimeType } : undefined);
 
@@ -2701,7 +1250,7 @@
                 };
 
                 activeMediaRecorder.onstop = () => {
-                    const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+                    const blob = new Blob(chunks, { type: mimeType || (isMp4 ? 'video/mp4' : 'video/webm') });
                     if (lastVideoBlobUrl) URL.revokeObjectURL(lastVideoBlobUrl);
                     lastVideoBlobUrl = URL.createObjectURL(blob);
 
@@ -2709,15 +1258,16 @@
                     videoPreviewPlayer.src = lastVideoBlobUrl;
                     videoPreviewPlayer.classList.remove('hidden');
                     downloadVideoLink.href = lastVideoBlobUrl;
-                    downloadVideoLink.download = `product-video-${ratio.replace(':', 'x')}.webm`;
+                    downloadVideoLink.download = `product-video-${ratio.replace(':', 'x')}.${fileExt}`;
+                    downloadVideoText.textContent = `ទាញយកវីដេអូ (${fileExt.toUpperCase()})`;
                     downloadVideoLink.classList.remove('hidden');
 
-                    videoProgressText.textContent = 'បង្កើតវីដេអូបានជោគជ័យ!';
+                    videoProgressText.textContent = `បង្កើតវីដេអូ (${fileExt.toUpperCase()}) បានជោគជ័យ!`;
                     videoProgressPercent.textContent = '100%';
                     videoProgressBar.style.width = '100%';
                     startVideoRecordBtn.disabled = false;
                     stopVideoRecordBtn.classList.add('hidden');
-                    showToast('បង្កើតវីដេអូរួចរាល់ហើយ! អ្នកអាចមើល និងទាញយកបានភ្លាម។', 'success', 4000);
+                    showToast(`បង្កើតវីដេអូ .${fileExt} រួចរាល់ហើយ! អ្នកអាចមើល និងទាញយកបានភ្លាម។`, 'success', 4000);
                 };
 
                 activeMediaRecorder.start();
@@ -2799,6 +1349,15 @@
         }
 
         openVideoModalBtn.addEventListener('click', () => {
+            videoRatioSelect.value = state.aspectRatio;
+            const supportsMp4 = typeof MediaRecorder !== 'undefined' && (
+                MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.42E01E,mp4a.40.2') ||
+                MediaRecorder.isTypeSupported('video/mp4;codecs=avc1') ||
+                MediaRecorder.isTypeSupported('video/mp4')
+            );
+            videoFormatNote.textContent = supportsMp4
+                ? '✅ Browser របស់អ្នកគាំទ្រការទាញយកជា MP4 (អាចមើល និងបង្ហោះលើទូរស័ព្ទ iOS/Android បានផ្ទាល់)'
+                : 'ℹ️ Browser នេះគាំទ្រតែ WebM (សូមប្រើ Chrome/Safari ជំនាន់ថ្មីដើម្បីបាន MP4 ដោយផ្ទាល់)';
             updateVideoSlideSummary();
             videoModal.classList.remove('hidden');
         });
@@ -2835,6 +1394,7 @@
         // 10. INITIALIZATION
         // ==========================================
         (function init() {
+            renderLayoutButtons();
             fetchGoogleSheetData(true);
         })();
     </script>
