@@ -63,8 +63,8 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">បង្កើតរូប ៤ ក្នុង ១ សន្លឹក</h1>
-                    <p class="text-xs text-slate-500">4-in-1 Collage Maker • 1080×1080px សម្រាប់ Facebook</p>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">បង្កើតរូបច្រើនក្នុង ១ សន្លឹក</h1>
+                    <p class="text-xs text-slate-500">Multi-Grid Collage Maker (2–12 រូប) • 1080×1080px សម្រាប់ Facebook</p>
                 </div>
             </div>
 
@@ -263,6 +263,22 @@
                         ការកំណត់រចនាប័ទ្ម (Style Controls)
                     </h2>
 
+                    <!-- Grid Layout Selector (2, 4, 6, 8, 9, 12 per sheet) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-semibold text-slate-700">ចំនួនរូបក្នុង ១ សន្លឹក (Grid Layout)</label>
+                            <span id="layoutValueLabel" class="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">៤ រូប (2×2)</span>
+                        </div>
+                        <div id="layoutSelector" class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+                            <button type="button" data-layout="2" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">២ រូប (2×1)</button>
+                            <button type="button" data-layout="4" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm">៤ រូប (2×2)</button>
+                            <button type="button" data-layout="6" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៦ រូប (3×2)</button>
+                            <button type="button" data-layout="8" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៨ រូប (4×2)</button>
+                            <button type="button" data-layout="9" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">៩ រូប (3×3)</button>
+                            <button type="button" data-layout="12" class="layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900">១២ រូប (4×3)</button>
+                        </div>
+                    </div>
+
                     <!-- Fit Mode Toggle -->
                     <div class="space-y-2">
                         <label class="block text-xs font-semibold text-slate-700">ទម្រង់ដាក់រូបភាព (Fit Mode)</label>
@@ -409,6 +425,15 @@
             "https://i.ibb.co/r2523YQ8/BE610207.webp"
         ];
 
+        const LAYOUTS = {
+            2:  { count: 2,  cols: 2, rows: 1, label: '២ រូប (2×1)' },
+            4:  { count: 4,  cols: 2, rows: 2, label: '៤ រូប (2×2)' },
+            6:  { count: 6,  cols: 3, rows: 2, label: '៦ រូប (3×2)' },
+            8:  { count: 8,  cols: 4, rows: 2, label: '៨ រូប (4×2)' },
+            9:  { count: 9,  cols: 3, rows: 3, label: '៩ រូប (3×3)' },
+            12: { count: 12, cols: 4, rows: 3, label: '១២ រូប (4×3)' }
+        };
+
         const state = {
             items: [], // Array of { name: string, code: string, brand: string, category: string, url: string, isLocal: boolean }
             sheetRows: [], // All valid rows fetched from Google Sheet (Col A, C, I, J, O)
@@ -418,6 +443,7 @@
             brands: [], // Array of { name: string, count: number }
             selectedCategories: new Set(),
             selectedBrands: new Set(),
+            perSheet: 4, // 2 | 4 | 6 | 8 | 9 | 12
             fitMode: 'contain', // 'contain' | 'cover'
             gap: 4, // 0 to 16 px (scaled proportionally for 1080px export)
             showCodeLabel: true,
@@ -464,6 +490,8 @@
 
         const fitContainBtn = document.getElementById('fitContainBtn');
         const fitCoverBtn = document.getElementById('fitCoverBtn');
+        const layoutValueLabel = document.getElementById('layoutValueLabel');
+        const layoutOptionBtns = document.querySelectorAll('.layout-option-btn');
         const gapSlider = document.getElementById('gapSlider');
         const gapValueLabel = document.getElementById('gapValueLabel');
 
@@ -838,12 +866,13 @@
         }
 
         /**
-         * Group items into chunks of 4 (for 2x2 sheets)
+         * Group items into chunks based on selected layout (2, 4, 6, 8, 9, or 12 per sheet)
          */
         function getSheetChunks() {
+            const perSheet = state.perSheet || 4;
             const chunks = [];
-            for (let i = 0; i < state.items.length; i += 4) {
-                chunks.push(state.items.slice(i, i + 4));
+            for (let i = 0; i < state.items.length; i += perSheet) {
+                chunks.push(state.items.slice(i, i + perSheet));
             }
             return chunks;
         }
@@ -852,6 +881,7 @@
         // 4. RENDER PREVIEW SHEETS (DOM)
         // ==========================================
         function renderSheets() {
+            const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
             const chunks = getSheetChunks();
             const totalImages = state.items.length;
             const totalSheets = chunks.length;
@@ -869,9 +899,12 @@
 
             emptyState.classList.add('hidden');
             downloadAllBtn.disabled = false;
-            summaryText.textContent = `សរុប ${toKhmerNumber(totalImages)} រូប • បែងចែកជា ${toKhmerNumber(totalSheets)} សន្លឹក (1080×1080px)`;
+            summaryText.textContent = `សរុប ${toKhmerNumber(totalImages)} រូប • ទម្រង់ ${layout.label} • បែងចែកជា ${toKhmerNumber(totalSheets)} សន្លឹក (1080×1080px)`;
 
             sheetsContainer.innerHTML = '';
+
+            const isDense = layout.cols >= 3;
+            const isExtraDense = layout.cols >= 4;
 
             chunks.forEach((chunk, sheetIdx) => {
                 const card = document.createElement('div');
@@ -884,7 +917,7 @@
                     <div class="flex items-center gap-2">
                         <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">${toKhmerNumber(sheetIdx + 1)}</span>
                         <span class="text-sm font-bold text-slate-800">សន្លឹកទី ${toKhmerNumber(sheetIdx + 1)}</span>
-                        <span class="text-xs text-slate-400">(${toKhmerNumber(chunk.length)}/៤ រូប)</span>
+                        <span class="text-xs text-slate-400">(${toKhmerNumber(chunk.length)}/${toKhmerNumber(layout.count)} រូប)</span>
                     </div>
                     <button data-sheet-index="${sheetIdx}" class="download-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white text-xs font-semibold transition cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -894,7 +927,7 @@
                     </button>
                 `;
 
-                // Square 2x2 Collage Stage
+                // Square Collage Stage
                 const stageWrapper = document.createElement('div');
                 stageWrapper.className = 'p-3 sm:p-4 bg-slate-100/70 flex items-center justify-center';
 
@@ -902,12 +935,14 @@
                 stage.className = 'relative w-full aspect-square bg-white overflow-hidden shadow-sm select-none';
                 stage.style.padding = `${state.gap}px`;
 
-                // 2x2 Grid
+                // Dynamic Grid (cols x rows)
                 const grid = document.createElement('div');
-                grid.className = 'w-full h-full grid grid-cols-2 grid-rows-2';
+                grid.className = 'w-full h-full grid';
+                grid.style.gridTemplateColumns = `repeat(${layout.cols}, minmax(0, 1fr))`;
+                grid.style.gridTemplateRows = `repeat(${layout.rows}, minmax(0, 1fr))`;
                 grid.style.gap = `${state.gap}px`;
 
-                for (let slot = 0; slot < 4; slot++) {
+                for (let slot = 0; slot < layout.count; slot++) {
                     const item = chunk[slot];
                     const cell = document.createElement('div');
                     cell.className = 'relative w-full h-full bg-white overflow-hidden flex items-center justify-center';
@@ -928,7 +963,11 @@
                         // Optional Code Label (Column C)
                         if (state.showCodeLabel && item.code) {
                             const badge = document.createElement('span');
-                            badge.className = 'absolute top-1.5 left-1.5 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[90%] truncate';
+                            badge.className = isExtraDense
+                                ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[8px] font-mono font-semibold px-1 py-0.5 rounded shadow-sm max-w-[92%] truncate'
+                                : isDense
+                                    ? 'absolute top-1 left-1 bg-slate-900/75 backdrop-blur-sm text-white text-[9px] font-mono font-semibold px-1.5 py-0.5 rounded shadow-sm max-w-[90%] truncate'
+                                    : 'absolute top-1.5 left-1.5 bg-slate-900/75 backdrop-blur-sm text-white text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md shadow-sm max-w-[90%] truncate';
                             badge.textContent = item.code;
                             cell.appendChild(badge);
                         }
@@ -936,7 +975,11 @@
                         // Optional Product Name Label (Column A)
                         if (state.showNameLabel && item.name) {
                             const nameBar = document.createElement('div');
-                            nameBar.className = 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[10px] sm:text-[11px] font-medium px-2 pt-3 pb-1.5 truncate';
+                            nameBar.className = isExtraDense
+                                ? 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[8px] font-medium px-1 pt-2 pb-1 truncate'
+                                : isDense
+                                    ? 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[9px] font-medium px-1.5 pt-2.5 pb-1 truncate'
+                                    : 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/65 to-transparent text-white text-[10px] sm:text-[11px] font-medium px-2 pt-3 pb-1.5 truncate';
                             nameBar.textContent = item.name;
                             cell.appendChild(nameBar);
                         }
@@ -1097,6 +1140,7 @@
             }
 
             try {
+                const layout = LAYOUTS[state.perSheet] || LAYOUTS[4];
                 const SIZE = 1080;
                 const ctx = exportCanvas.getContext('2d');
                 exportCanvas.width = SIZE;
@@ -1106,45 +1150,52 @@
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, SIZE, SIZE);
 
-                // Scale gap proportionally for 1080px canvas
+                // Scale gap proportionally for 1080px canvas and calculate dynamic grid cell dimensions
                 const gapPx = state.gap * 2;
-                const cellSize = (SIZE - gapPx * 3) / 2;
-                const positions = [
-                    { x: gapPx, y: gapPx },
-                    { x: gapPx * 2 + cellSize, y: gapPx },
-                    { x: gapPx, y: gapPx * 2 + cellSize },
-                    { x: gapPx * 2 + cellSize, y: gapPx * 2 + cellSize }
-                ];
+                const cellW = (SIZE - gapPx * (layout.cols + 1)) / layout.cols;
+                const cellH = (SIZE - gapPx * (layout.rows + 1)) / layout.rows;
 
                 // Load all images in this sheet with CORS support
                 const loadedImages = await Promise.all(
                     chunk.map(item => loadImageForCanvas(item.url, item.isLocal))
                 );
 
-                // Draw each image into its 2x2 cell
+                // Scale overlay sizes cleanly for denser grids (3 or 4 columns)
+                const isExtraDense = layout.cols >= 4;
+                const isDense = layout.cols >= 3;
+                const codeFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
+                const codeBoxH = isExtraDense ? 26 : (isDense ? 32 : 38);
+                const codePadX = isExtraDense ? 8 : (isDense ? 10 : 14);
+                const codeOffset = isExtraDense ? 8 : (isDense ? 10 : 14);
+                const nameFontSize = isExtraDense ? 15 : (isDense ? 18 : 22);
+                const nameBarH = isExtraDense ? 32 : (isDense ? 40 : 48);
+
+                // Draw each image into its dynamic grid cell
                 loadedImages.forEach((img, i) => {
-                    const pos = positions[i];
-                    drawImageFitted(ctx, img, pos.x, pos.y, cellSize, cellSize, state.fitMode);
+                    const col = i % layout.cols;
+                    const row = Math.floor(i / layout.cols);
+                    const px = gapPx + col * (cellW + gapPx);
+                    const py = gapPx + row * (cellH + gapPx);
+
+                    drawImageFitted(ctx, img, px, py, cellW, cellH, state.fitMode);
 
                     // Draw optional Code Label (Column C)
                     if (state.showCodeLabel && chunk[i].code) {
                         const label = chunk[i].code;
                         ctx.save();
-                        ctx.font = '600 22px Inter, sans-serif';
+                        ctx.font = `600 ${codeFontSize}px Inter, sans-serif`;
                         const textWidth = ctx.measureText(label).width;
-                        const padX = 14;
-                        const boxW = Math.min(cellSize - 28, textWidth + padX * 2);
-                        const boxH = 38;
-                        const bx = pos.x + 14;
-                        const by = pos.y + 14;
+                        const boxW = Math.min(cellW - codeOffset * 2, textWidth + codePadX * 2);
+                        const bx = px + codeOffset;
+                        const by = py + codeOffset;
 
                         ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
-                        drawRoundedRect(ctx, bx, by, boxW, boxH, 8);
+                        drawRoundedRect(ctx, bx, by, boxW, codeBoxH, 7);
                         ctx.fill();
 
                         ctx.fillStyle = '#ffffff';
                         ctx.textBaseline = 'middle';
-                        ctx.fillText(label, bx + padX, by + boxH / 2 + 1, boxW - padX * 2);
+                        ctx.fillText(label, bx + codePadX, by + codeBoxH / 2 + 1, boxW - codePadX * 2);
                         ctx.restore();
                     }
 
@@ -1152,21 +1203,20 @@
                     if (state.showNameLabel && chunk[i].name) {
                         const nameText = chunk[i].name;
                         ctx.save();
-                        const barH = 48;
-                        const by = pos.y + cellSize - barH;
-                        const grad = ctx.createLinearGradient(0, by - 16, 0, pos.y + cellSize);
+                        const by = py + cellH - nameBarH;
+                        const grad = ctx.createLinearGradient(0, by - 14, 0, py + cellH);
                         grad.addColorStop(0, 'rgba(15, 23, 42, 0)');
                         grad.addColorStop(0.4, 'rgba(15, 23, 42, 0.72)');
                         grad.addColorStop(1, 'rgba(15, 23, 42, 0.88)');
 
                         ctx.fillStyle = grad;
-                        ctx.fillRect(pos.x, by - 16, cellSize, barH + 16);
+                        ctx.fillRect(px, by - 14, cellW, nameBarH + 14);
 
-                        ctx.font = '600 22px "Kantumruy Pro", Inter, sans-serif';
+                        ctx.font = `600 ${nameFontSize}px "Kantumruy Pro", Inter, sans-serif`;
                         ctx.fillStyle = '#ffffff';
                         ctx.textAlign = 'left';
                         ctx.textBaseline = 'middle';
-                        ctx.fillText(nameText, pos.x + 14, by + barH / 2, cellSize - 28);
+                        ctx.fillText(nameText, px + codeOffset, by + nameBarH / 2, cellW - codeOffset * 2);
                         ctx.restore();
                     }
                 });
@@ -1232,7 +1282,7 @@
                 // Export to PNG data URL (throws SecurityError if canvas is tainted by CORS)
                 const dataUrl = exportCanvas.toDataURL('image/png');
                 const link = document.createElement('a');
-                link.download = `collage-4in1-sheet-${sheetIndex + 1}.png`;
+                link.download = `collage-${layout.count}in1-sheet-${sheetIndex + 1}.png`;
                 link.href = dataUrl;
                 document.body.appendChild(link);
                 link.click();
@@ -1379,6 +1429,24 @@
         });
 
         // Fit Mode buttons
+        layoutOptionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const count = parseInt(btn.getAttribute('data-layout'), 10);
+                if (!LAYOUTS[count]) return;
+                state.perSheet = count;
+                layoutValueLabel.textContent = LAYOUTS[count].label;
+
+                layoutOptionBtns.forEach(b => {
+                    const isActive = parseInt(b.getAttribute('data-layout'), 10) === count;
+                    b.className = isActive
+                        ? 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm'
+                        : 'layout-option-btn py-2 px-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-600 hover:text-slate-900';
+                });
+
+                renderSheets();
+            });
+        });
+
         fitContainBtn.addEventListener('click', () => {
             state.fitMode = 'contain';
             fitContainBtn.className = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-white text-indigo-700 shadow-sm';
